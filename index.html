@@ -1,1701 +1,2884 @@
 <!DOCTYPE html>
-<html lang="ru" class="dark">
+<html lang="ru" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Рулетка ников — Ультрасовременный выбор победителя</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
-          },
-          colors: {
-            obsidian: '#06070A',
-            ceramic: '#F5F7FA',
-          },
-          boxShadow: {
-            'bento-dark': '0 20px 50px -12px rgba(0, 0, 0, 0.65), inset 0 1px 0 0 rgba(255, 255, 255, 0.06)',
-            'bento-light': '0 20px 45px -15px rgba(15, 23, 42, 0.07), inset 0 1px 0 0 rgba(255, 255, 255, 0.9)',
-            'glow-accent': '0 0 32px -4px rgba(139, 92, 246, 0.45)',
-          }
-        }
-      }
-    }
-  </script>
+  <title>Рулетка ников STUDIO</title>
   <style>
-    * {
+    /* =========================================================================
+       1. ДИЗАЙН-ТОКЕНЫ: ТЁМНАЯ СТУДИЙНАЯ ТЕМА (ПО УМОЛЧАНИЮ) И СВЕТЛАЯ ТЕМА
+       ========================================================================= */
+    :root,
+    [data-theme="dark"] {
+      --bg-base: #07070c;
+      --bg-grid: rgba(139, 92, 246, 0.055);
+      --bg-glow: radial-gradient(ellipse 68% 42% at 50% -6%, rgba(124, 58, 237, 0.24), rgba(124, 58, 237, 0.06) 55%, transparent 80%);
+      --card-bg: rgba(17, 17, 24, 0.92);
+      --card-elevated: rgba(24, 24, 34, 0.95);
+      --input-bg: rgba(11, 11, 17, 0.92);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --border-accent: rgba(139, 92, 246, 0.45);
+      --text-primary: #f5f5fa;
+      --text-secondary: #9898ad;
+      --text-muted: #67677d;
+      --accent: #7c3aed;
+      --accent-hover: #8b5cf6;
+      --accent-soft: rgba(124, 58, 237, 0.18);
+      --accent-glow: 0 0 28px rgba(124, 58, 237, 0.42);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.15);
+      --success: #10b981;
+      --success-soft: rgba(16, 185, 129, 0.16);
+      --shadow-card: 0 20px 50px -18px rgba(0, 0, 0, 0.78), inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+      --wheel-rim: rgba(255, 255, 255, 0.11);
+      --wheel-divider: rgba(7, 7, 12, 0.62);
+      --hub-bg: #111119;
+    }
+
+    [data-theme="light"] {
+      --bg-base: #f4f5f9;
+      --bg-grid: rgba(109, 40, 217, 0.055);
+      --bg-glow: radial-gradient(ellipse 68% 42% at 50% -6%, rgba(124, 58, 237, 0.14), rgba(124, 58, 237, 0.03) 55%, transparent 80%);
+      --card-bg: rgba(255, 255, 255, 0.9);
+      --card-elevated: rgba(247, 247, 252, 0.96);
+      --input-bg: #ffffff;
+      --border-subtle: rgba(15, 23, 42, 0.09);
+      --border-strong: rgba(15, 23, 42, 0.18);
+      --border-accent: rgba(124, 58, 237, 0.4);
+      --text-primary: #111118;
+      --text-secondary: #4b5563;
+      --text-muted: #6b7280;
+      --accent: #7c3aed;
+      --accent-hover: #6d28d9;
+      --accent-soft: rgba(124, 58, 237, 0.12);
+      --accent-glow: 0 10px 26px -6px rgba(124, 58, 237, 0.35);
+      --danger: #dc2626;
+      --danger-soft: rgba(220, 38, 38, 0.1);
+      --success: #059669;
+      --success-soft: rgba(5, 150, 105, 0.12);
+      --shadow-card: 0 16px 38px -16px rgba(15, 23, 42, 0.12), inset 0 1px 0 0 rgba(255, 255, 255, 0.8);
+      --wheel-rim: rgba(15, 23, 42, 0.14);
+      --wheel-divider: rgba(255, 255, 255, 0.55);
+      --hub-bg: #ffffff;
+    }
+
+    *, *::before, *::after {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
     }
 
-    body {
-      font-family: 'Inter', sans-serif;
-      transition: background-color 0.3s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s ease;
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--bg-base);
+      background-image:
+        var(--bg-glow),
+        linear-gradient(to right, var(--bg-grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--bg-grid) 1px, transparent 1px);
+      background-size: 100% 100%, 36px 36px, 36px 36px;
+      background-position: 0 0, -1px -1px, -1px -1px;
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      transition: background-color 0.22s ease, color 0.22s ease;
     }
 
-    h1, h2, h3, .font-display {
-      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-    }
-
-    /* Тонкий современный скроллбар */
     ::-webkit-scrollbar {
-      width: 5px;
-      height: 5px;
+      width: 6px;
+      height: 6px;
     }
     ::-webkit-scrollbar-track {
       background: transparent;
     }
     ::-webkit-scrollbar-thumb {
-      background: rgba(148, 163, 184, 0.25);
-      border-radius: 9999px;
+      background: rgba(148, 163, 184, 0.24);
+      border-radius: 999px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: rgba(148, 163, 184, 0.45);
+      background: rgba(148, 163, 184, 0.42);
     }
 
-    /* Анимация модального окна */
-    @keyframes modalPop {
-      0% {
+    button, input, textarea {
+      font-family: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+      transition: transform 0.13s ease, background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.2s ease, opacity 0.18s ease;
+    }
+
+    button:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* =========================================================================
+       2. ШАПКА ПРИЛОЖЕНИЯ (TOPBAR)
+       ========================================================================= */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 25;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: color-mix(in srgb, var(--bg-base) 78%, transparent);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 13px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-width: 0;
+    }
+
+    .brand-compass {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border-accent);
+      color: #a78bfa;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 0 24px -6px rgba(124, 58, 237, 0.45);
+    }
+
+    [data-theme="light"] .brand-compass {
+      color: #6d28d9;
+    }
+
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+    }
+
+    .studio-badge {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: #c4b5fd;
+      border: 1px solid var(--border-accent);
+    }
+
+    [data-theme="light"] .studio-badge {
+      color: #5b21b6;
+    }
+
+    .brand-subtitle {
+      margin: 1px 0 0;
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .space-pill {
+      display: none;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 11px;
+      border-radius: 10px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      font-size: 12px;
+      color: var(--text-secondary);
+      user-select: none;
+    }
+
+    @media (min-width: 680px) {
+      .space-pill {
+        display: inline-flex;
+      }
+    }
+
+    .kbd-chip {
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--card-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      display: grid;
+      place-items: center;
+    }
+
+    .icon-btn:hover:not(:disabled) {
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+      background: var(--card-elevated);
+    }
+
+    .icon-btn.is-muted {
+      color: var(--text-muted);
+      opacity: 0.65;
+    }
+
+    /* =========================================================================
+       3. ОСНОВНОЙ МАКЕТ: КОЛЕСО + МЕТРИКИ СЛЕВА, ВКЛАДКИ СПРАВА
+       ========================================================================= */
+    .workspace {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 24px 20px 44px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (min-width: 980px) {
+      .workspace {
+        grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+        gap: 24px;
+      }
+    }
+
+    .left-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Баннер результата прямо под колесом (вместо модального окна) */
+    .under-wheel-banner {
+      padding: 18px 22px;
+      border-radius: 20px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+      animation: bannerReveal 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .under-wheel-banner.is-visible {
+      display: flex;
+    }
+
+    .under-wheel-banner.is-winner {
+      border-color: rgba(16, 185, 129, 0.45);
+      box-shadow: var(--shadow-card), 0 0 36px -12px rgba(16, 185, 129, 0.35);
+    }
+
+    .under-wheel-banner.is-eliminated {
+      border-color: rgba(239, 68, 68, 0.45);
+      box-shadow: var(--shadow-card), 0 0 36px -12px rgba(239, 68, 68, 0.32);
+    }
+
+    @keyframes bannerReveal {
+      from {
         opacity: 0;
-        transform: scale(0.92) translateY(14px);
+        transform: translateY(-6px) scale(0.99);
       }
-      100% {
+      to {
         opacity: 1;
-        transform: scale(1) translateY(0);
+        transform: translateY(0) scale(1);
       }
     }
 
-    .modal-enter {
-      animation: modalPop 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    .banner-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
-    /* Физический отскок верхнего язычка при пересечении границы сектора */
-    @keyframes topTickerKick {
+    .banner-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .under-wheel-banner.is-winner .banner-tag {
+      background: var(--success-soft);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    [data-theme="light"] .under-wheel-banner.is-winner .banner-tag {
+      color: #047857;
+    }
+
+    .under-wheel-banner.is-eliminated .banner-tag {
+      background: var(--danger-soft);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+    }
+
+    [data-theme="light"] .under-wheel-banner.is-eliminated .banner-tag {
+      color: #b91c1c;
+    }
+
+    .banner-meta {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .banner-headline-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .banner-swatch {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      box-shadow: 0 0 14px -2px currentColor;
+    }
+
+    .banner-headline {
+      margin: 0;
+      font-size: clamp(20px, 3.4vw, 30px);
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      line-height: 1.15;
+      color: var(--text-primary);
+      word-break: break-word;
+    }
+
+    .banner-actions-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .banner-btn {
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .banner-btn-keep {
+      background: var(--card-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .banner-btn-keep:hover:not(:disabled) {
+      border-color: var(--accent);
+    }
+
+    .banner-btn-exclude {
+      background: var(--danger-soft);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+    }
+
+    [data-theme="light"] .banner-btn-exclude {
+      color: #b91c1c;
+    }
+
+    .banner-btn-exclude:hover:not(:disabled) {
+      background: rgba(239, 68, 68, 0.24);
+      color: #ffffff;
+    }
+
+    .banner-btn-reset {
+      margin-left: auto;
+      background: var(--accent-soft);
+      border: 1px solid var(--border-accent);
+      color: #c4b5fd;
+    }
+
+    [data-theme="light"] .banner-btn-reset {
+      color: #5b21b6;
+    }
+
+    .banner-btn-reset:hover:not(:disabled) {
+      background: rgba(124, 58, 237, 0.28);
+    }
+
+    .glass-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 22px;
+      box-shadow: var(--shadow-card);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .wheel-card {
+      padding: 20px 22px 26px;
+    }
+
+    @media (min-width: 640px) {
+      .wheel-card {
+        padding: 22px 26px 30px;
+      }
+    }
+
+    .wheel-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--card-elevated);
+      border: 1px solid var(--border-subtle);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      max-width: 100%;
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #8b5cf6;
+      box-shadow: 0 0 10px rgba(139, 92, 246, 0.8);
+      flex-shrink: 0;
+    }
+
+    .status-pill.is-spinning .status-dot {
+      animation: pulseDot 0.7s infinite alternate;
+    }
+
+    .status-pill.is-eliminated .status-dot {
+      background: var(--danger);
+      box-shadow: 0 0 10px rgba(239, 68, 68, 0.75);
+    }
+
+    .status-pill.is-winner .status-dot {
+      background: var(--success);
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.75);
+    }
+
+    @keyframes pulseDot {
+      from { transform: scale(0.85); opacity: 0.65; }
+      to { transform: scale(1.25); opacity: 1; }
+    }
+
+    .status-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .shuffle-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 13px;
+      border-radius: 11px;
+      background: var(--card-elevated);
+      border: 1px solid var(--border-subtle);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+
+    .shuffle-pill-btn:hover:not(:disabled) {
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    /* =========================================================================
+       4. КОЛЕСО, ВЕРХНИЙ УКАЗАТЕЛЬ И ЦЕНТРАЛЬНАЯ КНОПКА «КРУТИТЬ / GO»
+       ========================================================================= */
+    .wheel-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 0 4px;
+    }
+
+    .wheel-container {
+      position: relative;
+      width: 100%;
+      max-width: 410px;
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .wheel-outer-ring {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      padding: 10px;
+      background: linear-gradient(155deg, var(--wheel-rim), rgba(124, 58, 237, 0.14) 55%, transparent);
+      box-shadow:
+        0 24px 55px -15px rgba(0, 0, 0, 0.65),
+        0 0 70px -20px rgba(124, 58, 237, 0.35);
+    }
+
+    .wheel-canvas-clip {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      background: var(--input-bg);
+    }
+
+    #wheelCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Верхний указатель со стрелкой вниз */
+    .top-pointer {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      transform-origin: 50% 9px;
+      z-index: 12;
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.65));
+      pointer-events: none;
+    }
+
+    @keyframes pointerBounce {
       0% { transform: translateX(-50%) rotate(0deg); }
-      30% { transform: translateX(-50%) rotate(-22deg); }
-      65% { transform: translateX(-50%) rotate(6deg); }
+      35% { transform: translateX(-50%) rotate(-20deg); }
+      72% { transform: translateX(-50%) rotate(6deg); }
       100% { transform: translateX(-50%) rotate(0deg); }
     }
 
-    .ticker-kick {
-      animation: topTickerKick 0.14s cubic-bezier(0.22, 1, 0.36, 1);
+    .top-pointer.is-ticking {
+      animation: pointerBounce 0.14s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* Тактильный отклик для всех кнопок */
-    .btn-tactile {
-      transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
-    }
-    .btn-tactile:active:not(:disabled) {
-      transform: scale(0.96);
+    /* Центральная кнопка «КРУТИТЬ / GO» */
+    .center-spin-btn {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 11;
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      background: var(--hub-bg);
+      border: 2px solid var(--border-accent);
+      box-shadow:
+        0 10px 28px rgba(0, 0, 0, 0.65),
+        0 0 0 5px rgba(124, 58, 237, 0.14);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      color: var(--text-primary);
     }
 
-    /* Центральная кнопка запуска с пульсирующим свечением */
-    @keyframes ringPulse {
-      0%, 100% {
-        box-shadow: 0 0 0 0 rgba(139, 92, 246, 0.45), 0 10px 28px rgba(0, 0, 0, 0.5);
+    @media (min-width: 480px) {
+      .center-spin-btn {
+        width: 90px;
+        height: 90px;
       }
-      50% {
-        box-shadow: 0 0 0 10px rgba(139, 92, 246, 0), 0 10px 28px rgba(0, 0, 0, 0.5);
-      }
     }
 
-    .spin-hub-btn {
-      animation: ringPulse 2.8s infinite;
+    .center-spin-btn:hover:not(:disabled) {
+      transform: translate(-50%, -50%) scale(1.04);
+      border-color: var(--accent-hover);
+      box-shadow:
+        0 12px 32px rgba(0, 0, 0, 0.72),
+        0 0 24px rgba(124, 58, 237, 0.45);
     }
-    .spin-hub-btn:hover:not(:disabled) {
-      transform: translate(-50%, -50%) scale(1.06);
-      animation: none;
-      box-shadow: 0 0 36px rgba(139, 92, 246, 0.65), 0 12px 30px rgba(0, 0, 0, 0.55);
-    }
-    .spin-hub-btn:active:not(:disabled) {
+
+    .center-spin-btn:active:not(:disabled) {
       transform: translate(-50%, -50%) scale(0.95);
     }
-    .spin-hub-btn:disabled {
-      animation: none;
+
+    .center-spin-main {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      line-height: 1.1;
     }
 
-    /* Фоновая сетка */
-    .bg-grid-pattern {
-      background-size: 36px 36px;
-      background-image: 
-        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    .center-spin-sub {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #a78bfa;
     }
-    html:not(.dark) .bg-grid-pattern {
-      background-image: 
-        linear-gradient(to right, rgba(15, 23, 42, 0.03) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
+
+    [data-theme="light"] .center-spin-sub {
+      color: #6d28d9;
+    }
+
+    /* =========================================================================
+       5. ТРИ МЕТРИЧЕСКИЕ КАРТОЧКИ ПОД КОЛЕСОМ
+       ========================================================================= */
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 460px) {
+      .metrics-row {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+    }
+
+    .metric-card {
+      padding: 15px 17px;
+      border-radius: 16px;
+    }
+
+    .metric-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .metric-value-row {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .metric-number {
+      font-size: 22px;
+      font-weight: 800;
+      color: #a78bfa;
+      line-height: 1.1;
+    }
+
+    [data-theme="light"] .metric-number {
+      color: #6d28d9;
+    }
+
+    .metric-unit {
+      font-size: 12px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .metric-mode-text {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    /* =========================================================================
+       6. ПРАВАЯ КАРТОЧКА: ВКЛАДКИ «УЧАСТНИКИ», «НАСТРОЙКИ», «ИСТОРИЯ»
+       ========================================================================= */
+    .panel-card {
+      padding: 18px;
+      min-height: 500px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media (min-width: 640px) {
+      .panel-card {
+        padding: 20px;
+      }
+    }
+
+    .tabs-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      padding: 4px;
+      border-radius: 14px;
+      background: var(--input-bg);
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      padding: 9px 10px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .tab-btn:hover:not(:disabled) {
+      color: var(--text-primary);
+    }
+
+    .tab-btn.is-active {
+      background: var(--card-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+    }
+
+    .tab-count {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: #c4b5fd;
+    }
+
+    [data-theme="light"] .tab-count {
+      color: #5b21b6;
+    }
+
+    .tab-btn:not(.is-active) .tab-count {
+      background: rgba(148, 163, 184, 0.14);
+      color: var(--text-secondary);
+    }
+
+    .tab-panel {
+      display: none;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .tab-panel.is-active {
+      display: flex;
+    }
+
+    /* Форма добавления участника */
+    .add-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 11px;
+    }
+
+    .text-input {
+      flex: 1;
+      min-width: 0;
+      padding: 10px 13px;
+      border-radius: 11px;
+      background: var(--input-bg);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-size: 13.5px;
+      outline: none;
+    }
+
+    .text-input:focus {
+      border-color: var(--border-accent);
+      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.16);
+    }
+
+    .add-submit-btn {
+      padding: 10px 16px;
+      border-radius: 11px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+      box-shadow: 0 6px 18px -6px rgba(124, 58, 237, 0.65);
+    }
+
+    .add-submit-btn:hover:not(:disabled) {
+      background: var(--accent-hover);
+    }
+
+    /* Строка массового импорта и быстрых действий */
+    .actions-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .import-toggle-btn {
+      padding: 7px 12px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border-accent);
+      color: #c4b5fd;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    [data-theme="light"] .import-toggle-btn {
+      color: #5b21b6;
+    }
+
+    .import-toggle-btn:hover:not(:disabled) {
+      background: rgba(124, 58, 237, 0.26);
+    }
+
+    .quick-links {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .link-action {
+      color: var(--text-secondary);
+      padding: 3px 4px;
+    }
+
+    .link-action:hover:not(:disabled) {
+      color: var(--text-primary);
+    }
+
+    .link-action.is-danger {
+      color: #f87171;
+    }
+
+    [data-theme="light"] .link-action.is-danger {
+      color: #dc2626;
+    }
+
+    .link-action.is-danger:hover:not(:disabled) {
+      color: var(--danger);
+    }
+
+    /* Раскрывающаяся панель импорта списком */
+    .import-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      padding: 12px;
+      border-radius: 13px;
+      background: var(--input-bg);
+      border: 1px solid var(--border-strong);
+      margin-bottom: 12px;
+    }
+
+    .import-drawer.is-open {
+      display: flex;
+    }
+
+    .import-textarea {
+      width: 100%;
+      min-height: 82px;
+      resize: vertical;
+      padding: 9px 11px;
+      border-radius: 9px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-size: 12.5px;
+      outline: none;
+    }
+
+    .import-textarea:focus {
+      border-color: var(--border-accent);
+    }
+
+    .import-drawer-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .import-hint {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* Подсказка над списком */
+    .list-legend {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--text-muted);
+      padding: 0 4px 8px;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 8px;
+    }
+
+    /* Список участников */
+    .participants-scroll {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .participant-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 13px;
+      background: var(--card-elevated);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .participant-item.is-disabled {
+      opacity: 0.45;
+    }
+
+    .participant-item.is-winner {
+      border-color: var(--border-accent);
+      box-shadow: 0 0 0 1px rgba(124, 58, 237, 0.25);
+    }
+
+    .dot-toggle-btn {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      padding: 0;
+      border: 2px solid rgba(255, 255, 255, 0.24);
+      box-shadow: 0 0 10px -2px currentColor;
+    }
+
+    .dot-toggle-btn:hover:not(:disabled) {
+      transform: scale(1.15);
+    }
+
+    .participant-name-wrap {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+      overflow: hidden;
+    }
+
+    .participant-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .participant-item.is-disabled .participant-name {
+      text-decoration: line-through;
+    }
+
+    .participant-chance {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .weight-cycle-btn {
+      padding: 4px 8px;
+      border-radius: 7px;
+      background: var(--input-bg);
+      border: 1px solid var(--border-subtle);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+
+    .weight-cycle-btn.is-boosted {
+      color: #c4b5fd;
+      border-color: var(--border-accent);
+      background: var(--accent-soft);
+    }
+
+    [data-theme="light"] .weight-cycle-btn.is-boosted {
+      color: #5b21b6;
+    }
+
+    .weight-cycle-btn:hover:not(:disabled) {
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .remove-item-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      color: var(--text-muted);
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    .remove-item-btn:hover:not(:disabled) {
+      color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    .empty-state {
+      padding: 32px 16px;
+      text-align: center;
+      border: 1px dashed var(--border-strong);
+      border-radius: 14px;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    /* =========================================================================
+       7. ВКЛАДКА «НАСТРОЙКИ»
+       ========================================================================= */
+    .settings-heading {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .settings-sub {
+      margin: 3px 0 18px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .settings-section-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+    }
+
+    .duration-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 420px) {
+      .duration-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .duration-btn {
+      padding: 10px 8px;
+      border-radius: 11px;
+      background: var(--input-bg);
+      border: 1px solid var(--border-subtle);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      text-align: center;
+    }
+
+    .duration-btn:hover:not(:disabled) {
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .duration-btn.is-active {
+      background: var(--accent-soft);
+      border-color: var(--border-accent);
+      color: #c4b5fd;
+    }
+
+    [data-theme="light"] .duration-btn.is-active {
+      color: #5b21b6;
+    }
+
+    .elimination-box {
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--input-bg);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .elimination-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .elimination-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .auto-badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: #c4b5fd;
+      border: 1px solid var(--border-accent);
+    }
+
+    [data-theme="light"] .auto-badge {
+      color: #5b21b6;
+    }
+
+    .elimination-desc {
+      margin: 0;
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* Тумблер-переключатель */
+    .switch-btn {
+      position: relative;
+      width: 46px;
+      height: 26px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.28);
+      border: 1px solid var(--border-strong);
+      flex-shrink: 0;
+      padding: 0;
+    }
+
+    .switch-btn[aria-checked="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .switch-knob {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .switch-btn[aria-checked="true"] .switch-knob {
+      transform: translateX(20px);
+    }
+
+    .settings-footer {
+      margin-top: auto;
+      padding-top: 22px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .restore-link-btn {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      padding: 6px 4px;
+    }
+
+    .restore-link-btn:hover:not(:disabled) {
+      color: var(--text-primary);
+      text-decoration: underline;
+    }
+
+    .reset-list-btn {
+      padding: 9px 15px;
+      border-radius: 11px;
+      background: var(--card-elevated);
+      border: 1px solid var(--border-strong);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .reset-list-btn:hover:not(:disabled) {
+      border-color: var(--danger);
+      color: #fca5a5;
+    }
+
+    [data-theme="light"] .reset-list-btn:hover:not(:disabled) {
+      color: var(--danger);
+    }
+
+    /* =========================================================================
+       8. ВКЛАДКА «ИСТОРИЯ»
+       ========================================================================= */
+    .history-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 390px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .history-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--card-elevated);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .history-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .history-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .history-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .history-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .history-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+
+    .history-badge.is-win {
+      background: var(--success-soft);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .history-badge.is-out {
+      background: var(--danger-soft);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.3);
+    }
+
+    [data-theme="light"] .history-badge.is-win {
+      color: #047857;
+    }
+
+    [data-theme="light"] .history-badge.is-out {
+      color: #b91c1c;
+    }
+
+    /* =========================================================================
+       9. КОНФЕТТИ ПОВЕРХ СЦЕНЫ (БЕЗ МОДАЛЬНОГО ОКНА)
+       ========================================================================= */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 59;
     }
   </style>
 </head>
-<body class="bg-ceramic text-slate-900 dark:bg-obsidian dark:text-slate-100 min-h-screen flex flex-col relative overflow-x-hidden selection:bg-violet-500/30 selection:text-violet-200">
+<body>
 
-  <!-- Декоративные фоновые градиентные свечения (Ambient Glows) -->
-  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0 bg-grid-pattern">
-    <div class="absolute -top-32 left-1/4 w-[520px] h-[520px] rounded-full bg-violet-600/15 dark:bg-violet-600/20 blur-[130px]"></div>
-    <div class="absolute top-1/2 -right-24 w-[440px] h-[440px] rounded-full bg-cyan-500/10 dark:bg-cyan-500/15 blur-[120px]"></div>
-    <div class="absolute -bottom-32 left-10 w-[400px] h-[400px] rounded-full bg-fuchsia-500/10 dark:bg-fuchsia-600/10 blur-[120px]"></div>
-  </div>
-
-  <!-- Холст для конфетти поверх всего экрана -->
-  <canvas id="confettiCanvas" class="fixed inset-0 pointer-events-none z-50 w-full h-full"></canvas>
-
-  <!-- Всплывающее уведомление (Toast) -->
-  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-200">
-    <div id="toastMessage" class="px-4 py-2.5 rounded-2xl text-xs font-medium bg-slate-900/90 text-white dark:bg-white/95 dark:text-slate-950 backdrop-blur-xl shadow-2xl border border-white/10 dark:border-black/10 flex items-center gap-2">
-      <span class="w-1.5 h-1.5 rounded-full bg-violet-500"></span>
-      <span id="toastText">Уведомление</span>
-    </div>
-  </div>
-
-  <!-- Верхняя стеклянная навигационная панель -->
-  <header class="w-full sticky top-0 z-30 border-b border-slate-200/70 dark:border-white/[0.08] bg-white/70 dark:bg-obsidian/70 backdrop-blur-xl">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-      <!-- Логотип -->
-      <div class="flex items-center gap-3.5">
-        <div class="relative w-10 h-10 rounded-2xl bg-gradient-to-br from-violet-600 via-indigo-600 to-cyan-500 p-[1px] shadow-glow-accent">
-          <div class="w-full h-full rounded-[15px] bg-white dark:bg-[#0D0F15] flex items-center justify-center">
-            <svg class="w-5 h-5 text-violet-600 dark:text-violet-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="9"></circle>
-              <circle cx="12" cy="12" r="2.5"></circle>
-              <path d="M12 3v6.5"></path>
-              <path d="M12 14.5V21"></path>
-              <path d="M3 12h6.5"></path>
-              <path d="M14.5 12H21"></path>
-            </svg>
-          </div>
+  <!-- Верхняя студийная панель -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <div class="brand-compass" aria-hidden="true">
+          <!-- Иконка-компас в фиолетовой рамке -->
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"></circle>
+            <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+          </svg>
         </div>
-        <div>
-          <div class="flex items-center gap-2">
-            <h1 class="text-base sm:text-lg font-bold tracking-tight leading-none bg-gradient-to-r from-slate-900 via-slate-700 to-slate-900 dark:from-white dark:via-slate-200 dark:to-slate-400 bg-clip-text text-transparent">
-              Рулетка ников
-            </h1>
-            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-violet-500/10 text-violet-600 dark:text-violet-300 border border-violet-500/20">
-              Studio
-            </span>
+        <div style="min-width:0;">
+          <div class="brand-title-row">
+            <h1 class="brand-title">Рулетка ников</h1>
+            <span class="studio-badge">STUDIO</span>
           </div>
-          <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 hidden sm:block">
-            Честный рандомайзер с весами и режимом на выбывание
-          </p>
+          <p class="brand-subtitle">Честный рандомайзер с весами и режимом на выбывание</p>
         </div>
       </div>
 
-      <!-- Правые контролы -->
-      <div class="flex items-center gap-2.5">
-        <div class="hidden md:flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 mr-2 px-3 py-1.5 rounded-xl bg-slate-100/80 dark:bg-white/[0.04] border border-slate-200/70 dark:border-white/[0.06]">
+      <div class="topbar-controls">
+        <div class="space-pill" aria-hidden="true">
           <span>Запуск:</span>
-          <kbd class="px-1.5 py-0.5 text-[11px] font-semibold bg-white dark:bg-white/10 text-slate-700 dark:text-slate-200 rounded-md shadow-xs">Space</kbd>
+          <span class="kbd-chip">Space</span>
         </div>
 
-        <!-- Переключатель звука -->
-        <button id="soundToggleBtn" type="button" title="Звуковые эффекты"
-          class="btn-tactile p-2.5 rounded-2xl border border-slate-200/80 dark:border-white/[0.08] bg-white/80 dark:bg-white/[0.04] hover:bg-slate-100 dark:hover:bg-white/[0.08] text-slate-700 dark:text-slate-200 backdrop-blur-md cursor-pointer">
-          <svg id="soundOnIcon" class="w-4 h-4 text-violet-600 dark:text-violet-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <button id="soundToggleBtn" type="button" class="icon-btn" aria-pressed="true" title="Звук щелчков и аккорда">
+          <svg id="soundOnIcon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
             <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
             <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
           </svg>
-          <svg id="soundOffIcon" class="w-4 h-4 hidden text-slate-400 dark:text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg id="soundOffIcon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
             <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
             <line x1="23" y1="9" x2="17" y2="15"></line>
             <line x1="17" y1="9" x2="23" y2="15"></line>
           </svg>
         </button>
 
-        <!-- Переключатель темы -->
-        <button id="themeToggleBtn" type="button" title="Сменить тему оформления"
-          class="btn-tactile p-2.5 rounded-2xl border border-slate-200/80 dark:border-white/[0.08] bg-white/80 dark:bg-white/[0.04] hover:bg-slate-100 dark:hover:bg-white/[0.08] text-slate-700 dark:text-slate-200 backdrop-blur-md cursor-pointer">
-          <svg id="sunIcon" class="w-4 h-4 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="5"></circle>
-            <line x1="12" y1="1" x2="12" y2="3"></line>
-            <line x1="12" y1="21" x2="12" y2="23"></line>
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-            <line x1="1" y1="12" x2="3" y2="12"></line>
-            <line x1="21" y1="12" x2="23" y2="12"></line>
-            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        <button id="themeToggleBtn" type="button" class="icon-btn" aria-label="Переключить тему" title="Светлая / тёмная тема">
+          <!-- Солнце (показывается в тёмной теме) -->
+          <svg id="sunIcon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path>
+            <path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path>
+            <path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path>
+            <path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path>
+            <path d="m19.07 4.93-1.41 1.41"></path>
           </svg>
-          <svg id="moonIcon" class="w-4 h-4 hidden text-slate-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          <!-- Луна (показывается в светлой теме) -->
+          <svg id="moonIcon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
           </svg>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Основная Bento Grid сетка -->
-  <main class="relative z-10 flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
+  <!-- Основной макет -->
+  <main class="workspace">
 
-      <!-- ЛЕВАЯ КОЛОНКА BENTO (7 cols): Колесо + Мини-карточки телеметрии -->
-      <div class="lg:col-span-7 flex flex-col gap-5">
-        
-        <!-- Главная карточка колеса (Hero Bento Card) -->
-        <section class="rounded-[28px] border border-slate-200/80 dark:border-white/[0.08] bg-white/80 dark:bg-white/[0.03] backdrop-blur-2xl p-5 sm:p-8 shadow-bento-light dark:shadow-bento-dark flex flex-col items-center relative overflow-hidden">
-          
-          <!-- Верхняя капсула текущего сектора под указателем -->
-          <div class="w-full flex items-center justify-between gap-3 mb-5">
-            <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-2xl bg-slate-100/90 dark:bg-white/[0.05] border border-slate-200/70 dark:border-white/[0.08] max-w-[70%]">
-              <span id="pointerColorDot" class="w-2.5 h-2.5 rounded-full bg-violet-500 shrink-0 shadow-sm transition-colors duration-150"></span>
-              <span id="currentPointerLabel" class="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100 truncate">
-                Готово к запуску
-              </span>
-            </div>
-
-            <button id="quickShuffleWheelBtn" type="button"
-              class="btn-tactile inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl text-xs font-medium bg-slate-100/90 dark:bg-white/[0.05] hover:bg-slate-200/70 dark:hover:bg-white/[0.1] text-slate-700 dark:text-slate-300 border border-slate-200/70 dark:border-white/[0.08] cursor-pointer">
-              <svg class="w-3.5 h-3.5 text-violet-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="16 3 21 3 21 8"></polyline>
-                <line x1="4" y1="20" x2="21" y2="3"></line>
-                <polyline points="21 16 21 21 16 21"></polyline>
-                <line x1="15" y1="15" x2="21" y2="21"></line>
-                <line x1="4" y1="4" x2="9" y2="9"></line>
-              </svg>
-              <span>Перемешать</span>
-            </button>
+    <!-- Левая колонка: большая карточка колеса + 3 метрики -->
+    <div class="left-stack">
+      <section class="glass-card wheel-card" aria-label="Колесо фортуны">
+        <div class="wheel-card-top">
+          <div id="statusPill" class="status-pill" aria-live="polite">
+            <span class="status-dot"></span>
+            <span id="statusText" class="status-text">Готово к запуску</span>
           </div>
 
-          <!-- Контейнер колеса с верхним физическим язычком -->
-          <div id="wheelContainer" class="relative w-full max-w-[330px] sm:max-w-[440px] aspect-square flex items-center justify-center select-none my-1">
-            
-            <!-- Мягкое фоновое свечение под колесом -->
-            <div class="absolute inset-4 rounded-full bg-gradient-to-tr from-violet-600/20 via-indigo-500/10 to-cyan-500/20 blur-2xl pointer-events-none"></div>
+          <button id="wheelShuffleBtn" type="button" class="shuffle-pill-btn" title="Перемешать участников">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 3 21 3 21 8"></polyline>
+              <line x1="4" y1="20" x2="21" y2="3"></line>
+              <polyline points="21 16 21 21 16 21"></polyline>
+              <line x1="15" y1="15" x2="21" y2="21"></line>
+              <line x1="4" y1="4" x2="9" y2="9"></line>
+            </svg>
+            <span>Перемешать</span>
+          </button>
+        </div>
 
-            <!-- Внешний стеклянно-металлический обод -->
-            <div class="absolute inset-0 rounded-full p-2 sm:p-2.5 bg-gradient-to-b from-white/90 to-slate-200/70 dark:from-white/[0.12] dark:to-white/[0.03] border border-slate-300/70 dark:border-white/[0.12] shadow-2xl pointer-events-none">
-              <div class="w-full h-full rounded-full border border-black/5 dark:border-black/40"></div>
-            </div>
-
-            <!-- Canvas колеса -->
-            <div class="relative w-[calc(100%-16px)] h-[calc(100%-16px)] sm:w-[calc(100%-20px)] sm:h-[calc(100%-20px)] rounded-full overflow-hidden">
-              <canvas id="wheelCanvas" class="w-full h-full block"></canvas>
-            </div>
-
-            <!-- Верхний физический язычок-указатель (12 часов, угол -PI/2) -->
-            <div id="wheelTicker" class="absolute -top-3 sm:-top-3.5 left-1/2 -translate-x-1/2 z-20 pointer-events-none origin-top drop-shadow-[0_6px_12px_rgba(0,0,0,0.45)]">
-              <svg class="w-10 h-12 sm:w-12 sm:h-14" viewBox="0 0 48 56" fill="none">
-                <defs>
-                  <linearGradient id="tickerGrad" x1="24" y1="0" x2="24" y2="54" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#FFFFFF"/>
-                    <stop offset="55%" stop-color="#E2E8F0"/>
-                    <stop offset="100%" stop-color="#94A3B8"/>
-                  </linearGradient>
-                </defs>
-                <!-- Крепление язычка -->
-                <rect x="15" y="2" width="18" height="10" rx="5" class="fill-slate-900 dark:fill-slate-800 stroke-white/30" stroke-width="1.5"/>
-                <!-- Сам клинок указателя -->
-                <path d="M14 10H34L26.2 49.5C25.7 51.8 22.3 51.8 21.8 49.5L14 10Z" fill="url(#tickerGrad)" stroke="#0F172A" stroke-width="1.5"/>
-                <!-- Ось вращения -->
-                <circle cx="24" cy="11" r="3.5" class="fill-violet-500"/>
+        <div class="wheel-stage">
+          <div id="wheelContainer" class="wheel-container">
+            <!-- Верхний указатель со стрелкой вниз -->
+            <div id="topPointer" class="top-pointer" aria-hidden="true">
+              <svg width="34" height="44" viewBox="0 0 34 44" fill="none">
+                <path d="M17 42L4 11C2.9 8.4 4.8 5.5 7.6 5.5H26.4C29.2 5.5 31.1 8.4 30 11L17 42Z"
+                      fill="#ffffff" stroke="#09090f" stroke-width="2.4" stroke-linejoin="round"/>
+                <circle cx="17" cy="12" r="4" fill="#7c3aed"/>
               </svg>
             </div>
 
-            <!-- Центральная многослойная кнопка КРУТИТЬ -->
-            <button id="spinBtn" type="button"
-              class="spin-hub-btn absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20 w-20 h-20 sm:w-24 sm:h-24 rounded-full p-[2px] bg-gradient-to-b from-violet-400 via-indigo-500 to-cyan-400 transition-all duration-200 cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed focus:outline-none">
-              <span class="w-full h-full rounded-full bg-slate-950/95 dark:bg-[#0B0D14] flex flex-col items-center justify-center text-white shadow-inner border border-white/10">
-                <span class="font-display font-bold text-xs sm:text-sm tracking-wider uppercase bg-gradient-to-r from-white to-slate-300 bg-clip-text text-transparent">
-                  КРУТИТЬ
-                </span>
-                <span class="text-[9px] text-violet-300/80 font-medium tracking-widest uppercase mt-0.5">
-                  GO
-                </span>
-              </span>
+            <div class="wheel-outer-ring">
+              <div class="wheel-canvas-clip">
+                <canvas id="wheelCanvas"></canvas>
+              </div>
+            </div>
+
+            <button id="centerSpinBtn" type="button" class="center-spin-btn" aria-label="Крутить рулетку">
+              <span class="center-spin-main">КРУТИТЬ</span>
+              <span class="center-spin-sub">GO</span>
             </button>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <!-- Нижний ряд Bento-карточек под колесом (3 компактных виджета) -->
-        <div class="grid grid-cols-3 gap-3 sm:gap-4">
-          <div class="rounded-2xl border border-slate-200/80 dark:border-white/[0.08] bg-white/75 dark:bg-white/[0.03] backdrop-blur-xl p-3.5 sm:p-4 shadow-bento-light dark:shadow-bento-dark">
-            <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Активных</div>
-            <div class="mt-1 flex items-baseline gap-1.5">
-              <span id="activeCountStat" class="font-display text-lg sm:text-2xl font-bold text-slate-900 dark:text-white">0</span>
-              <span class="text-[11px] text-slate-400">ник.</span>
+      <!-- Крупный блок результата прямо под колесом (вместо модального окна) -->
+      <section id="underWheelBanner" class="under-wheel-banner" aria-live="polite">
+        <div class="banner-header-row">
+          <span id="bannerTag" class="banner-tag">РЕЗУЛЬТАТ</span>
+          <span id="bannerMeta" class="banner-meta"></span>
+        </div>
+
+        <div class="banner-headline-row">
+          <span id="bannerSwatch" class="banner-swatch"></span>
+          <h2 id="bannerHeadline" class="banner-headline"></h2>
+        </div>
+
+        <div class="banner-actions-row">
+          <button id="bannerKeepBtn" type="button" class="banner-btn banner-btn-keep">Вернуть в колесо</button>
+          <button id="bannerExcludeBtn" type="button" class="banner-btn banner-btn-exclude">Убрать</button>
+          <button id="bannerResetRoundBtn" type="button" class="banner-btn banner-btn-reset">Новый раунд</button>
+        </div>
+      </section>
+
+      <!-- Три метрические карточки в ряд -->
+      <section class="metrics-row" aria-label="Показатели рулетки">
+        <div class="glass-card metric-card">
+          <div class="metric-label">Активных</div>
+          <div class="metric-value-row">
+            <span id="metricActiveCount" class="metric-number">0</span>
+            <span class="metric-unit">ник.</span>
+          </div>
+        </div>
+
+        <div class="glass-card metric-card">
+          <div class="metric-label">Всего долей</div>
+          <div class="metric-value-row">
+            <span id="metricTotalShares" class="metric-number">0</span>
+            <span class="metric-unit">весов</span>
+          </div>
+        </div>
+
+        <div class="glass-card metric-card">
+          <div class="metric-label">Режим</div>
+          <div id="metricModeLabel" class="metric-mode-text">Обычный</div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Правая карточка с вкладками: Участники, Настройки, История -->
+    <section class="glass-card panel-card" aria-label="Панель управления">
+      <div class="tabs-bar" role="tablist">
+        <button id="tabParticipantsBtn" type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab="participants">
+          <span>Участники</span>
+          <span id="tabParticipantsCount" class="tab-count">0</span>
+        </button>
+        <button id="tabSettingsBtn" type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="settings">
+          <span>Настройки</span>
+        </button>
+        <button id="tabHistoryBtn" type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="history">
+          <span>История</span>
+          <span id="tabHistoryCount" class="tab-count">0</span>
+        </button>
+      </div>
+
+      <!-- Вкладка 1: Участники -->
+      <div id="panel-participants" class="tab-panel is-active" role="tabpanel">
+        <form id="addParticipantForm" class="add-row" autocomplete="off">
+          <input id="nicknameInput" type="text" class="text-input" maxlength="40"
+                 placeholder="Введите никнейм..." aria-label="Введите никнейм" />
+          <button type="submit" class="add-submit-btn">+ Добавить</button>
+        </form>
+
+        <div class="actions-toolbar">
+          <button id="importToggleBtn" type="button" class="import-toggle-btn" aria-expanded="false">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="8" y1="6" x2="21" y2="6"></line>
+              <line x1="8" y1="12" x2="21" y2="12"></line>
+              <line x1="8" y1="18" x2="21" y2="18"></line>
+              <line x1="3" y1="6" x2="3.01" y2="6"></line>
+              <line x1="3" y1="12" x2="3.01" y2="12"></line>
+              <line x1="3" y1="18" x2="3.01" y2="18"></line>
+            </svg>
+            <span>Импорт списком</span>
+          </button>
+
+          <div class="quick-links">
+            <button id="listShuffleBtn" type="button" class="link-action">Перемешать</button>
+            <button id="listSortBtn" type="button" class="link-action">А–Я</button>
+            <button id="listClearBtn" type="button" class="link-action is-danger">Очистить</button>
+          </div>
+        </div>
+
+        <div id="importDrawer" class="import-drawer">
+          <textarea id="importTextarea" class="import-textarea"
+                    placeholder="Вставьте никнеймы с новой строки или через запятую..."></textarea>
+          <div class="import-drawer-footer">
+            <span class="import-hint">Построчно или через запятую</span>
+            <button id="importApplyBtn" type="button" class="add-submit-btn" style="padding:6px 12px;font-size:12px;">
+              Добавить список
+            </button>
+          </div>
+        </div>
+
+        <div class="list-legend">
+          <span>Клик по точке — скрыть/показать</span>
+          <span>Множитель — вес шанса</span>
+        </div>
+
+        <div id="participantsList" class="participants-scroll"></div>
+      </div>
+
+      <!-- Вкладка 2: Настройки -->
+      <div id="panel-settings" class="tab-panel" role="tabpanel">
+        <h2 class="settings-heading">Параметры рулетки</h2>
+        <p class="settings-sub">Настройте время вращения и логику раундов</p>
+
+        <div class="settings-section-label">Длительность вращения</div>
+        <div id="durationGroup" class="duration-grid" role="group" aria-label="Длительность вращения">
+          <button type="button" class="duration-btn" data-duration="3">3 сек</button>
+          <button type="button" class="duration-btn is-active" data-duration="5">5 сек</button>
+          <button type="button" class="duration-btn" data-duration="8">8 сек</button>
+          <button type="button" class="duration-btn" data-duration="12">12 сек</button>
+        </div>
+
+        <div class="elimination-box">
+          <div>
+            <div class="elimination-title-row">
+              <span class="elimination-title">Режим «На выбывание»</span>
+              <span class="auto-badge">Auto</span>
             </div>
+            <p class="elimination-desc">Автоматически исключать победителя из колеса сразу после завершения раунда</p>
           </div>
 
-          <div class="rounded-2xl border border-slate-200/80 dark:border-white/[0.08] bg-white/75 dark:bg-white/[0.03] backdrop-blur-xl p-3.5 sm:p-4 shadow-bento-light dark:shadow-bento-dark">
-            <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Всего долей</div>
-            <div class="mt-1 flex items-baseline gap-1.5">
-              <span id="totalWeightStat" class="font-display text-lg sm:text-2xl font-bold text-violet-600 dark:text-violet-400">0</span>
-              <span class="text-[11px] text-slate-400">весов</span>
-            </div>
-          </div>
+          <button id="eliminationSwitch" type="button" class="switch-btn" role="switch"
+                  aria-checked="false" aria-label="Режим На выбывание">
+            <span class="switch-knob"></span>
+          </button>
+        </div>
 
-          <div class="rounded-2xl border border-slate-200/80 dark:border-white/[0.08] bg-white/75 dark:bg-white/[0.03] backdrop-blur-xl p-3.5 sm:p-4 shadow-bento-light dark:shadow-bento-dark">
-            <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Режим</div>
-            <div class="mt-1 flex items-center gap-1.5">
-              <span id="modeBadgeStat" class="font-display text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200 truncate">
-                Обычный
-              </span>
-            </div>
-          </div>
+        <div class="settings-footer">
+          <button id="restoreDemoBtn" type="button" class="restore-link-btn">Восстановить тестовые ники</button>
+          <button id="resetAllListBtn" type="button" class="reset-list-btn">Сбросить список</button>
         </div>
       </div>
 
-      <!-- ПРАВАЯ КОЛОНКА BENTO (5 cols): Управление участниками, Настройки и История -->
-      <div class="lg:col-span-5 flex flex-col gap-5">
-        <section class="rounded-[28px] border border-slate-200/80 dark:border-white/[0.08] bg-white/80 dark:bg-white/[0.03] backdrop-blur-2xl shadow-bento-light dark:shadow-bento-dark overflow-hidden flex flex-col">
-          
-          <!-- Стеклянный переключатель вкладок (Segmented Control) -->
-          <div class="p-2 border-b border-slate-200/70 dark:border-white/[0.07] bg-slate-100/60 dark:bg-black/20">
-            <div class="grid grid-cols-3 gap-1 p-1 rounded-2xl bg-slate-200/60 dark:bg-white/[0.04]">
-              <button type="button" data-tab="participants"
-                class="tab-btn active py-2 px-2.5 rounded-xl text-xs font-semibold transition-all flex items-center justify-center gap-1.5 bg-white dark:bg-white/[0.1] text-slate-900 dark:text-white shadow-sm cursor-pointer">
-                <span>Участники</span>
-                <span id="tabParticipantsBadge" class="px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-violet-500/15 text-violet-600 dark:text-violet-300">0</span>
-              </button>
-              <button type="button" data-tab="settings"
-                class="tab-btn py-2 px-2.5 rounded-xl text-xs font-semibold transition-all flex items-center justify-center gap-1.5 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer">
-                <span>Настройки</span>
-              </button>
-              <button type="button" data-tab="history"
-                class="tab-btn py-2 px-2.5 rounded-xl text-xs font-semibold transition-all flex items-center justify-center gap-1.5 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer">
-                <span>История</span>
-                <span id="tabHistoryBadge" class="px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-slate-200/80 dark:bg-white/[0.08] text-slate-600 dark:text-slate-300">0</span>
-              </button>
-            </div>
+      <!-- Вкладка 3: История -->
+      <div id="panel-history" class="tab-panel" role="tabpanel">
+        <div class="history-top">
+          <div>
+            <h2 class="settings-heading" style="font-size:15px;">Журнал розыгрышей</h2>
+            <p class="settings-sub" style="margin:2px 0 0;">Последние результаты вращений</p>
           </div>
+          <button id="clearHistoryBtn" type="button" class="link-action is-danger">Очистить</button>
+        </div>
 
-          <!-- ВКЛАДКА 1: УЧАСТНИКИ -->
-          <div id="tab-participants" class="tab-panel p-5 flex flex-col gap-4">
-            
-            <!-- Форма добавления одного ника -->
-            <form id="addForm" class="flex items-center gap-2">
-              <div class="relative flex-1">
-                <input id="nicknameInput" type="text" maxlength="40" autocomplete="off"
-                  placeholder="Введите никнейм..."
-                  class="w-full h-11 pl-4 pr-3 rounded-2xl text-sm bg-slate-100/80 dark:bg-white/[0.05] border border-slate-200/90 dark:border-white/[0.08] text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:bg-white dark:focus:bg-white/[0.08] focus:border-violet-500 dark:focus:border-violet-400 transition-all" />
-              </div>
-              <button type="submit"
-                class="btn-tactile h-11 px-4 rounded-2xl bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white text-sm font-semibold shadow-md shadow-violet-600/20 flex items-center justify-center gap-1.5 shrink-0 cursor-pointer">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="12" y1="5" x2="12" y2="19"></line>
-                  <line x1="5" y1="12" x2="19" y2="12"></line>
-                </svg>
-                <span class="hidden sm:inline">Добавить</span>
-              </button>
-            </form>
-
-            <!-- Панель быстрых действий -->
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <button id="toggleBulkBtn" type="button"
-                class="btn-tactile inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-violet-500/10 text-violet-600 dark:text-violet-300 hover:bg-violet-500/20 border border-violet-500/20 cursor-pointer">
-                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="8" y1="6" x2="21" y2="6"></line>
-                  <line x1="8" y1="12" x2="21" y2="12"></line>
-                  <line x1="8" y1="18" x2="21" y2="18"></line>
-                  <line x1="3" y1="6" x2="3.01" y2="6"></line>
-                  <line x1="3" y1="12" x2="3.01" y2="12"></line>
-                  <line x1="3" y1="18" x2="3.01" y2="18"></line>
-                </svg>
-                Импорт списком
-              </button>
-
-              <div class="flex items-center gap-1">
-                <button id="shuffleBtn" type="button" title="Перемешать список"
-                  class="btn-tactile px-2.5 py-1.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.06] cursor-pointer">
-                  Перемешать
-                </button>
-                <button id="sortBtn" type="button" title="Сортировать по алфавиту"
-                  class="btn-tactile px-2.5 py-1.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.06] cursor-pointer">
-                  А–Я
-                </button>
-                <button id="clearAllBtn" type="button" title="Очистить весь список"
-                  class="btn-tactile px-2.5 py-1.5 rounded-xl text-xs font-medium text-rose-600 dark:text-rose-400 hover:bg-rose-500/10 cursor-pointer">
-                  Очистить
-                </button>
-              </div>
-            </div>
-
-            <!-- Блок массового импорта списком -->
-            <div id="bulkAddContainer" class="hidden flex-col gap-2.5 p-3.5 rounded-2xl bg-slate-100/80 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/[0.08]">
-              <div class="flex items-center justify-between">
-                <label for="bulkTextarea" class="text-xs font-medium text-slate-700 dark:text-slate-300">
-                  Ники через Enter или запятую
-                </label>
-                <button id="closeBulkBtn" type="button" class="text-xs text-slate-400 hover:text-slate-600 dark:hover:text-white cursor-pointer">
-                  Закрыть
-                </button>
-              </div>
-              <textarea id="bulkTextarea" rows="4"
-                placeholder="CyberWolf&#10;NeonKira&#10;Vortex_99, ShadowFox"
-                class="w-full p-3 rounded-xl text-xs bg-white dark:bg-obsidian/80 border border-slate-200 dark:border-white/[0.08] text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-violet-500 resize-none"></textarea>
-              <div class="flex items-center justify-end gap-2">
-                <button id="bulkReplaceBtn" type="button"
-                  class="btn-tactile px-3 py-2 rounded-xl text-xs font-medium border border-slate-200 dark:border-white/[0.1] text-slate-700 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-white/[0.08] cursor-pointer">
-                  Заменить список
-                </button>
-                <button id="bulkAppendBtn" type="button"
-                  class="btn-tactile px-3.5 py-2 rounded-xl text-xs font-semibold bg-violet-600 hover:bg-violet-500 text-white cursor-pointer">
-                  Добавить в конец
-                </button>
-              </div>
-            </div>
-
-            <!-- Подсказка по весам -->
-            <div class="flex items-center justify-between text-[11px] text-slate-400 dark:text-slate-500 px-1">
-              <span>Клик по точке — скрыть/показать</span>
-              <span>Множитель — вес шанса</span>
-            </div>
-
-            <!-- Список участников -->
-            <div id="participantsList" class="flex flex-col gap-1.5 max-h-[360px] overflow-y-auto pr-1">
-              <!-- Генерируется через JS -->
-            </div>
-
-            <!-- Пустое состояние -->
-            <div id="emptyParticipantsState" class="hidden py-10 px-4 text-center border border-dashed border-slate-300 dark:border-white/[0.1] rounded-2xl">
-              <p class="text-sm font-semibold text-slate-700 dark:text-slate-200">Список пуст</p>
-              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Добавьте участников вручную или загрузите стартовый набор</p>
-              <button id="resetDemoBtn" type="button"
-                class="btn-tactile mt-4 px-4 py-2 rounded-xl text-xs font-semibold bg-violet-600/15 text-violet-600 dark:text-violet-300 hover:bg-violet-600/25 border border-violet-500/20 cursor-pointer">
-                Загрузить демо-список
-              </button>
-            </div>
-          </div>
-
-          <!-- ВКЛАДКА 2: НАСТРОЙКИ -->
-          <div id="tab-settings" class="tab-panel hidden p-5 flex flex-col gap-5">
-            <div>
-              <h2 class="text-sm font-bold text-slate-900 dark:text-white">Параметры рулетки</h2>
-              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Настройте время вращения и логику раундов</p>
-            </div>
-
-            <!-- Длительность вращения: 3с, 5с, 8с, 12с -->
-            <div class="flex flex-col gap-2.5">
-              <label class="text-xs font-semibold text-slate-700 dark:text-slate-300">Длительность вращения</label>
-              <div class="grid grid-cols-4 gap-2">
-                <button type="button" data-duration="3" class="duration-btn btn-tactile py-2.5 px-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-white/[0.08] cursor-pointer">
-                  3 сек
-                </button>
-                <button type="button" data-duration="5" class="duration-btn btn-tactile py-2.5 px-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-white/[0.08] cursor-pointer">
-                  5 сек
-                </button>
-                <button type="button" data-duration="8" class="duration-btn btn-tactile py-2.5 px-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-white/[0.08] cursor-pointer">
-                  8 сек
-                </button>
-                <button type="button" data-duration="12" class="duration-btn btn-tactile py-2.5 px-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-white/[0.08] cursor-pointer">
-                  12 сек
-                </button>
-              </div>
-            </div>
-
-            <!-- Режим «На выбывание» -->
-            <div class="flex items-center justify-between p-4 rounded-2xl bg-slate-100/80 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/[0.08]">
-              <div class="pr-3">
-                <div class="flex items-center gap-2">
-                  <span class="text-xs font-semibold text-slate-900 dark:text-white">Режим «На выбывание»</span>
-                  <span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-fuchsia-500/15 text-fuchsia-600 dark:text-fuchsia-300">Auto</span>
-                </div>
-                <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
-                  Автоматически исключать победителя из колеса сразу после завершения раунда
-                </div>
-              </div>
-              <button id="autoRemoveToggle" type="button" role="switch" aria-checked="false"
-                class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-slate-300 dark:bg-white/15 transition-colors duration-200 ease-in-out focus:outline-none">
-                <span id="autoRemoveKnob" class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-md ring-0 transition duration-200 ease-in-out translate-x-0"></span>
-              </button>
-            </div>
-
-            <!-- Сброс к исходным примерам -->
-            <div class="pt-3 border-t border-slate-200/70 dark:border-white/[0.07] flex items-center justify-between">
-              <span class="text-xs text-slate-500 dark:text-slate-400">Восстановить тестовые ники</span>
-              <button id="settingsResetDemoBtn" type="button"
-                class="btn-tactile px-3.5 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-white/[0.1] hover:bg-slate-100 dark:hover:bg-white/[0.08] text-slate-700 dark:text-slate-200 cursor-pointer">
-                Сбросить список
-              </button>
-            </div>
-          </div>
-
-          <!-- ВКЛАДКА 3: ИСТОРИЯ ПОБЕДИТЕЛЕЙ -->
-          <div id="tab-history" class="tab-panel hidden p-5 flex flex-col gap-4">
-            <div class="flex items-center justify-between">
-              <div>
-                <h2 class="text-sm font-bold text-slate-900 dark:text-white">История победителей</h2>
-                <p class="text-xs text-slate-500 dark:text-slate-400">Хронология всех розыгрышей</p>
-              </div>
-              <button id="clearHistoryBtn" type="button"
-                class="btn-tactile px-2.5 py-1.5 rounded-xl text-xs font-medium text-rose-600 dark:text-rose-400 hover:bg-rose-500/10 disabled:opacity-40 cursor-pointer">
-                Очистить
-              </button>
-            </div>
-
-            <div id="historyList" class="flex flex-col gap-2 max-h-[390px] overflow-y-auto pr-1">
-              <!-- Генерируется через JS -->
-            </div>
-
-            <div id="emptyHistoryState" class="py-12 px-4 text-center border border-dashed border-slate-300 dark:border-white/[0.1] rounded-2xl">
-              <p class="text-sm font-semibold text-slate-700 dark:text-slate-200">История пока пуста</p>
-              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Запустите рулетку, чтобы записать первого победителя</p>
-            </div>
-          </div>
-
-        </section>
+        <div id="historyList" class="history-list"></div>
       </div>
-    </div>
+    </section>
+
   </main>
 
-  <!-- Модальное окно победителя (Glassmorphism Modal) -->
-  <div id="winnerModal" class="fixed inset-0 z-40 hidden items-center justify-center p-4 bg-slate-950/60 dark:bg-black/75 backdrop-blur-md">
-    <div class="modal-enter w-full max-w-md rounded-[30px] border border-slate-200 dark:border-white/[0.12] bg-white/95 dark:bg-[#11131C]/95 backdrop-blur-2xl p-6 sm:p-8 shadow-2xl text-center relative overflow-hidden">
-      
-      <!-- Верхнее декоративное свечение в модалке -->
-      <div class="absolute -top-20 left-1/2 -translate-x-1/2 w-64 h-40 bg-violet-500/25 blur-3xl pointer-events-none"></div>
+  <!-- Конфетти и модальное окно результата -->
+  <canvas id="confettiCanvas"></canvas>
 
-      <!-- Кубок / Иконка -->
-      <div class="relative mx-auto w-14 h-14 rounded-2xl bg-gradient-to-br from-violet-500/20 to-cyan-500/20 border border-violet-500/30 text-violet-600 dark:text-violet-300 flex items-center justify-center mb-4 shadow-glow-accent">
-        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
-          <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
-          <path d="M4 22h16"></path>
-          <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
-          <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
-          <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
-        </svg>
+  <div id="resultModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="resultModalTag">
+    <div class="result-modal-card">
+      <span id="resultModalTag" class="result-tag">Результат вращения</span>
+
+      <div class="result-winner-box">
+        <h3 id="resultWinnerTitle" class="result-winner-name">
+          <span id="resultSwatch" class="result-swatch"></span>
+          <span id="resultWinnerName">—</span>
+        </h3>
+        <div id="resultWinnerSub" class="result-sub"></div>
       </div>
 
-      <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-violet-600 dark:text-violet-400">
-        Победитель раунда
-      </p>
-      
-      <!-- Карточка имени победителя -->
-      <div class="my-4 px-5 py-4 rounded-2xl bg-slate-100/90 dark:bg-white/[0.05] border border-slate-200/80 dark:border-white/[0.08] flex flex-col items-center justify-center gap-2">
-        <div class="flex items-center justify-center gap-2.5 max-w-full">
-          <span id="winnerColorBadge" class="w-3.5 h-3.5 rounded-full shrink-0 shadow-sm"></span>
-          <h3 id="winnerNameDisplay" class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white break-all">
-            Никнейм
-          </h3>
-        </div>
-        <!-- Статистика шанса победы -->
-        <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-white/80 dark:bg-white/[0.06] text-slate-600 dark:text-slate-300 border border-slate-200/60 dark:border-white/[0.06]">
-          <span>Шанс победы:</span>
-          <strong id="winnerChanceDisplay" class="text-violet-600 dark:text-violet-300 font-bold">0%</strong>
-          <span id="winnerWeightDisplay" class="text-slate-400">(вес ×1)</span>
-        </div>
+      <div class="result-actions">
+        <button id="modalKeepBtn" type="button" class="modal-btn modal-btn-keep">Оставить в списке</button>
+        <button id="modalExcludeBtn" type="button" class="modal-btn modal-btn-exclude">Исключить из колеса</button>
       </div>
-
-      <p id="autoRemovedHint" class="hidden text-xs text-emerald-600 dark:text-emerald-400 mb-4 font-medium">
-        Режим «На выбывание»: участник автоматически исключён из колеса.
-      </p>
-
-      <!-- Кнопки действий -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-6">
-        <button id="keepWinnerBtn" type="button"
-          class="btn-tactile w-full py-3 px-4 rounded-2xl text-xs sm:text-sm font-semibold border border-slate-200 dark:border-white/[0.1] bg-white dark:bg-white/[0.05] hover:bg-slate-100 dark:hover:bg-white/[0.1] text-slate-800 dark:text-slate-200 cursor-pointer">
-          Оставить
-        </button>
-        <button id="removeWinnerBtn" type="button"
-          class="btn-tactile w-full py-3 px-4 rounded-2xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-rose-600 to-pink-600 hover:from-rose-500 hover:to-pink-500 text-white shadow-lg shadow-rose-600/20 cursor-pointer">
-          Исключить из списка
-        </button>
-      </div>
-    </div>
-  </div>
+      <button id="modalContinueBtn" type="button" class="modal-btn modal-btn-continue">Продолжить</button>
+  <!-- Конфетти поверх сцены -->
+  <canvas id="confettiCanvas"></canvas>
 
   <script>
     (() => {
       'use strict';
 
-      // ==========================================
-      // 1. КОНСТАНТЫ И НЕОНОВО-ПАСТЕЛЬНАЯ ПАЛИТРА
-      // ==========================================
-      const STORAGE_KEY = 'modern_bento_wheel_ru_v2';
-      const WEIGHT_STEPS = [1, 2, 3, 5];
-
-      // Современная палитра с градиентными оттенками для секторов
+      /* =====================================================================
+         1. КОНСТАНТЫ, ПРЕСЕТЫ И СОСТОЯНИЕ С PERSISTENCE В LOCALSTORAGE
+         ===================================================================== */
+      const STORAGE_KEY = 'ruletka_nikov_studio_state_v1';
+      const WEIGHTS_CYCLE = [1, 2, 3, 5];
       const PALETTE = [
-        { bg: '#7C3AED', light: '#8B5CF6', text: '#FFFFFF' }, // Electric Violet
-        { bg: '#0891B2', light: '#06B6D4', text: '#FFFFFF' }, // Cyber Cyan
-        { bg: '#DB2777', light: '#EC4899', text: '#FFFFFF' }, // Neon Rose
-        { bg: '#059669', light: '#10B981', text: '#FFFFFF' }, // Mint Emerald
-        { bg: '#D97706', light: '#F59E0B', text: '#FFFFFF' }, // Warm Amber
-        { bg: '#2563EB', light: '#3B82F6', text: '#FFFFFF' }, // Cobalt Blue
-        { bg: '#9333EA', light: '#A855F7', text: '#FFFFFF' }, // Purple
-        { bg: '#0D9488', light: '#14B8A6', text: '#FFFFFF' }, // Teal
-        { bg: '#E11D48', light: '#F43F5E', text: '#FFFFFF' }, // Crimson
-        { bg: '#4F46E5', light: '#6366F1', text: '#FFFFFF' }, // Indigo
+        '#7c3aed', '#06b6d4', '#ec4899', '#10b981',
+        '#f59e0b', '#3b82f6', '#a855f7', '#ef4444'
       ];
 
-      const DEFAULT_NAMES = [
-        'CyberWolf',
-        'Kira_Neon',
-        'Vortex_99',
-        'LinaStar',
-        'ShadowFox',
-        'Aether_X',
-        'Misha_GG',
-        'NovaLight'
+      const DEMO_PARTICIPANTS = [
+        { name: 'enotixxx', weight: 1, active: true, color: '#7c3aed' },
+        { name: 'nova_wave', weight: 2, active: true, color: '#06b6d4' },
+        { name: 'pixel_fox', weight: 1, active: true, color: '#ec4899' },
+        { name: 'kuro_dev', weight: 3, active: true, color: '#10b981' },
+        { name: 'solaris', weight: 1, active: true, color: '#f59e0b' },
+        { name: 'mira_v', weight: 1, active: true, color: '#3b82f6' },
       ];
 
-      // Указатель расположен строго сверху (12 часов = -PI / 2 в системе Canvas)
-      const POINTER_ANGLE = -Math.PI / 2;
+      const POINTER_ANGLE = -Math.PI / 2; // Верхняя точка (12 часов)
+      const TWO_PI = Math.PI * 2;
 
-      // ==========================================
-      // 2. СОСТОЯНИЕ ПРИЛОЖЕНИЯ
-      // ==========================================
-      let state = {
-        participants: [], // { id, name, weight, active }
-        history: [],      // { id, name, color, chance, timestamp }
-        settings: {
-          duration: 5,      // 3, 5, 8, 12 секунд
-          autoRemove: false,
-          soundEnabled: true,
-          theme: 'dark'     // По умолчанию глубокая тёмная тема ('dark' | 'light')
+      function createId() {
+        return 'p-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7);
+      }
+
+      function buildDemoList() {
+        return DEMO_PARTICIPANTS.map((item) => ({
+          id: createId(),
+          name: item.name,
+          weight: item.weight,
+          active: item.active,
+          color: item.color,
+        }));
+      }
+
+      function defaultState() {
+        return {
+          participants: buildDemoList(),
+          durationSec: 5,
+          eliminationAuto: false,
+          history: [],
+          theme: 'dark',
+          sound: true,
+        };
+      }
+
+      function loadState() {
+        const fallback = defaultState();
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return fallback;
+          const parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed !== 'object') return fallback;
+
+          const participants = Array.isArray(parsed.participants)
+            ? parsed.participants
+                .filter((p) => p && typeof p === 'object' && typeof p.name === 'string')
+                .map((p, idx) => ({
+                  id: typeof p.id === 'string' && p.id ? p.id : createId(),
+                  name: p.name.trim().slice(0, 40) || `Участник ${idx + 1}`,
+                  weight: WEIGHTS_CYCLE.includes(Number(p.weight)) ? Number(p.weight) : 1,
+                  active: typeof p.active === 'boolean' ? p.active : true,
+                  color: typeof p.color === 'string' && /^#[0-9a-fA-F]{6}$/.test(p.color)
+                    ? p.color
+                    : PALETTE[idx % PALETTE.length],
+                }))
+            : fallback.participants;
+
+          const durationSec = [3, 5, 8, 12].includes(Number(parsed.durationSec))
+            ? Number(parsed.durationSec)
+            : 5;
+
+          const eliminationAuto = Boolean(parsed.eliminationAuto);
+
+          const history = Array.isArray(parsed.history)
+            ? parsed.history
+                .filter((h) => h && typeof h === 'object' && typeof h.name === 'string')
+                .slice(0, 100)
+                .map((h) => ({
+                  id: typeof h.id === 'string' ? h.id : createId(),
+                  name: h.name,
+                  color: typeof h.color === 'string' ? h.color : '#7c3aed',
+                  action: h.action === 'excluded' ? 'excluded' : 'winner',
+                  modeLabel: typeof h.modeLabel === 'string' ? h.modeLabel : 'Обычный',
+                  time: typeof h.time === 'string' ? h.time : '',
+                }))
+            : [];
+
+          const theme = parsed.theme === 'light' ? 'light' : 'dark';
+          const sound = typeof parsed.sound === 'boolean' ? parsed.sound : true;
+
+          return { participants, durationSec, eliminationAuto, history, theme, sound };
+        } catch (_err) {
+          return fallback;
         }
-      };
+      }
 
-      let wheelState = {
-        currentAngle: 0,
-        isSpinning: false,
-        startAngle: 0,
-        targetAngle: 0,
-        spinStartTime: 0,
-        spinDurationMs: 5000,
-        lastSegmentIndex: -1,
-        selectedWinnerId: null
-      };
+      let state = loadState();
 
-      // ==========================================
-      // 3. ЗВУКОВОЙ СИНТЕЗАТОР (Web Audio API)
-      // ==========================================
-      class SoundEngine {
+      function saveState() {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (_err) {
+          // Игнорируем ограничения хранилища
+        }
+      }
+
+      /* =====================================================================
+         2. ЗВУКОВОЙ СИНТЕЗАТОР (WEB AUDIO API)
+         ===================================================================== */
+      class StudioAudio {
         constructor() {
           this.ctx = null;
         }
 
-        init() {
+        ensure() {
+          if (!state.sound) return null;
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return null;
           if (!this.ctx) {
-            const AudioCtx = window.AudioContext || window.webkitAudioContext;
-            if (AudioCtx) this.ctx = new AudioCtx();
+            this.ctx = new AudioCtx();
           }
-          if (this.ctx && this.ctx.state === 'suspended') {
+          if (this.ctx.state === 'suspended') {
             this.ctx.resume().catch(() => {});
           }
+          return this.ctx;
         }
 
-        // Современный тактильный щелчок при прохождении язычка через разделитель
-        playTick(speedRatio = 1) {
-          if (!state.settings.soundEnabled) return;
-          this.init();
-          if (!this.ctx) return;
+        tick(strength = 1) {
+          if (!state.sound) return;
+          const ctx = this.ensure();
+          if (!ctx) return;
 
-          try {
-            const now = this.ctx.currentTime;
-            const osc = this.ctx.createOscillator();
-            const gain = this.ctx.createGain();
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          const s = Math.max(0.2, Math.min(1.6, strength));
 
-            const freq = 580 + Math.min(340, speedRatio * 240);
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(540 + s * 240, now);
+          osc.frequency.exponentialRampToValueAtTime(160, now + 0.032);
+
+          gain.gain.setValueAtTime(0.08 * Math.min(1.2, s), now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.035);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.038);
+        }
+
+        winChord() {
+          if (!state.sound) return;
+          const ctx = this.ensure();
+          if (!ctx) return;
+
+          const now = ctx.currentTime;
+          const freqs = [523.25, 659.25, 783.99, 1046.5];
+          freqs.forEach((f, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            const t = now + idx * 0.065;
+
             osc.type = 'sine';
-            osc.frequency.setValueAtTime(freq, now);
-            osc.frequency.exponentialRampToValueAtTime(160, now + 0.032);
+            osc.frequency.setValueAtTime(f, t);
 
-            gain.gain.setValueAtTime(0.085, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.032);
+            gain.gain.setValueAtTime(0.001, t);
+            gain.gain.linearRampToValueAtTime(0.085, t + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + 0.45);
 
             osc.connect(gain);
-            gain.connect(this.ctx.destination);
-
-            osc.start(now);
-            osc.stop(now + 0.036);
-          } catch (e) {}
+            gain.connect(ctx.destination);
+            osc.start(t);
+            osc.stop(t + 0.48);
+          });
         }
 
-        // Мягкий футуристичный аккорд победы
-        playWin() {
-          if (!state.settings.soundEnabled) return;
-          this.init();
-          if (!this.ctx) return;
+        excludeChord() {
+          if (!state.sound) return;
+          const ctx = this.ensure();
+          if (!ctx) return;
 
-          try {
-            const now = this.ctx.currentTime;
-            // Fmaj9 арпеджио (F5, A5, C6, E6, G6)
-            const notes = [698.46, 880.00, 1046.50, 1318.51, 1567.98];
-            notes.forEach((freq, idx) => {
-              const osc = this.ctx.createOscillator();
-              const gain = this.ctx.createGain();
-              const startTime = now + idx * 0.065;
+          const now = ctx.currentTime;
+          const freqs = [440, 349.23, 277.18];
+          freqs.forEach((f, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            const t = now + idx * 0.075;
 
-              osc.type = 'triangle';
-              osc.frequency.setValueAtTime(freq, startTime);
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(f, t);
 
-              gain.gain.setValueAtTime(0.001, startTime);
-              gain.gain.linearRampToValueAtTime(0.09, startTime + 0.025);
-              gain.gain.exponentialRampToValueAtTime(0.0008, startTime + 0.85);
+            gain.gain.setValueAtTime(0.001, t);
+            gain.gain.linearRampToValueAtTime(0.08, t + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + 0.34);
 
-              osc.connect(gain);
-              gain.connect(this.ctx.destination);
-
-              osc.start(startTime);
-              osc.stop(startTime + 0.9);
-            });
-          } catch (e) {}
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(t);
+            osc.stop(t + 0.36);
+          });
         }
       }
 
-      const sound = new SoundEngine();
+      const audio = new StudioAudio();
 
-      // ==========================================
-      // 4. DOM ЭЛЕМЕНТЫ
-      // ==========================================
-      const wheelCanvas = document.getElementById('wheelCanvas');
-      const wheelCtx = wheelCanvas.getContext('2d');
-      const wheelContainer = document.getElementById('wheelContainer');
-      const wheelTicker = document.getElementById('wheelTicker');
-      const spinBtn = document.getElementById('spinBtn');
-
-      const pointerColorDot = document.getElementById('pointerColorDot');
-      const currentPointerLabel = document.getElementById('currentPointerLabel');
-      const activeCountStat = document.getElementById('activeCountStat');
-      const totalWeightStat = document.getElementById('totalWeightStat');
-      const modeBadgeStat = document.getElementById('modeBadgeStat');
-
-      const addForm = document.getElementById('addForm');
-      const nicknameInput = document.getElementById('nicknameInput');
-      const participantsListEl = document.getElementById('participantsList');
-      const emptyParticipantsState = document.getElementById('emptyParticipantsState');
-
-      const toggleBulkBtn = document.getElementById('toggleBulkBtn');
-      const bulkAddContainer = document.getElementById('bulkAddContainer');
-      const closeBulkBtn = document.getElementById('closeBulkBtn');
-      const bulkTextarea = document.getElementById('bulkTextarea');
-      const bulkAppendBtn = document.getElementById('bulkAppendBtn');
-      const bulkReplaceBtn = document.getElementById('bulkReplaceBtn');
-
-      const shuffleBtn = document.getElementById('shuffleBtn');
-      const quickShuffleWheelBtn = document.getElementById('quickShuffleWheelBtn');
-      const sortBtn = document.getElementById('sortBtn');
-      const clearAllBtn = document.getElementById('clearAllBtn');
-      const resetDemoBtn = document.getElementById('resetDemoBtn');
-      const settingsResetDemoBtn = document.getElementById('settingsResetDemoBtn');
-
-      const historyListEl = document.getElementById('historyList');
-      const emptyHistoryState = document.getElementById('emptyHistoryState');
-      const clearHistoryBtn = document.getElementById('clearHistoryBtn');
-
-      const tabParticipantsBadge = document.getElementById('tabParticipantsBadge');
-      const tabHistoryBadge = document.getElementById('tabHistoryBadge');
-
+      /* =====================================================================
+         3. ЭЛЕМЕНТЫ ИНТЕРФЕЙСА И СОСТОЯНИЕ ВРАЩЕНИЯ / МОДАЛКИ
+         ===================================================================== */
       const soundToggleBtn = document.getElementById('soundToggleBtn');
       const soundOnIcon = document.getElementById('soundOnIcon');
       const soundOffIcon = document.getElementById('soundOffIcon');
-
       const themeToggleBtn = document.getElementById('themeToggleBtn');
       const sunIcon = document.getElementById('sunIcon');
       const moonIcon = document.getElementById('moonIcon');
 
-      const autoRemoveToggle = document.getElementById('autoRemoveToggle');
-      const autoRemoveKnob = document.getElementById('autoRemoveKnob');
+      const statusPill = document.getElementById('statusPill');
+      const statusText = document.getElementById('statusText');
+      const wheelShuffleBtn = document.getElementById('wheelShuffleBtn');
+      const wheelContainer = document.getElementById('wheelContainer');
+      const wheelCanvas = document.getElementById('wheelCanvas');
+      const ctx = wheelCanvas.getContext('2d');
+      const topPointer = document.getElementById('topPointer');
+      const centerSpinBtn = document.getElementById('centerSpinBtn');
 
-      const winnerModal = document.getElementById('winnerModal');
-      const winnerNameDisplay = document.getElementById('winnerNameDisplay');
-      const winnerColorBadge = document.getElementById('winnerColorBadge');
-      const winnerChanceDisplay = document.getElementById('winnerChanceDisplay');
-      const winnerWeightDisplay = document.getElementById('winnerWeightDisplay');
-      const autoRemovedHint = document.getElementById('autoRemovedHint');
-      const keepWinnerBtn = document.getElementById('keepWinnerBtn');
-      const removeWinnerBtn = document.getElementById('removeWinnerBtn');
+      const metricActiveCount = document.getElementById('metricActiveCount');
+      const metricTotalShares = document.getElementById('metricTotalShares');
+      const metricModeLabel = document.getElementById('metricModeLabel');
+
+      const tabButtons = Array.from(document.querySelectorAll('.tab-btn'));
+      const tabPanels = {
+        participants: document.getElementById('panel-participants'),
+        settings: document.getElementById('panel-settings'),
+        history: document.getElementById('panel-history'),
+      };
+      const tabParticipantsCount = document.getElementById('tabParticipantsCount');
+      const tabHistoryCount = document.getElementById('tabHistoryCount');
+
+      const addParticipantForm = document.getElementById('addParticipantForm');
+      const nicknameInput = document.getElementById('nicknameInput');
+      const importToggleBtn = document.getElementById('importToggleBtn');
+      const importDrawer = document.getElementById('importDrawer');
+      const importTextarea = document.getElementById('importTextarea');
+      const importApplyBtn = document.getElementById('importApplyBtn');
+      const listShuffleBtn = document.getElementById('listShuffleBtn');
+      const listSortBtn = document.getElementById('listSortBtn');
+      const listClearBtn = document.getElementById('listClearBtn');
+      const participantsList = document.getElementById('participantsList');
+
+      const durationButtons = Array.from(document.querySelectorAll('.duration-btn'));
+      const eliminationSwitch = document.getElementById('eliminationSwitch');
+      const restoreDemoBtn = document.getElementById('restoreDemoBtn');
+      const resetAllListBtn = document.getElementById('resetAllListBtn');
+
+      const clearHistoryBtn = document.getElementById('clearHistoryBtn');
+      const historyList = document.getElementById('historyList');
 
       const confettiCanvas = document.getElementById('confettiCanvas');
-      const confettiCtx = confettiCanvas.getContext('2d');
+      const cctx = confettiCanvas.getContext('2d');
+      const underWheelBanner = document.getElementById('underWheelBanner');
+      const bannerTag = document.getElementById('bannerTag');
+      const bannerMeta = document.getElementById('bannerMeta');
+      const bannerSwatch = document.getElementById('bannerSwatch');
+      const bannerHeadline = document.getElementById('bannerHeadline');
+      const bannerKeepBtn = document.getElementById('bannerKeepBtn');
+      const bannerExcludeBtn = document.getElementById('bannerExcludeBtn');
+      const bannerResetRoundBtn = document.getElementById('bannerResetRoundBtn');
 
-      // ==========================================
-      // 5. УТИЛИТЫ И LOCALSTORAGE
-      // ==========================================
-      function uid() {
-        return Date.now().toString(36) + Math.random().toString(36).substring(2, 7);
+      let currentAngle = 0;
+      let startAngle = 0;
+      let targetAngle = 0;
+      let spinStartTime = 0;
+      let isSpinning = false;
+      let spinRafId = null;
+      let lastTickSegmentIdx = -1;
+
+      let activeResultParticipantId = null;
+      let activeResultAutoExcluded = false;
+      let highlightedId = null;
+
+      /* =====================================================================
+         4. ВЫЧИСЛЕНИЕ ДОЛЕЙ, ПРОЦЕНТОВ И СЕКТОРОВ КОЛЕСА
+         ===================================================================== */
+      function getActiveParticipants() {
+        return state.participants.filter((p) => p.active);
       }
 
-      function saveState() {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        } catch (e) {}
+      function getTotalShares() {
+        return getActiveParticipants().reduce((acc, p) => acc + p.weight, 0);
       }
 
-      function loadState() {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (raw) {
-            const parsed = JSON.parse(raw);
-            if (parsed && Array.isArray(parsed.participants)) {
-              state.participants = parsed.participants;
-              state.history = Array.isArray(parsed.history) ? parsed.history : [];
-              state.settings = {
-                ...state.settings,
-                ...(parsed.settings || {})
-              };
-              return;
-            }
-          }
-        } catch (e) {}
-
-        state.participants = DEFAULT_NAMES.map(name => ({
-          id: uid(),
-          name,
-          weight: 1,
-          active: true
-        }));
+      function getChancePercent(participant, totalShares) {
+        if (!participant.active || totalShares <= 0) return 0;
+        return Math.round((participant.weight / totalShares) * 100);
       }
 
-      let toastTimer = null;
-      function showToast(text) {
-        const toast = document.getElementById('toast');
-        const toastText = document.getElementById('toastText');
-        toastText.textContent = text;
-        toast.classList.remove('opacity-0', 'translate-y-3');
-        toast.classList.add('opacity-100', 'translate-y-0');
+      function computeWheelSegments() {
+        const active = getActiveParticipants();
+        const total = active.reduce((sum, p) => sum + p.weight, 0);
+        if (active.length === 0 || total <= 0) {
+          return { segments: [], totalShares: 0 };
+        }
 
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => {
-          toast.classList.remove('opacity-100', 'translate-y-0');
-          toast.classList.add('opacity-0', 'translate-y-3');
-        }, 2300);
-      }
-
-      function getPaletteItem(index) {
-        return PALETTE[index % PALETTE.length];
-      }
-
-      function getActiveSegments() {
-        const active = state.participants.filter(p => p.active && p.weight > 0);
-        const totalWeight = active.reduce((sum, p) => sum + p.weight, 0);
-        let currentStart = 0;
-
-        return active.map((p, idx) => {
-          const sliceAngle = (p.weight / totalWeight) * (Math.PI * 2);
-          const pal = getPaletteItem(idx);
-          const chancePercent = totalWeight > 0 ? ((p.weight / totalWeight) * 100) : 0;
-          const seg = {
+        let cursor = 0;
+        const segments = active.map((p, idx) => {
+          const span = (p.weight / total) * TWO_PI;
+          const start = cursor;
+          const end = idx === active.length - 1 ? TWO_PI : cursor + span;
+          cursor = end;
+          return {
             ...p,
-            colorIndex: idx,
-            color: pal.bg,
-            lightColor: pal.light,
-            textColor: pal.text,
-            chancePercent,
-            totalWeight,
-            startAngle: currentStart,
-            endAngle: currentStart + sliceAngle,
-            sliceAngle
+            segIndex: idx,
+            startAngle: start,
+            endAngle: end,
+            angleSpan: end - start,
           };
-          currentStart += sliceAngle;
-          return seg;
         });
+
+        return { segments, totalShares: total };
       }
 
-      // ==========================================
-      // 6. УЛЬТРАСОВРЕМЕННАЯ ОТРИСОВКА КОЛЕСА
-      // ==========================================
+      function getSegmentIndexAtPointer(segments, angle) {
+        if (!segments || segments.length === 0) return -1;
+        const local = (((POINTER_ANGLE - angle) % TWO_PI) + TWO_PI) % TWO_PI;
+        for (let i = 0; i < segments.length; i++) {
+          const s = segments[i];
+          if (local >= s.startAngle && local < s.endAngle) return i;
+        }
+        return segments.length - 1;
+      }
+
+      function pickWeightedSegmentIndex(segments, totalShares) {
+        const r = Math.random() * totalShares;
+        let acc = 0;
+        for (let i = 0; i < segments.length; i++) {
+          acc += segments[i].weight;
+          if (r < acc) return i;
+        }
+        return segments.length - 1;
+      }
+
+      function computeTargetAngle(segment, fromAngle, turns) {
+        const pad = Math.min(segment.angleSpan * 0.16, 0.08);
+        const usable = Math.max(0.002, segment.angleSpan - pad * 2);
+        const desiredLocal = segment.startAngle + pad + Math.random() * usable;
+
+        const desiredMod = (((POINTER_ANGLE - desiredLocal) % TWO_PI) + TWO_PI) % TWO_PI;
+        const currentMod = ((fromAngle % TWO_PI) + TWO_PI) % TWO_PI;
+        let delta = desiredMod - currentMod;
+        if (delta < 0) delta += TWO_PI;
+
+        return fromAngle + turns * TWO_PI + delta;
+      }
+
+      /* =====================================================================
+         5. ОТРИСОВКА КОЛЕСА НА CANVAS
+         ===================================================================== */
       function resizeWheelCanvas() {
         const rect = wheelContainer.getBoundingClientRect();
+        const inner = Math.max(220, Math.floor((rect.width || 380) - 20));
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        const size = Math.max(220, Math.floor(rect.width - 20));
 
-        wheelCanvas.width = size * dpr;
-        wheelCanvas.height = size * dpr;
-        wheelCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        wheelCanvas.width = Math.round(inner * dpr);
+        wheelCanvas.height = Math.round(inner * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         drawWheel();
       }
 
       function drawWheel() {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        if (!wheelCanvas.width || !wheelCanvas.height) {
+          wheelCanvas.width = Math.round(360 * dpr);
+          wheelCanvas.height = Math.round(360 * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
         const size = wheelCanvas.width / dpr;
         const cx = size / 2;
         const cy = size / 2;
         const radius = size / 2;
-        const isDark = state.settings.theme === 'dark';
 
-        wheelCtx.clearRect(0, 0, size, size);
+        ctx.clearRect(0, 0, size, size);
 
-        const segments = getActiveSegments();
+        const { segments } = computeWheelSegments();
 
-        // Пустое состояние
         if (segments.length === 0) {
-          wheelCtx.beginPath();
-          wheelCtx.arc(cx, cy, radius, 0, Math.PI * 2);
-          wheelCtx.fillStyle = isDark ? '#131620' : '#E2E8F0';
-          wheelCtx.fill();
+          ctx.beginPath();
+          ctx.arc(cx, cy, radius, 0, TWO_PI);
+          ctx.fillStyle = state.theme === 'dark' ? '#13131d' : '#eceef6';
+          ctx.fill();
 
-          wheelCtx.fillStyle = isDark ? '#64748B' : '#475569';
-          wheelCtx.font = '600 14px "Plus Jakarta Sans", Inter, sans-serif';
-          wheelCtx.textAlign = 'center';
-          wheelCtx.textBaseline = 'middle';
-          wheelCtx.fillText('Добавьте участников', cx, cy - 64);
-          updatePointerReadout(null);
+          ctx.fillStyle = state.theme === 'dark' ? '#67677d' : '#6b7280';
+          ctx.font = '600 13px -apple-system, BlinkMacSystemFont, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('Нет активных участников', cx, cy - 64);
           return;
         }
 
-        // Отрисовка каждого сектора с радиальным градиентом
+        const dividerColor = getComputedStyle(document.documentElement)
+          .getPropertyValue('--wheel-divider').trim() || 'rgba(7,7,12,0.6)';
+
         segments.forEach((seg) => {
-          const start = seg.startAngle + wheelState.currentAngle;
-          const end = seg.endAngle + wheelState.currentAngle;
+          const start = seg.startAngle + currentAngle;
+          const end = seg.endAngle + currentAngle;
+          const isHighlighted = !isSpinning && highlightedId === seg.id;
 
-          const grad = wheelCtx.createRadialGradient(cx, cy, radius * 0.14, cx, cy, radius);
-          grad.addColorStop(0, seg.bg);
-          grad.addColorStop(1, seg.lightColor);
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.arc(cx, cy, radius, start, end);
+          ctx.closePath();
+          ctx.fillStyle = seg.color;
+          ctx.fill();
 
-          wheelCtx.beginPath();
-          wheelCtx.moveTo(cx, cy);
-          wheelCtx.arc(cx, cy, radius, start, end);
-          wheelCtx.closePath();
-
-          wheelCtx.fillStyle = grad;
-          wheelCtx.fill();
-
-          // Светящиеся тонкие разделители между секторами
-          if (segments.length > 1) {
-            wheelCtx.lineWidth = 1.75;
-            wheelCtx.strokeStyle = isDark ? 'rgba(255, 255, 255, 0.22)' : 'rgba(255, 255, 255, 0.85)';
-            wheelCtx.stroke();
+          if (isHighlighted) {
+            ctx.save();
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.24)';
+            ctx.fill();
+            ctx.lineWidth = 3;
+            ctx.strokeStyle = '#ffffff';
+            ctx.stroke();
+            ctx.restore();
           }
 
-          // Текст участника внутри сектора
-          const midAngle = start + seg.sliceAngle / 2;
-          wheelCtx.save();
-          wheelCtx.translate(cx, cy);
-          wheelCtx.rotate(midAngle);
+          if (segments.length > 1) {
+            ctx.beginPath();
+            ctx.moveTo(cx, cy);
+            ctx.arc(cx, cy, radius, start, end);
+            ctx.closePath();
+            ctx.lineWidth = 1.5;
+            ctx.strokeStyle = dividerColor;
+            ctx.stroke();
+          }
 
-          const arcLengthAtText = radius * 0.62 * seg.sliceAngle;
-          let fontSize = Math.min(16, Math.max(10, Math.floor(arcLengthAtText * 0.48)));
-          if (segments.length <= 4) fontSize = 16;
-          if (segments.length > 24) fontSize = 10;
+          // Читаемая подпись ника на секторе
+          const mid = start + seg.angleSpan / 2;
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(mid);
 
-          wheelCtx.font = `700 ${fontSize}px "Plus Jakarta Sans", Inter, sans-serif`;
-          wheelCtx.fillStyle = seg.textColor;
-          wheelCtx.shadowColor = 'rgba(0, 0, 0, 0.28)';
-          wheelCtx.shadowBlur = 4;
-          wheelCtx.textAlign = 'right';
-          wheelCtx.textBaseline = 'middle';
+          const arcSpan = radius * 0.64 * seg.angleSpan;
+          const fontSize = Math.max(10, Math.min(15, Math.floor(arcSpan * 0.44)));
+          ctx.font = `700 ${fontSize}px -apple-system, BlinkMacSystemFont, sans-serif`;
+          ctx.fillStyle = '#ffffff';
+          ctx.textAlign = 'right';
+          ctx.textBaseline = 'middle';
+          ctx.shadowColor = 'rgba(0, 0, 0, 0.6)';
+          ctx.shadowBlur = 4;
 
-          const innerMargin = size * 0.19;
-          const outerMargin = radius - 18;
-          const maxTextWidth = Math.max(38, outerMargin - innerMargin);
+          const innerEdge = size * 0.18;
+          const outerEdge = radius - 16;
+          const maxTextW = Math.max(20, outerEdge - innerEdge);
 
-          let label = seg.weight > 1 ? `${seg.name} ×${seg.weight}` : seg.name;
-          if (wheelCtx.measureText(label).width > maxTextWidth) {
-            while (label.length > 1 && wheelCtx.measureText(label + '…').width > maxTextWidth) {
+          let label = seg.name;
+          if (ctx.measureText(label).width > maxTextW) {
+            while (label.length > 1 && ctx.measureText(label + '…').width > maxTextW) {
               label = label.slice(0, -1);
             }
             label += '…';
           }
 
-          if (seg.sliceAngle > 0.06) {
-            wheelCtx.fillText(label, outerMargin, 0);
+          if (seg.angleSpan > 0.045) {
+            ctx.fillText(label, outerEdge, 0);
           }
 
-          wheelCtx.restore();
+          ctx.restore();
         });
 
-        // Стеклянный блик (Glass Sheen) поверх колеса для глубины
-        const glassOverlay = wheelCtx.createLinearGradient(0, 0, size, size);
-        glassOverlay.addColorStop(0, 'rgba(255, 255, 255, 0.14)');
-        glassOverlay.addColorStop(0.45, 'rgba(255, 255, 255, 0.0)');
-        glassOverlay.addColorStop(1, 'rgba(0, 0, 0, 0.16)');
-
-        wheelCtx.beginPath();
-        wheelCtx.arc(cx, cy, radius, 0, Math.PI * 2);
-        wheelCtx.fillStyle = glassOverlay;
-        wheelCtx.fill();
-
-        // Внутренний светящийся ободок
-        wheelCtx.beginPath();
-        wheelCtx.arc(cx, cy, radius - 1, 0, Math.PI * 2);
-        wheelCtx.lineWidth = 2;
-        wheelCtx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
-        wheelCtx.stroke();
-
-        // Определяем текущий сектор под верхним указателем (-PI / 2)
-        const currentSeg = getSegmentAtTopPointer(segments, wheelState.currentAngle);
-        updatePointerReadout(currentSeg);
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius - 0.75, 0, TWO_PI);
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.16)';
+        ctx.stroke();
       }
 
-      // Расчёт сектора под верхним указателем (-PI / 2)
-      function getSegmentAtTopPointer(segments, wheelAngle) {
-        if (!segments.length) return null;
-        const twoPi = Math.PI * 2;
-        // Переводим мировой угол верхнего указателя (-PI/2) в локальные координаты колеса
-        const localAngle = (((POINTER_ANGLE - wheelAngle) % twoPi) + twoPi) % twoPi;
-
-        for (let i = 0; i < segments.length; i++) {
-          if (localAngle >= segments[i].startAngle && localAngle < segments[i].endAngle) {
-            return { segment: segments[i], index: i };
-          }
-        }
-        return { segment: segments[0], index: 0 };
+      function triggerPointerBounce() {
+        topPointer.classList.remove('is-ticking');
+        void topPointer.offsetWidth;
+        topPointer.classList.add('is-ticking');
       }
 
-      function updatePointerReadout(pointerData) {
-        if (!pointerData) {
-          pointerColorDot.style.backgroundColor = '#64748B';
-          currentPointerLabel.textContent = 'Нет активных участников';
-          return;
-        }
-        pointerColorDot.style.backgroundColor = pointerData.segment.lightColor;
-        currentPointerLabel.textContent = pointerData.segment.name;
-      }
-
-      function triggerTickerAnimation() {
-        wheelTicker.classList.remove('ticker-kick');
-        void wheelTicker.offsetWidth;
-        wheelTicker.classList.add('ticker-kick');
-      }
-
-      // ==========================================
-      // 7. ФИЗИКА ВРАЩЕНИЯ КОЛЕСА
-      // ==========================================
-      function easeOutQuint(t) {
-        return 1 - Math.pow(1 - t, 5);
+      /* =====================================================================
+         6. АНИМАЦИЯ ВРАЩЕНИЯ (EASE-OUT)
+         ===================================================================== */
+      function easeOutQuart(t) {
+        return 1 - Math.pow(1 - t, 4);
       }
 
       function startSpin() {
-        if (wheelState.isSpinning) return;
-        const segments = getActiveSegments();
+        if (isSpinning) return;
+        const { segments, totalShares } = computeWheelSegments();
+        if (segments.length === 0 || totalShares <= 0) return;
+
+        audio.ensure();
+        hideUnderWheelBanner(false);
+
+        highlightedId = null;
+        isSpinning = true;
+        updateActionAvailability();
+
+        statusPill.classList.remove('is-winner', 'is-eliminated');
+        statusPill.classList.add('is-spinning');
+        statusText.textContent = 'Вращается...';
+
+        const chosenIdx = pickWeightedSegmentIndex(segments, totalShares);
+        const chosenSegment = segments[chosenIdx];
+        const turns = Math.max(5, Math.round(state.durationSec * 1.45)) + Math.floor(Math.random() * 3);
+
+        startAngle = currentAngle;
+        targetAngle = computeTargetAngle(chosenSegment, startAngle, turns);
+        spinStartTime = performance.now();
+        lastTickSegmentIdx = getSegmentIndexAtPointer(segments, currentAngle);
+
+        if (spinRafId !== null) {
+          cancelAnimationFrame(spinRafId);
+          spinRafId = null;
+        }
+        spinRafId = requestAnimationFrame(stepSpin);
+      }
+
+      function stepSpin(now) {
+        if (!isSpinning) return;
+
+        const durationMs = state.durationSec * 1000;
+        const elapsed = Math.max(0, now - spinStartTime);
+        const progress = Math.min(1, elapsed / durationMs);
+        const eased = easeOutQuart(progress);
+
+        const prevAngle = currentAngle;
+        currentAngle = startAngle + (targetAngle - startAngle) * eased;
+
+        const { segments } = computeWheelSegments();
         if (segments.length === 0) {
-          showToast('Добавьте хотя бы одного участника');
-          nicknameInput.focus();
+          finishSpin();
           return;
         }
 
-        sound.init();
-        wheelState.isSpinning = true;
-        spinBtn.disabled = true;
-
-        // Количество полных оборотов пропорционально выбранной длительности
-        const baseSpins = Math.max(5, Math.round(state.settings.duration * 1.4));
-        const extraSpins = baseSpins + Math.floor(Math.random() * 4);
-        const randomOffset = Math.random() * Math.PI * 2;
-
-        wheelState.startAngle = wheelState.currentAngle;
-        wheelState.targetAngle = wheelState.startAngle + extraSpins * Math.PI * 2 + randomOffset;
-        wheelState.spinDurationMs = state.settings.duration * 1000;
-        wheelState.spinStartTime = performance.now();
-
-        const initialPointer = getSegmentAtTopPointer(segments, wheelState.currentAngle);
-        wheelState.lastSegmentIndex = initialPointer ? initialPointer.index : -1;
-
-        requestAnimationFrame(animateSpin);
-      }
-
-      function animateSpin(now) {
-        if (!wheelState.isSpinning) return;
-
-        const elapsed = now - wheelState.spinStartTime;
-        const progress = Math.min(1, elapsed / wheelState.spinDurationMs);
-        const eased = easeOutQuint(progress);
-
-        const prevAngle = wheelState.currentAngle;
-        wheelState.currentAngle = wheelState.startAngle + (wheelState.targetAngle - wheelState.startAngle) * eased;
+        const idx = getSegmentIndexAtPointer(segments, currentAngle);
+        if (idx !== -1 && idx !== lastTickSegmentIdx) {
+          lastTickSegmentIdx = idx;
+          const delta = Math.abs(currentAngle - prevAngle);
+          audio.tick(Math.min(1.5, Math.max(0.25, delta * 15)));
+          triggerPointerBounce();
+        }
 
         drawWheel();
 
-        const segments = getActiveSegments();
-        const currentPointer = getSegmentAtTopPointer(segments, wheelState.currentAngle);
-        if (currentPointer && currentPointer.index !== wheelState.lastSegmentIndex) {
-          wheelState.lastSegmentIndex = currentPointer.index;
-          const angularSpeed = Math.abs(wheelState.currentAngle - prevAngle);
-          sound.playTick(angularSpeed * 12);
-          triggerTickerAnimation();
-        }
-
         if (progress < 1) {
-          requestAnimationFrame(animateSpin);
+          spinRafId = requestAnimationFrame(stepSpin);
         } else {
+          currentAngle = targetAngle % TWO_PI;
           finishSpin();
         }
       }
 
+      function formatNowTime() {
+        const d = new Date();
+        return d.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      }
+
       function finishSpin() {
-        wheelState.isSpinning = false;
-        wheelState.currentAngle = wheelState.currentAngle % (Math.PI * 2);
-        spinBtn.disabled = false;
-        drawWheel();
+        spinRafId = null;
+        isSpinning = false;
+        statusPill.classList.remove('is-spinning');
 
-        const segments = getActiveSegments();
-        const winnerInfo = getSegmentAtTopPointer(segments, wheelState.currentAngle);
-        if (!winnerInfo) return;
-
-        const winner = winnerInfo.segment;
-        wheelState.selectedWinnerId = winner.id;
-
-        const chanceFormatted = winner.chancePercent < 10
-          ? `${winner.chancePercent.toFixed(1)}%`
-          : `${Math.round(winner.chancePercent)}%`;
-
-        // Запись в историю
-        const now = new Date();
-        const timeStr = now.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-        state.history.unshift({
-          id: uid(),
-          name: winner.name,
-          color: winner.lightColor,
-          chance: chanceFormatted,
-          timestamp: timeStr
-        });
-        if (state.history.length > 60) state.history.pop();
-
-        // Режим «На выбывание»
-        if (state.settings.autoRemove) {
-          state.participants = state.participants.filter(p => p.id !== winner.id);
-        }
-
-        saveState();
-        renderAll();
-
-        sound.playWin();
-        launchConfetti();
-        openWinnerModal(winner, chanceFormatted);
-      }
-
-      // ==========================================
-      // 8. МОДАЛЬНОЕ ОКНО ПОБЕДИТЕЛЯ И КОНФЕТТИ
-      // ==========================================
-      function openWinnerModal(winner, chanceFormatted) {
-        winnerNameDisplay.textContent = winner.name;
-        winnerColorBadge.style.backgroundColor = winner.lightColor;
-        winnerChanceDisplay.textContent = chanceFormatted;
-        winnerWeightDisplay.textContent = `(вес ×${winner.weight})`;
-
-        if (state.settings.autoRemove) {
-          autoRemovedHint.classList.remove('hidden');
-          removeWinnerBtn.classList.add('hidden');
-          keepWinnerBtn.textContent = 'Продолжить';
-          keepWinnerBtn.classList.add('sm:col-span-2');
-        } else {
-          autoRemovedHint.classList.add('hidden');
-          removeWinnerBtn.classList.remove('hidden');
-          keepWinnerBtn.textContent = 'Оставить';
-          keepWinnerBtn.classList.remove('sm:col-span-2');
-        }
-
-        winnerModal.classList.remove('hidden');
-        winnerModal.classList.add('flex');
-      }
-
-      function closeWinnerModal() {
-        winnerModal.classList.add('hidden');
-        winnerModal.classList.remove('flex');
-        wheelState.selectedWinnerId = null;
-      }
-
-      keepWinnerBtn.addEventListener('click', closeWinnerModal);
-
-      removeWinnerBtn.addEventListener('click', () => {
-        if (wheelState.selectedWinnerId) {
-          const target = state.participants.find(p => p.id === wheelState.selectedWinnerId);
-          state.participants = state.participants.filter(p => p.id !== wheelState.selectedWinnerId);
-          saveState();
+        const { segments } = computeWheelSegments();
+        if (segments.length === 0) {
+          highlightedId = null;
+          statusText.textContent = 'Готово к запуску';
           renderAll();
-          if (target) {
-            showToast(`«${target.name}» исключён из списка`);
-          }
+          return;
         }
-        closeWinnerModal();
-      });
 
-      winnerModal.addEventListener('click', (e) => {
-        if (e.target === winnerModal) closeWinnerModal();
-      });
+        const winIdx = getSegmentIndexAtPointer(segments, currentAngle);
+        const landed = segments[winIdx >= 0 ? winIdx : 0];
+        const target = state.participants.find((p) => p.id === landed.id) || landed;
 
-      // Конфетти
+        highlightedId = target.id;
+        activeResultParticipantId = target.id;
+
+        const remainingBeforeAction = getActiveParticipants().length;
+        const isFinalEliminationWinner = state.eliminationAuto && remainingBeforeAction <= 1;
+
+        if (state.eliminationAuto && !isFinalEliminationWinner) {
+          target.active = false;
+          activeResultAutoExcluded = true;
+          state.history.unshift({
+            id: createId(),
+            name: target.name,
+            color: target.color,
+            action: 'excluded',
+            modeLabel: 'На выбывание',
+            time: formatNowTime(),
+          });
+          if (state.history.length > 100) state.history.length = 100;
+          saveState();
+          audio.excludeChord();
+
+          statusPill.classList.remove('is-winner');
+          statusPill.classList.add('is-eliminated');
+          statusText.textContent = `Выбыл: ${target.name}`;
+        } else {
+          activeResultAutoExcluded = false;
+          state.history.unshift({
+            id: createId(),
+            name: target.name,
+            color: target.color,
+            action: 'winner',
+            modeLabel: state.eliminationAuto ? 'На выбывание (финал)' : 'Обычный',
+            time: formatNowTime(),
+          });
+          if (state.history.length > 100) state.history.length = 100;
+          saveState();
+          audio.winChord();
+
+          statusPill.classList.remove('is-eliminated');
+          statusPill.classList.add('is-winner');
+          statusText.textContent = `Победитель: ${target.name}`;
+        }
+
+        renderAll();
+        showUnderWheelBanner(target, activeResultAutoExcluded);
+      }
+
+      /* =====================================================================
+         7. КОНФЕТТИ И БАННЕР РЕЗУЛЬТАТА ПОД КОЛЕСОМ
+         ===================================================================== */
       let confettiParticles = [];
-      let confettiAnimId = null;
+      let confettiRafId = null;
+
+      function resizeConfettiCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        confettiCanvas.width = Math.round(window.innerWidth * dpr);
+        confettiCanvas.height = Math.round(window.innerHeight * dpr);
+        cctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
 
       function launchConfetti() {
-        confettiCanvas.width = window.innerWidth;
-        confettiCanvas.height = window.innerHeight;
-        confettiParticles = [];
+        resizeConfettiCanvas();
+        const colors = ['#7c3aed', '#a78bfa', '#06b6d4', '#10b981', '#ec4899', '#f59e0b'];
+        const w = window.innerWidth;
+        const h = window.innerHeight;
 
-        const count = 90;
-        for (let i = 0; i < count; i++) {
-          const pal = PALETTE[i % PALETTE.length];
-          confettiParticles.push({
-            x: confettiCanvas.width * (0.2 + Math.random() * 0.6),
-            y: confettiCanvas.height * 0.42,
-            vx: (Math.random() - 0.5) * 16,
-            vy: -Math.random() * 14 - 4,
-            size: Math.random() * 7 + 4,
-            color: pal.light,
-            rotation: Math.random() * 360,
-            vRot: (Math.random() - 0.5) * 14,
-            alpha: 1
-          });
-        }
-
-        if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
-        animateConfetti();
-      }
-
-      function animateConfetti() {
-        confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
-        let alive = false;
-
-        confettiParticles.forEach(p => {
-          p.x += p.vx;
-          p.y += p.vy;
-          p.vy += 0.38;
-          p.vx *= 0.985;
-          p.rotation += p.vRot;
-          p.alpha -= 0.011;
-
-          if (p.alpha > 0 && p.y < confettiCanvas.height + 24) {
-            alive = true;
-            confettiCtx.save();
-            confettiCtx.globalAlpha = Math.max(0, p.alpha);
-            confettiCtx.translate(p.x, p.y);
-            confettiCtx.rotate((p.rotation * Math.PI) / 180);
-            confettiCtx.fillStyle = p.color;
-            confettiCtx.beginPath();
-            confettiCtx.roundRect(-p.size / 2, -p.size / 4, p.size, p.size / 2, 2);
-            confettiCtx.fill();
-            confettiCtx.restore();
-          }
-        });
-
-        if (alive) {
-          confettiAnimId = requestAnimationFrame(animateConfetti);
-        } else {
-          confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
-        }
-      }
-
-      // ==========================================
-      // 9. УПРАВЛЕНИЕ СПИСКОМ УЧАСТНИКОВ
-      // ==========================================
-      function addParticipant(rawName) {
-        const name = rawName.trim();
-        if (!name) return false;
-        state.participants.push({
-          id: uid(),
-          name,
-          weight: 1,
-          active: true
-        });
-        return true;
-      }
-
-      addForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        if (wheelState.isSpinning) return;
-        if (addParticipant(nicknameInput.value)) {
-          nicknameInput.value = '';
-          saveState();
-          renderAll();
-        }
-      });
-
-      toggleBulkBtn.addEventListener('click', () => {
-        bulkAddContainer.classList.toggle('hidden');
-        bulkAddContainer.classList.toggle('flex');
-        if (!bulkAddContainer.classList.contains('hidden')) {
-          bulkTextarea.focus();
-        }
-      });
-
-      closeBulkBtn.addEventListener('click', () => {
-        bulkAddContainer.classList.add('hidden');
-        bulkAddContainer.classList.remove('flex');
-      });
-
-      function parseBulkNames(text) {
-        return text
-          .split(/[\n,;]+/)
-          .map(s => s.trim())
-          .filter(s => s.length > 0)
-          .slice(0, 250);
-      }
-
-      bulkAppendBtn.addEventListener('click', () => {
-        if (wheelState.isSpinning) return;
-        const names = parseBulkNames(bulkTextarea.value);
-        if (!names.length) {
-          showToast('Введите хотя бы один ник');
-          return;
-        }
-        names.forEach(n => addParticipant(n));
-        bulkTextarea.value = '';
-        bulkAddContainer.classList.add('hidden');
-        bulkAddContainer.classList.remove('flex');
-        saveState();
-        renderAll();
-        showToast(`Добавлено ников: ${names.length}`);
-      });
-
-      bulkReplaceBtn.addEventListener('click', () => {
-        if (wheelState.isSpinning) return;
-        const names = parseBulkNames(bulkTextarea.value);
-        if (!names.length) {
-          showToast('Введите хотя бы один ник');
-          return;
-        }
-        state.participants = names.map(name => ({
-          id: uid(),
-          name,
-          weight: 1,
-          active: true
+        confettiParticles = Array.from({ length: 85 }, () => ({
+          x: w * 0.5 + (Math.random() - 0.5) * 180,
+          y: h * 0.35 + (Math.random() - 0.5) * 60,
+          vx: (Math.random() - 0.5) * 9,
+          vy: -4 - Math.random() * 6,
+          size: 5 + Math.random() * 6,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rot: Math.random() * TWO_PI,
+          vRot: (Math.random() - 0.5) * 0.25,
+          life: 1,
         }));
-        bulkTextarea.value = '';
-        bulkAddContainer.classList.add('hidden');
-        bulkAddContainer.classList.remove('flex');
-        saveState();
+
+        if (confettiRafId !== null) {
+          cancelAnimationFrame(confettiRafId);
+        }
+
+        const stepConfetti = () => {
+          cctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+          let alive = 0;
+
+          confettiParticles.forEach((p) => {
+            if (p.life <= 0) return;
+            alive++;
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.22;
+            p.vx *= 0.99;
+            p.rot += p.vRot;
+            p.life -= 0.011;
+
+            cctx.save();
+            cctx.globalAlpha = Math.max(0, p.life);
+            cctx.translate(p.x, p.y);
+            cctx.rotate(p.rot);
+            cctx.fillStyle = p.color;
+            cctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.66);
+            cctx.restore();
+          });
+
+          if (alive > 0) {
+            confettiRafId = requestAnimationFrame(stepConfetti);
+          } else {
+            confettiRafId = null;
+            cctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+          }
+        };
+
+        confettiRafId = requestAnimationFrame(stepConfetti);
+      }
+
+      function stopConfetti() {
+        if (confettiRafId !== null) {
+          cancelAnimationFrame(confettiRafId);
+          confettiRafId = null;
+        }
+        cctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      }
+
+      function showUnderWheelBanner(participant, wasAutoExcluded) {
+        const activeCount = getActiveParticipants().length;
+        bannerSwatch.style.background = participant.color;
+        bannerSwatch.style.color = participant.color;
+
+        underWheelBanner.classList.remove('is-winner', 'is-eliminated');
+
+        if (wasAutoExcluded) {
+          underWheelBanner.classList.add('is-eliminated');
+          bannerTag.textContent = 'ВЫБЫВАНИЕ';
+          bannerHeadline.textContent = `ВЫБЫЛ: ${participant.name}`;
+          bannerMeta.textContent = `Осталось активных: ${activeCount}`;
+          bannerKeepBtn.style.display = 'inline-flex';
+          bannerKeepBtn.textContent = 'Вернуть в колесо';
+          bannerExcludeBtn.style.display = 'inline-flex';
+          bannerExcludeBtn.textContent = 'Удалить совсем';
+        } else {
+          underWheelBanner.classList.add('is-winner');
+          bannerTag.textContent = state.eliminationAuto ? 'ПОСЛЕДНИЙ В ИГРЕ' : 'ПОБЕДИТЕЛЬ';
+          bannerHeadline.textContent = `ПОБЕДИТЕЛЬ: ${participant.name}`;
+          bannerMeta.textContent = `Множитель ×${participant.weight}`;
+          bannerKeepBtn.style.display = 'none';
+          bannerExcludeBtn.style.display = 'inline-flex';
+          bannerExcludeBtn.textContent = 'Убрать из колеса';
+        }
+
+        underWheelBanner.classList.add('is-visible');
+        if (!wasAutoExcluded) {
+          launchConfetti();
+        }
+      }
+
+      function hideUnderWheelBanner(clearHighlight = false) {
+        underWheelBanner.classList.remove('is-visible', 'is-winner', 'is-eliminated');
+        stopConfetti();
+        activeResultParticipantId = null;
+        activeResultAutoExcluded = false;
+        if (clearHighlight) {
+          highlightedId = null;
+          drawWheel();
+        }
+      }
+
+      bannerKeepBtn.addEventListener('click', () => {
+        if (isSpinning || !activeResultParticipantId) return;
+        const target = state.participants.find((p) => p.id === activeResultParticipantId);
+        if (target) {
+          target.active = true;
+          saveState();
+        }
+        hideUnderWheelBanner(false);
         renderAll();
-        showToast(`Список обновлён (${names.length})`);
+      });
+
+      bannerExcludeBtn.addEventListener('click', () => {
+        if (isSpinning || !activeResultParticipantId) return;
+        const id = activeResultParticipantId;
+        if (activeResultAutoExcluded) {
+          state.participants = state.participants.filter((p) => p.id !== id);
+        } else {
+          const target = state.participants.find((p) => p.id === id);
+          if (target) {
+            target.active = false;
+            state.history.unshift({
+              id: createId(),
+              name: target.name,
+              color: target.color,
+              action: 'excluded',
+              modeLabel: state.eliminationAuto ? 'На выбывание' : 'Обычный',
+              time: formatNowTime(),
+            });
+            if (state.history.length > 100) state.history.length = 100;
+          }
+        }
+        saveState();
+        hideUnderWheelBanner(true);
+        renderAll();
+      });
+
+      bannerResetRoundBtn.addEventListener('click', () => {
+        if (isSpinning) return;
+        state.participants.forEach((p) => { p.active = true; });
+        highlightedId = null;
+        statusPill.classList.remove('is-winner', 'is-eliminated');
+        statusText.textContent = 'Готово к запуску';
+        saveState();
+        hideUnderWheelBanner(true);
+        renderAll();
+      });
+
+      /* =====================================================================
+         8. ВКЛАДКИ, УЧАСТНИКИ, НАСТРОЙКИ, ИСТОРИЯ И ТЕМА
+         ===================================================================== */
+      function setActiveTab(tabName) {
+        tabButtons.forEach((btn) => {
+          const isCurrent = btn.dataset.tab === tabName;
+          btn.classList.toggle('is-active', isCurrent);
+          btn.setAttribute('aria-selected', String(isCurrent));
+        });
+        Object.keys(tabPanels).forEach((key) => {
+          tabPanels[key].classList.toggle('is-active', key === tabName);
+        });
+      }
+
+      tabButtons.forEach((btn) => {
+        btn.addEventListener('click', () => setActiveTab(btn.dataset.tab));
       });
 
       function shuffleParticipants() {
-        if (wheelState.isSpinning || state.participants.length < 2) return;
+        if (isSpinning || state.participants.length < 2) return;
         for (let i = state.participants.length - 1; i > 0; i--) {
           const j = Math.floor(Math.random() * (i + 1));
-          [state.participants[i], state.participants[j]] = [state.participants[j], state.participants[i]];
+          const tmp = state.participants[i];
+          state.participants[i] = state.participants[j];
+          state.participants[j] = tmp;
         }
+        highlightedId = null;
         saveState();
         renderAll();
-        showToast('Сектора перемешаны');
       }
 
-      shuffleBtn.addEventListener('click', shuffleParticipants);
-      quickShuffleWheelBtn.addEventListener('click', shuffleParticipants);
-
-      sortBtn.addEventListener('click', () => {
-        if (wheelState.isSpinning || state.participants.length < 2) return;
+      function sortParticipantsAZ() {
+        if (isSpinning || state.participants.length < 2) return;
         state.participants.sort((a, b) => a.name.localeCompare(b.name, 'ru', { sensitivity: 'base' }));
+        highlightedId = null;
         saveState();
         renderAll();
-        showToast('Отсортировано по алфавиту');
-      });
-
-      clearAllBtn.addEventListener('click', () => {
-        if (wheelState.isSpinning || state.participants.length === 0) return;
-        state.participants = [];
-        saveState();
-        renderAll();
-        showToast('Список очищен');
-      });
-
-      function restoreDefaultNames() {
-        if (wheelState.isSpinning) return;
-        state.participants = DEFAULT_NAMES.map(name => ({
-          id: uid(),
-          name,
-          weight: 1,
-          active: true
-        }));
-        saveState();
-        renderAll();
-        showToast('Загружены тестовые ники');
       }
 
-      resetDemoBtn.addEventListener('click', restoreDefaultNames);
-      settingsResetDemoBtn.addEventListener('click', restoreDefaultNames);
+      function addNickname(rawName) {
+        if (isSpinning) return;
+        const clean = String(rawName || '').trim().slice(0, 40);
+        if (!clean) return;
 
-      // ==========================================
-      // 10. РЕНДЕР УЧАСТНИКОВ И ИСТОРИИ
-      // ==========================================
+        state.participants.push({
+          id: createId(),
+          name: clean,
+          weight: 1,
+          active: true,
+          color: PALETTE[state.participants.length % PALETTE.length],
+        });
+        saveState();
+        renderAll();
+      }
+
+      function importNicknamesFromText(rawText) {
+        if (isSpinning) return;
+        const tokens = String(rawText || '')
+          .split(/[\n,]+/)
+          .map((s) => s.trim().slice(0, 40))
+          .filter(Boolean);
+
+        if (tokens.length === 0) return;
+
+        tokens.forEach((name) => {
+          state.participants.push({
+            id: createId(),
+            name,
+            weight: 1,
+            active: true,
+            color: PALETTE[state.participants.length % PALETTE.length],
+          });
+        });
+
+        saveState();
+        importTextarea.value = '';
+        importDrawer.classList.remove('is-open');
+        importToggleBtn.setAttribute('aria-expanded', 'false');
+        renderAll();
+      }
+
+      function updateActionAvailability() {
+        const { segments, totalShares } = computeWheelSegments();
+        const canSpin = !isSpinning && segments.length > 0 && totalShares > 0;
+        centerSpinBtn.disabled = !canSpin;
+        wheelShuffleBtn.disabled = isSpinning || state.participants.length < 2;
+        listShuffleBtn.disabled = isSpinning || state.participants.length < 2;
+        listSortBtn.disabled = isSpinning || state.participants.length < 2;
+        listClearBtn.disabled = isSpinning || state.participants.length === 0;
+        importToggleBtn.disabled = isSpinning;
+        importApplyBtn.disabled = isSpinning;
+        eliminationSwitch.disabled = isSpinning;
+        restoreDemoBtn.disabled = isSpinning;
+        resetAllListBtn.disabled = isSpinning;
+        durationButtons.forEach((b) => { b.disabled = isSpinning; });
+        bannerKeepBtn.disabled = isSpinning;
+        bannerExcludeBtn.disabled = isSpinning;
+        bannerResetRoundBtn.disabled = isSpinning;
+      }
+
+      function renderMetrics() {
+        const active = getActiveParticipants();
+        const totalShares = active.reduce((sum, p) => sum + p.weight, 0);
+
+        metricActiveCount.textContent = String(active.length);
+        metricTotalShares.textContent = String(totalShares);
+        metricModeLabel.textContent = state.eliminationAuto ? 'На выбывание' : 'Обычный';
+
+        tabParticipantsCount.textContent = String(state.participants.length);
+        tabHistoryCount.textContent = String(state.history.length);
+      }
+
       function renderParticipantsList() {
-        participantsListEl.innerHTML = '';
+        const totalShares = getTotalShares();
+        participantsList.innerHTML = '';
 
-        const total = state.participants.length;
-        const activeList = state.participants.filter(p => p.active);
-        const totalWeight = activeList.reduce((acc, p) => acc + p.weight, 0);
-
-        tabParticipantsBadge.textContent = total;
-        activeCountStat.textContent = activeList.length;
-        totalWeightStat.textContent = totalWeight;
-
-        if (total === 0) {
-          emptyParticipantsState.classList.remove('hidden');
-          spinBtn.disabled = true;
+        if (state.participants.length === 0) {
+          const empty = document.createElement('div');
+          empty.className = 'empty-state';
+          empty.textContent = 'Список участников пуст. Добавьте никнейм выше или восстановите тестовые ники в настройках.';
+          participantsList.appendChild(empty);
           return;
         }
-
-        emptyParticipantsState.classList.add('hidden');
-        spinBtn.disabled = activeList.length === 0 || wheelState.isSpinning;
-
-        let activeColorCursor = 0;
 
         state.participants.forEach((p) => {
-          const pal = p.active ? getPaletteItem(activeColorCursor++) : null;
-          const color = pal ? pal.light : '#64748B';
-          const chancePct = (p.active && totalWeight > 0)
-            ? Math.round((p.weight / totalWeight) * 100)
-            : 0;
+          const item = document.createElement('div');
+          item.className = 'participant-item';
+          if (!p.active) item.classList.add('is-disabled');
+          if (!isSpinning && highlightedId === p.id) item.classList.add('is-winner');
 
-          const row = document.createElement('div');
-          row.className = `group flex items-center justify-between gap-2 px-3 py-2.5 rounded-2xl border transition-all ${
-            p.active
-              ? 'bg-slate-100/70 dark:bg-white/[0.04] border-slate-200/70 dark:border-white/[0.07] hover:border-violet-500/30'
-              : 'bg-slate-100/30 dark:bg-white/[0.015] border-transparent opacity-50'
-          }`;
-
-          // Левая часть
-          const left = document.createElement('div');
-          left.className = 'flex items-center gap-2.5 min-w-0 flex-1';
-
-          const toggleActiveBtn = document.createElement('button');
-          toggleActiveBtn.type = 'button';
-          toggleActiveBtn.title = p.active ? 'Временно скрыть из колеса' : 'Вернуть в колесо';
-          toggleActiveBtn.className = 'w-4 h-4 rounded-full shrink-0 transition-transform hover:scale-125 cursor-pointer ring-2 ring-white/20';
-          toggleActiveBtn.style.backgroundColor = color;
-          toggleActiveBtn.addEventListener('click', () => {
-            if (wheelState.isSpinning) return;
+          // Цветной индикатор: клик включает/выключает участника из колеса
+          const dotBtn = document.createElement('button');
+          dotBtn.type = 'button';
+          dotBtn.className = 'dot-toggle-btn';
+          dotBtn.style.background = p.color;
+          dotBtn.style.color = p.color;
+          dotBtn.setAttribute('aria-pressed', String(p.active));
+          dotBtn.title = p.active ? 'Скрыть из колеса' : 'Показать в колесе';
+          dotBtn.addEventListener('click', () => {
+            if (isSpinning) return;
             p.active = !p.active;
+            if (!p.active && highlightedId === p.id) highlightedId = null;
             saveState();
             renderAll();
           });
 
+          // Никнейм + процент шанса
           const nameWrap = document.createElement('div');
-          nameWrap.className = 'flex items-center gap-2 min-w-0 flex-1';
+          nameWrap.className = 'participant-name-wrap';
 
           const nameSpan = document.createElement('span');
-          nameSpan.className = `text-xs sm:text-sm font-medium truncate ${
-            p.active ? 'text-slate-800 dark:text-slate-100' : 'line-through text-slate-400 dark:text-slate-500'
-          }`;
+          nameSpan.className = 'participant-name';
           nameSpan.textContent = p.name;
-          nameSpan.title = p.name;
+
+          const chanceSpan = document.createElement('span');
+          chanceSpan.className = 'participant-chance';
+          const pct = getChancePercent(p, totalShares);
+          chanceSpan.textContent = `${pct}%`;
 
           nameWrap.appendChild(nameSpan);
+          nameWrap.appendChild(chanceSpan);
 
-          if (p.active && totalWeight > 0) {
-            const pctBadge = document.createElement('span');
-            pctBadge.className = 'text-[10px] font-medium text-slate-400 dark:text-slate-500 shrink-0';
-            pctBadge.textContent = `${chancePct}%`;
-            nameWrap.appendChild(pctBadge);
-          }
-
-          left.appendChild(toggleActiveBtn);
-          left.appendChild(nameWrap);
-
-          // Правая часть: Вес (×1, ×2, ×3, ×5) и Удаление
-          const right = document.createElement('div');
-          right.className = 'flex items-center gap-1 shrink-0';
-
+          // Кнопка-множитель веса (×1 -> ×2 -> ×3 -> ×5)
           const weightBtn = document.createElement('button');
           weightBtn.type = 'button';
-          weightBtn.title = 'Изменить вес шанса (×1 → ×2 → ×3 → ×5)';
-          weightBtn.className = `btn-tactile px-2 py-1 rounded-lg text-[11px] font-bold transition-colors cursor-pointer ${
-            p.weight > 1
-              ? 'bg-violet-500/20 text-violet-600 dark:text-violet-300 border border-violet-500/30'
-              : 'text-slate-400 dark:text-slate-500 hover:text-slate-800 dark:hover:text-white hover:bg-slate-200/70 dark:hover:bg-white/[0.08]'
-          }`;
+          weightBtn.className = 'weight-cycle-btn';
+          if (p.weight > 1) weightBtn.classList.add('is-boosted');
           weightBtn.textContent = `×${p.weight}`;
+          weightBtn.title = 'Изменить множитель веса (×1 / ×2 / ×3 / ×5)';
           weightBtn.addEventListener('click', () => {
-            if (wheelState.isSpinning) return;
-            const currentIdx = WEIGHT_STEPS.indexOf(p.weight);
-            const nextIdx = currentIdx === -1 ? 0 : (currentIdx + 1) % WEIGHT_STEPS.length;
-            p.weight = WEIGHT_STEPS[nextIdx];
+            if (isSpinning) return;
+            const curIdx = WEIGHTS_CYCLE.indexOf(p.weight);
+            p.weight = WEIGHTS_CYCLE[(curIdx + 1) % WEIGHTS_CYCLE.length];
             saveState();
             renderAll();
           });
 
+          // Крестик удаления
           const delBtn = document.createElement('button');
           delBtn.type = 'button';
+          delBtn.className = 'remove-item-btn';
           delBtn.title = 'Удалить участника';
-          delBtn.className = 'btn-tactile p-1.5 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-500/10 transition-colors cursor-pointer';
-          delBtn.innerHTML = `
-            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="18" y1="6" x2="6" y2="18"></line>
-              <line x1="6" y1="6" x2="18" y2="18"></line>
-            </svg>
-          `;
+          delBtn.setAttribute('aria-label', `Удалить ${p.name}`);
+          delBtn.textContent = '✕';
           delBtn.addEventListener('click', () => {
-            if (wheelState.isSpinning) return;
-            state.participants = state.participants.filter(item => item.id !== p.id);
+            if (isSpinning) return;
+            state.participants = state.participants.filter((x) => x.id !== p.id);
+            if (highlightedId === p.id) highlightedId = null;
             saveState();
             renderAll();
           });
 
-          right.appendChild(weightBtn);
-          right.appendChild(delBtn);
-
-          row.appendChild(left);
-          row.appendChild(right);
-          participantsListEl.appendChild(row);
+          item.appendChild(dotBtn);
+          item.appendChild(nameWrap);
+          item.appendChild(weightBtn);
+          item.appendChild(delBtn);
+          participantsList.appendChild(item);
         });
       }
 
-      function renderHistoryList() {
-        historyListEl.innerHTML = '';
-        tabHistoryBadge.textContent = state.history.length;
-        clearHistoryBtn.disabled = state.history.length === 0;
+      function renderSettings() {
+        durationButtons.forEach((btn) => {
+          const sec = Number(btn.dataset.duration);
+          btn.classList.toggle('is-active', sec === state.durationSec);
+        });
+        eliminationSwitch.setAttribute('aria-checked', String(state.eliminationAuto));
+      }
+
+      function renderHistory() {
+        historyList.innerHTML = '';
+        clearHistoryBtn.disabled = isSpinning || state.history.length === 0;
 
         if (state.history.length === 0) {
-          emptyHistoryState.classList.remove('hidden');
+          const empty = document.createElement('div');
+          empty.className = 'empty-state';
+          empty.textContent = 'История пока пуста. Запустите колесо, чтобы записать результат.';
+          historyList.appendChild(empty);
           return;
         }
 
-        emptyHistoryState.classList.add('hidden');
-
-        state.history.forEach((item, index) => {
+        state.history.forEach((entry) => {
           const row = document.createElement('div');
-          row.className = 'flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-2xl bg-slate-100/75 dark:bg-white/[0.04] border border-slate-200/70 dark:border-white/[0.07]';
+          row.className = 'history-item';
 
           const left = document.createElement('div');
-          left.className = 'flex items-center gap-2.5 min-w-0';
-
-          const num = document.createElement('span');
-          num.className = 'text-[11px] font-mono font-semibold text-slate-400 dark:text-slate-500 w-6 shrink-0';
-          num.textContent = `#${state.history.length - index}`;
+          left.className = 'history-left';
 
           const dot = document.createElement('span');
-          dot.className = 'w-2.5 h-2.5 rounded-full shrink-0';
-          dot.style.backgroundColor = item.color || '#8B5CF6';
+          dot.className = 'history-dot';
+          dot.style.background = entry.color;
 
-          const name = document.createElement('span');
-          name.className = 'text-xs sm:text-sm font-semibold text-slate-900 dark:text-white truncate';
-          name.textContent = item.name;
+          const textCol = document.createElement('div');
+          textCol.style.minWidth = '0';
 
-          left.appendChild(num);
+          const nameDiv = document.createElement('div');
+          nameDiv.className = 'history-name';
+          nameDiv.textContent = entry.name;
+
+          const metaDiv = document.createElement('div');
+          metaDiv.className = 'history-meta';
+          metaDiv.textContent = `${entry.modeLabel}${entry.time ? ' • ' + entry.time : ''}`;
+
+          textCol.appendChild(nameDiv);
+          textCol.appendChild(metaDiv);
           left.appendChild(dot);
-          left.appendChild(name);
+          left.appendChild(textCol);
 
-          const right = document.createElement('div');
-          right.className = 'flex items-center gap-2 shrink-0';
-
-          if (item.chance) {
-            const chanceTag = document.createElement('span');
-            chanceTag.className = 'px-1.5 py-0.5 rounded text-[10px] font-semibold bg-violet-500/10 text-violet-600 dark:text-violet-300';
-            chanceTag.textContent = item.chance;
-            right.appendChild(chanceTag);
+          const badge = document.createElement('span');
+          badge.className = 'history-badge';
+          if (entry.action === 'excluded') {
+            badge.classList.add('is-out');
+            badge.textContent = 'Исключён';
+          } else {
+            badge.classList.add('is-win');
+            badge.textContent = 'Победитель';
           }
 
-          const time = document.createElement('span');
-          time.className = 'text-[11px] font-mono text-slate-400 dark:text-slate-500';
-          time.textContent = item.timestamp;
-
-          right.appendChild(time);
-
           row.appendChild(left);
-          row.appendChild(right);
-          historyListEl.appendChild(row);
+          row.appendChild(badge);
+          historyList.appendChild(row);
         });
       }
 
-      clearHistoryBtn.addEventListener('click', () => {
-        state.history = [];
-        saveState();
-        renderHistoryList();
-        showToast('История очищена');
-      });
+      function applyThemeAndSoundUI() {
+        document.documentElement.setAttribute('data-theme', state.theme);
+        const isDark = state.theme === 'dark';
+        sunIcon.style.display = isDark ? 'block' : 'none';
+        moonIcon.style.display = isDark ? 'none' : 'block';
 
-      // ==========================================
-      // 11. ВКЛАДКИ, ТЕМА, ЗВУК И НАСТРОЙКИ
-      // ==========================================
-      const tabBtns = document.querySelectorAll('.tab-btn');
-      const tabPanels = document.querySelectorAll('.tab-panel');
+        soundToggleBtn.setAttribute('aria-pressed', String(state.sound));
+        soundToggleBtn.classList.toggle('is-muted', !state.sound);
+        soundOnIcon.style.display = state.sound ? 'block' : 'none';
+        soundOffIcon.style.display = state.sound ? 'none' : 'block';
+      }
 
-      tabBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-          const targetTab = btn.dataset.tab;
-          tabBtns.forEach(b => {
-            b.classList.remove('bg-white', 'dark:bg-white/[0.1]', 'text-slate-900', 'dark:text-white', 'shadow-sm');
-            b.classList.add('text-slate-500', 'dark:text-slate-400');
-          });
-          btn.classList.add('bg-white', 'dark:bg-white/[0.1]', 'text-slate-900', 'dark:text-white', 'shadow-sm');
-          btn.classList.remove('text-slate-500', 'dark:text-slate-400');
-
-          tabPanels.forEach(panel => {
-            panel.classList.toggle('hidden', panel.id !== `tab-${targetTab}`);
-          });
-        });
-      });
-
-      function applyTheme() {
-        const isDark = state.settings.theme === 'dark';
-        document.documentElement.classList.toggle('dark', isDark);
-        sunIcon.classList.toggle('hidden', !isDark);
-        moonIcon.classList.toggle('hidden', isDark);
+      function renderAll() {
+        applyThemeAndSoundUI();
+        renderMetrics();
+        renderParticipantsList();
+        renderSettings();
+        renderHistory();
+        updateActionAvailability();
         drawWheel();
       }
 
-      themeToggleBtn.addEventListener('click', () => {
-        state.settings.theme = state.settings.theme === 'dark' ? 'light' : 'dark';
-        saveState();
-        applyTheme();
+      /* =====================================================================
+         9. ОБРАБОТЧИКИ СОБЫТИЙ
+         ===================================================================== */
+      addParticipantForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        addNickname(nicknameInput.value);
+        nicknameInput.value = '';
+        nicknameInput.focus();
       });
 
-      function applySoundUI() {
-        const enabled = state.settings.soundEnabled;
-        soundOnIcon.classList.toggle('hidden', !enabled);
-        soundOffIcon.classList.toggle('hidden', enabled);
-      }
-
-      soundToggleBtn.addEventListener('click', () => {
-        state.settings.soundEnabled = !state.settings.soundEnabled;
-        if (state.settings.soundEnabled) sound.init();
-        saveState();
-        applySoundUI();
-        showToast(state.settings.soundEnabled ? 'Звук включён' : 'Звук выключен');
+      importToggleBtn.addEventListener('click', () => {
+        const nextOpen = !importDrawer.classList.contains('is-open');
+        importDrawer.classList.toggle('is-open', nextOpen);
+        importToggleBtn.setAttribute('aria-expanded', String(nextOpen));
+        if (nextOpen) importTextarea.focus();
       });
 
-      const durationBtns = document.querySelectorAll('.duration-btn');
-      function applySettingsUI() {
-        durationBtns.forEach(btn => {
-          const val = Number(btn.dataset.duration);
-          const isSelected = val === state.settings.duration;
-          if (isSelected) {
-            btn.classList.add('bg-violet-600', 'text-white', 'border-violet-500', 'shadow-md', 'shadow-violet-600/20');
-            btn.classList.remove('text-slate-700', 'dark:text-slate-300', 'bg-slate-100/70', 'dark:bg-white/[0.04]');
-          } else {
-            btn.classList.remove('bg-violet-600', 'text-white', 'border-violet-500', 'shadow-md', 'shadow-violet-600/20');
-            btn.classList.add('text-slate-700', 'dark:text-slate-300', 'bg-slate-100/70', 'dark:bg-white/[0.04]');
+      importApplyBtn.addEventListener('click', () => {
+        importNicknamesFromText(importTextarea.value);
+      });
+
+      wheelShuffleBtn.addEventListener('click', shuffleParticipants);
+      listShuffleBtn.addEventListener('click', shuffleParticipants);
+      listSortBtn.addEventListener('click', sortParticipantsAZ);
+
+      listClearBtn.addEventListener('click', () => {
+        if (isSpinning) return;
+        state.participants = [];
+        highlightedId = null;
+        saveState();
+        renderAll();
+      });
+
+      durationButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (isSpinning) return;
+          const sec = Number(btn.dataset.duration);
+          if ([3, 5, 8, 12].includes(sec)) {
+            state.durationSec = sec;
+            saveState();
+            renderSettings();
           }
         });
-
-        const auto = state.settings.autoRemove;
-        autoRemoveToggle.setAttribute('aria-checked', String(auto));
-        modeBadgeStat.textContent = auto ? 'На выбывание' : 'Обычный';
-
-        if (auto) {
-          autoRemoveToggle.classList.remove('bg-slate-300', 'dark:bg-white/15');
-          autoRemoveToggle.classList.add('bg-violet-600');
-          autoRemoveKnob.classList.remove('translate-x-0');
-          autoRemoveKnob.classList.add('translate-x-5');
-        } else {
-          autoRemoveToggle.classList.add('bg-slate-300', 'dark:bg-white/15');
-          autoRemoveToggle.classList.remove('bg-violet-600');
-          autoRemoveKnob.classList.add('translate-x-0');
-          autoRemoveKnob.classList.remove('translate-x-5');
-        }
-      }
-
-      durationBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.settings.duration = Number(btn.dataset.duration);
-          saveState();
-          applySettingsUI();
-        });
       });
 
-      autoRemoveToggle.addEventListener('click', () => {
-        state.settings.autoRemove = !state.settings.autoRemove;
+      eliminationSwitch.addEventListener('click', () => {
+        if (isSpinning) return;
+        state.eliminationAuto = !state.eliminationAuto;
         saveState();
-        applySettingsUI();
-        showToast(state.settings.autoRemove ? 'Включён режим «На выбывание»' : 'Обычный режим');
+        renderAll();
       });
 
-      // ==========================================
-      // 12. СОБЫТИЯ ЗАПУСКА И КЛАВИАТУРЫ
-      // ==========================================
-      spinBtn.addEventListener('click', startSpin);
+      restoreDemoBtn.addEventListener('click', () => {
+        if (isSpinning) return;
+        state.participants = buildDemoList();
+        highlightedId = null;
+        statusPill.classList.remove('is-winner', 'is-eliminated');
+        statusText.textContent = 'Готово к запуску';
+        hideUnderWheelBanner(true);
+        saveState();
+        renderAll();
+      });
+
+      resetAllListBtn.addEventListener('click', () => {
+        if (isSpinning) return;
+        state.participants = [];
+        highlightedId = null;
+        statusPill.classList.remove('is-winner', 'is-eliminated');
+        statusText.textContent = 'Готово к запуску';
+        hideUnderWheelBanner(true);
+        saveState();
+        renderAll();
+      });
+
+      resetAllListBtn.addEventListener('click', () => {
+        if (isSpinning) return;
+        state.participants = [];
+        highlightedId = null;
+        statusPill.classList.remove('is-winner', 'is-eliminated');
+        statusText.textContent = 'Готово к запуску';
+        saveState();
+        renderAll();
+      });
+
+      clearHistoryBtn.addEventListener('click', () => {
+        if (isSpinning) return;
+        state.history = [];
+        saveState();
+        renderAll();
+      });
+
+      soundToggleBtn.addEventListener('click', () => {
+        state.sound = !state.sound;
+        saveState();
+        applyThemeAndSoundUI();
+        if (state.sound) audio.ensure();
+      });
+
+      themeToggleBtn.addEventListener('click', () => {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        saveState();
+        renderAll();
+      });
+
+      centerSpinBtn.addEventListener('click', startSpin);
 
       document.addEventListener('keydown', (e) => {
-        const tag = document.activeElement?.tagName;
-        if (tag === 'INPUT' || tag === 'TEXTAREA') return;
-
-        if (e.key === 'Escape' && !winnerModal.classList.contains('hidden')) {
-          closeWinnerModal();
+        if (e.key === 'Escape' && underWheelBanner.classList.contains('is-visible')) {
+          hideUnderWheelBanner(false);
           return;
         }
 
-        if (e.code === 'Space' && winnerModal.classList.contains('hidden')) {
+        if (e.code === 'Space' || e.key === ' ') {
+          const active = document.activeElement;
+          const isField =
+            active &&
+            (active.tagName === 'INPUT' ||
+              active.tagName === 'TEXTAREA' ||
+              active.tagName === 'SELECT' ||
+              active.isContentEditable);
+
+          if (isField) {
+            return;
+          }
+
           e.preventDefault();
           startSpin();
         }
@@ -1703,25 +2886,14 @@
 
       window.addEventListener('resize', () => {
         resizeWheelCanvas();
+        if (confettiRafId !== null) resizeConfettiCanvas();
       });
 
-      function renderAll() {
-        renderParticipantsList();
-        renderHistoryList();
-        drawWheel();
-      }
-
-      // ==========================================
-      // 13. ИНИЦИАЛИЗАЦИЯ
-      // ==========================================
-      window.addEventListener('DOMContentLoaded', () => {
-        loadState();
-        applyTheme();
-        applySoundUI();
-        applySettingsUI();
-        renderAll();
-        resizeWheelCanvas();
-      });
+      /* =====================================================================
+         10. ИНИЦИАЛИЗАЦИЯ ПРИЛОЖЕНИЯ
+         ===================================================================== */
+      renderAll();
+      resizeWheelCanvas();
     })();
   </script>
 </body>
