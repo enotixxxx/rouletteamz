@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Рулетка ников STUDIO</title>
+  <title>AMAZING ROULETTE</title>
   <style>
     /* =========================================================================
        1. ДИЗАЙН-ТОКЕНЫ: ТЁМНАЯ СТУДИЙНАЯ ТЕМА (ПО УМОЛЧАНИЮ) И СВЕТЛАЯ ТЕМА
@@ -25,7 +25,6 @@
       --accent: #7c3aed;
       --accent-hover: #8b5cf6;
       --accent-soft: rgba(124, 58, 237, 0.18);
-      --accent-glow: 0 0 28px rgba(124, 58, 237, 0.42);
       --danger: #ef4444;
       --danger-soft: rgba(239, 68, 68, 0.15);
       --success: #10b981;
@@ -52,7 +51,6 @@
       --accent: #7c3aed;
       --accent-hover: #6d28d9;
       --accent-soft: rgba(124, 58, 237, 0.12);
-      --accent-glow: 0 10px 26px -6px rgba(124, 58, 237, 0.35);
       --danger: #dc2626;
       --danger-soft: rgba(220, 38, 38, 0.1);
       --success: #059669;
@@ -181,7 +179,8 @@
       margin: 0;
       font-size: 17px;
       font-weight: 800;
-      letter-spacing: -0.015em;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
     }
 
     .studio-badge {
@@ -268,7 +267,7 @@
     }
 
     /* =========================================================================
-       3. ОСНОВНОЙ МАКЕТ: КОЛЕСО + МЕТРИКИ СЛЕВА, ВКЛАДКИ СПРАВА
+       3. ОСНОВНОЙ МАКЕТ: КОЛЕСО + РЕЗУЛЬТАТ + МЕТРИКИ СЛЕВА, ВКЛАДКИ СПРАВА
        ========================================================================= */
     .workspace {
       max-width: 1240px;
@@ -291,170 +290,6 @@
       display: flex;
       flex-direction: column;
       gap: 16px;
-    }
-
-    /* Баннер результата прямо под колесом (вместо модального окна) */
-    .under-wheel-banner {
-      padding: 18px 22px;
-      border-radius: 20px;
-      background: var(--card-bg);
-      border: 1px solid var(--border-subtle);
-      box-shadow: var(--shadow-card);
-      display: none;
-      flex-direction: column;
-      gap: 14px;
-      animation: bannerReveal 0.24s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .under-wheel-banner.is-visible {
-      display: flex;
-    }
-
-    .under-wheel-banner.is-winner {
-      border-color: rgba(16, 185, 129, 0.45);
-      box-shadow: var(--shadow-card), 0 0 36px -12px rgba(16, 185, 129, 0.35);
-    }
-
-    .under-wheel-banner.is-eliminated {
-      border-color: rgba(239, 68, 68, 0.45);
-      box-shadow: var(--shadow-card), 0 0 36px -12px rgba(239, 68, 68, 0.32);
-    }
-
-    @keyframes bannerReveal {
-      from {
-        opacity: 0;
-        transform: translateY(-6px) scale(0.99);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
-
-    .banner-header-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .banner-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    .under-wheel-banner.is-winner .banner-tag {
-      background: var(--success-soft);
-      color: #6ee7b7;
-      border: 1px solid rgba(16, 185, 129, 0.35);
-    }
-
-    [data-theme="light"] .under-wheel-banner.is-winner .banner-tag {
-      color: #047857;
-    }
-
-    .under-wheel-banner.is-eliminated .banner-tag {
-      background: var(--danger-soft);
-      color: #fca5a5;
-      border: 1px solid rgba(239, 68, 68, 0.35);
-    }
-
-    [data-theme="light"] .under-wheel-banner.is-eliminated .banner-tag {
-      color: #b91c1c;
-    }
-
-    .banner-meta {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-secondary);
-    }
-
-    .banner-headline-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
-
-    .banner-swatch {
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      flex-shrink: 0;
-      box-shadow: 0 0 14px -2px currentColor;
-    }
-
-    .banner-headline {
-      margin: 0;
-      font-size: clamp(20px, 3.4vw, 30px);
-      font-weight: 900;
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
-      line-height: 1.15;
-      color: var(--text-primary);
-      word-break: break-word;
-    }
-
-    .banner-actions-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .banner-btn {
-      padding: 8px 13px;
-      border-radius: 10px;
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .banner-btn-keep {
-      background: var(--card-elevated);
-      border: 1px solid var(--border-strong);
-      color: var(--text-primary);
-    }
-
-    .banner-btn-keep:hover:not(:disabled) {
-      border-color: var(--accent);
-    }
-
-    .banner-btn-exclude {
-      background: var(--danger-soft);
-      border: 1px solid rgba(239, 68, 68, 0.35);
-      color: #fca5a5;
-    }
-
-    [data-theme="light"] .banner-btn-exclude {
-      color: #b91c1c;
-    }
-
-    .banner-btn-exclude:hover:not(:disabled) {
-      background: rgba(239, 68, 68, 0.24);
-      color: #ffffff;
-    }
-
-    .banner-btn-reset {
-      margin-left: auto;
-      background: var(--accent-soft);
-      border: 1px solid var(--border-accent);
-      color: #c4b5fd;
-    }
-
-    [data-theme="light"] .banner-btn-reset {
-      color: #5b21b6;
-    }
-
-    .banner-btn-reset:hover:not(:disabled) {
-      background: rgba(124, 58, 237, 0.28);
     }
 
     .glass-card {
@@ -682,7 +517,71 @@
     }
 
     /* =========================================================================
-       5. ТРИ МЕТРИЧЕСКИЕ КАРТОЧКИ ПОД КОЛЕСОМ
+       5. КРУПНЫЙ ТЕКСТ РЕЗУЛЬТАТА ПОД КОЛЕСОМ
+       ========================================================================= */
+    .under-wheel-result {
+      display: none;
+      text-align: center;
+      padding: 14px 18px;
+      border-radius: 18px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+      animation: resultPop 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .under-wheel-result.is-visible {
+      display: block;
+    }
+
+    .under-wheel-result.is-winner {
+      border-color: rgba(16, 185, 129, 0.42);
+    }
+
+    .under-wheel-result.is-eliminated {
+      border-color: rgba(239, 68, 68, 0.42);
+    }
+
+    @keyframes resultPop {
+      from {
+        opacity: 0;
+        transform: translateY(-5px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .under-wheel-headline {
+      margin: 0;
+      font-size: clamp(22px, 4vw, 34px);
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1.15;
+      color: var(--text-primary);
+      word-break: break-word;
+    }
+
+    .under-wheel-result.is-winner .under-wheel-headline {
+      color: #6ee7b7;
+    }
+
+    .under-wheel-result.is-eliminated .under-wheel-headline {
+      color: #fca5a5;
+    }
+
+    [data-theme="light"] .under-wheel-result.is-winner .under-wheel-headline {
+      color: #047857;
+    }
+
+    [data-theme="light"] .under-wheel-result.is-eliminated .under-wheel-headline {
+      color: #b91c1c;
+    }
+
+    /* =========================================================================
+       6. ТРИ МЕТРИЧЕСКИЕ КАРТОЧКИ ПОД КОЛЕСОМ
        ========================================================================= */
     .metrics-row {
       display: grid;
@@ -740,7 +639,7 @@
     }
 
     /* =========================================================================
-       6. ПРАВАЯ КАРТОЧКА: ВКЛАДКИ «УЧАСТНИКИ», «НАСТРОЙКИ», «ИСТОРИЯ»
+       7. ПРАВАЯ КАРТОЧКА: ВКЛАДКИ «УЧАСТНИКИ», «НАСТРОЙКИ», «ИСТОРИЯ»
        ========================================================================= */
     .panel-card {
       padding: 18px;
@@ -965,7 +864,6 @@
       color: var(--text-muted);
     }
 
-    /* Подсказка над списком */
     .list-legend {
       display: flex;
       align-items: center;
@@ -1050,32 +948,6 @@
       flex-shrink: 0;
     }
 
-    .weight-cycle-btn {
-      padding: 4px 8px;
-      border-radius: 7px;
-      background: var(--input-bg);
-      border: 1px solid var(--border-subtle);
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--text-secondary);
-      flex-shrink: 0;
-    }
-
-    .weight-cycle-btn.is-boosted {
-      color: #c4b5fd;
-      border-color: var(--border-accent);
-      background: var(--accent-soft);
-    }
-
-    [data-theme="light"] .weight-cycle-btn.is-boosted {
-      color: #5b21b6;
-    }
-
-    .weight-cycle-btn:hover:not(:disabled) {
-      color: var(--text-primary);
-      border-color: var(--border-strong);
-    }
-
     .remove-item-btn {
       width: 26px;
       height: 26px;
@@ -1102,7 +974,7 @@
     }
 
     /* =========================================================================
-       7. ВКЛАДКА «НАСТРОЙКИ»
+       8. ВКЛАДКА «НАСТРОЙКИ»
        ========================================================================= */
     .settings-heading {
       margin: 0;
@@ -1127,7 +999,7 @@
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 8px;
-      margin-bottom: 18px;
+      margin-bottom: 10px;
     }
 
     @media (max-width: 420px) {
@@ -1160,6 +1032,54 @@
 
     [data-theme="light"] .duration-btn.is-active {
       color: #5b21b6;
+    }
+
+    .custom-duration-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: var(--input-bg);
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 18px;
+    }
+
+    .custom-duration-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .custom-duration-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .duration-number-input {
+      width: 78px;
+      padding: 7px 10px;
+      border-radius: 9px;
+      background: var(--card-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+      outline: none;
+    }
+
+    .duration-number-input:focus {
+      border-color: var(--border-accent);
+      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.16);
+    }
+
+    .duration-unit-tag {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
     }
 
     .elimination-box {
@@ -1207,7 +1127,6 @@
       line-height: 1.4;
     }
 
-    /* Тумблер-переключатель */
     .switch-btn {
       position: relative;
       width: 46px;
@@ -1283,7 +1202,7 @@
     }
 
     /* =========================================================================
-       8. ВКЛАДКА «ИСТОРИЯ»
+       9. ВКЛАДКА «ИСТОРИЯ»
        ========================================================================= */
     .history-top {
       display: flex;
@@ -1369,7 +1288,7 @@
     }
 
     /* =========================================================================
-       9. КОНФЕТТИ ПОВЕРХ СЦЕНЫ (БЕЗ МОДАЛЬНОГО ОКНА)
+       10. КОНФЕТТИ ПОВЕРХ СЦЕНЫ
        ========================================================================= */
     #confettiCanvas {
       position: fixed;
@@ -1388,7 +1307,6 @@
     <div class="topbar-inner">
       <div class="brand-group">
         <div class="brand-compass" aria-hidden="true">
-          <!-- Иконка-компас в фиолетовой рамке -->
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="9"></circle>
             <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
@@ -1396,10 +1314,10 @@
         </div>
         <div style="min-width:0;">
           <div class="brand-title-row">
-            <h1 class="brand-title">Рулетка ников</h1>
+            <h1 class="brand-title">AMAZING ROULETTE</h1>
             <span class="studio-badge">STUDIO</span>
           </div>
-          <p class="brand-subtitle">Честный рандомайзер с весами и режимом на выбывание</p>
+          <p class="brand-subtitle">Рулетка для игры AMAZING ONLINE</p>
         </div>
       </div>
 
@@ -1423,7 +1341,6 @@
         </button>
 
         <button id="themeToggleBtn" type="button" class="icon-btn" aria-label="Переключить тему" title="Светлая / тёмная тема">
-          <!-- Солнце (показывается в тёмной теме) -->
           <svg id="sunIcon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="4"></circle>
             <path d="M12 2v2"></path>
@@ -1435,7 +1352,6 @@
             <path d="m6.34 17.66-1.41 1.41"></path>
             <path d="m19.07 4.93-1.41 1.41"></path>
           </svg>
-          <!-- Луна (показывается в светлой теме) -->
           <svg id="moonIcon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
             <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
           </svg>
@@ -1447,7 +1363,7 @@
   <!-- Основной макет -->
   <main class="workspace">
 
-    <!-- Левая колонка: большая карточка колеса + 3 метрики -->
+    <!-- Левая колонка: колесо + крупный текст результата под колесом + метрики -->
     <div class="left-stack">
       <section class="glass-card wheel-card" aria-label="Колесо фортуны">
         <div class="wheel-card-top">
@@ -1470,7 +1386,6 @@
 
         <div class="wheel-stage">
           <div id="wheelContainer" class="wheel-container">
-            <!-- Верхний указатель со стрелкой вниз -->
             <div id="topPointer" class="top-pointer" aria-hidden="true">
               <svg width="34" height="44" viewBox="0 0 34 44" fill="none">
                 <path d="M17 42L4 11C2.9 8.4 4.8 5.5 7.6 5.5H26.4C29.2 5.5 31.1 8.4 30 11L17 42Z"
@@ -1493,24 +1408,10 @@
         </div>
       </section>
 
-      <!-- Крупный блок результата прямо под колесом (вместо модального окна) -->
-      <section id="underWheelBanner" class="under-wheel-banner" aria-live="polite">
-        <div class="banner-header-row">
-          <span id="bannerTag" class="banner-tag">РЕЗУЛЬТАТ</span>
-          <span id="bannerMeta" class="banner-meta"></span>
-        </div>
-
-        <div class="banner-headline-row">
-          <span id="bannerSwatch" class="banner-swatch"></span>
-          <h2 id="bannerHeadline" class="banner-headline"></h2>
-        </div>
-
-        <div class="banner-actions-row">
-          <button id="bannerKeepBtn" type="button" class="banner-btn banner-btn-keep">Вернуть в колесо</button>
-          <button id="bannerExcludeBtn" type="button" class="banner-btn banner-btn-exclude">Убрать</button>
-          <button id="bannerResetRoundBtn" type="button" class="banner-btn banner-btn-reset">Новый раунд</button>
-        </div>
-      </section>
+      <!-- Только крупный текст победителя или выбывшего прямо под колесом -->
+      <div id="underWheelResult" class="under-wheel-result" aria-live="polite">
+        <p id="underWheelHeadline" class="under-wheel-headline"></p>
+      </div>
 
       <!-- Три метрические карточки в ряд -->
       <section class="metrics-row" aria-label="Показатели рулетки">
@@ -1523,10 +1424,10 @@
         </div>
 
         <div class="glass-card metric-card">
-          <div class="metric-label">Всего долей</div>
+          <div class="metric-label">Секторов</div>
           <div class="metric-value-row">
-            <span id="metricTotalShares" class="metric-number">0</span>
-            <span class="metric-unit">весов</span>
+            <span id="metricSectorCount" class="metric-number">0</span>
+            <span class="metric-unit">шт.</span>
           </div>
         </div>
 
@@ -1594,7 +1495,7 @@
 
         <div class="list-legend">
           <span>Клик по точке — скрыть/показать</span>
-          <span>Множитель — вес шанса</span>
+          <span>Равные шансы</span>
         </div>
 
         <div id="participantsList" class="participants-scroll"></div>
@@ -1606,11 +1507,20 @@
         <p class="settings-sub">Настройте время вращения и логику раундов</p>
 
         <div class="settings-section-label">Длительность вращения</div>
-        <div id="durationGroup" class="duration-grid" role="group" aria-label="Длительность вращения">
+        <div id="durationGroup" class="duration-grid" role="group" aria-label="Пресеты длительности вращения">
           <button type="button" class="duration-btn" data-duration="3">3 сек</button>
           <button type="button" class="duration-btn is-active" data-duration="5">5 сек</button>
           <button type="button" class="duration-btn" data-duration="8">8 сек</button>
           <button type="button" class="duration-btn" data-duration="12">12 сек</button>
+        </div>
+
+        <div class="custom-duration-row">
+          <label for="customDurationInput" class="custom-duration-label">Своё время (1–60 сек)</label>
+          <div class="custom-duration-control">
+            <input id="customDurationInput" type="number" class="duration-number-input"
+                   min="1" max="60" step="0.5" value="5" />
+            <span class="duration-unit-tag">сек</span>
+          </div>
         </div>
 
         <div class="elimination-box">
@@ -1619,7 +1529,7 @@
               <span class="elimination-title">Режим «На выбывание»</span>
               <span class="auto-badge">Auto</span>
             </div>
-            <p class="elimination-desc">Автоматически исключать победителя из колеса сразу после завершения раунда</p>
+            <p class="elimination-desc">Автоматически исключать выпавшего участника из колеса после завершения раунда</p>
           </div>
 
           <button id="eliminationSwitch" type="button" class="switch-btn" role="switch"
@@ -1650,26 +1560,6 @@
 
   </main>
 
-  <!-- Конфетти и модальное окно результата -->
-  <canvas id="confettiCanvas"></canvas>
-
-  <div id="resultModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="resultModalTag">
-    <div class="result-modal-card">
-      <span id="resultModalTag" class="result-tag">Результат вращения</span>
-
-      <div class="result-winner-box">
-        <h3 id="resultWinnerTitle" class="result-winner-name">
-          <span id="resultSwatch" class="result-swatch"></span>
-          <span id="resultWinnerName">—</span>
-        </h3>
-        <div id="resultWinnerSub" class="result-sub"></div>
-      </div>
-
-      <div class="result-actions">
-        <button id="modalKeepBtn" type="button" class="modal-btn modal-btn-keep">Оставить в списке</button>
-        <button id="modalExcludeBtn" type="button" class="modal-btn modal-btn-exclude">Исключить из колеса</button>
-      </div>
-      <button id="modalContinueBtn" type="button" class="modal-btn modal-btn-continue">Продолжить</button>
   <!-- Конфетти поверх сцены -->
   <canvas id="confettiCanvas"></canvas>
 
@@ -1680,23 +1570,22 @@
       /* =====================================================================
          1. КОНСТАНТЫ, ПРЕСЕТЫ И СОСТОЯНИЕ С PERSISTENCE В LOCALSTORAGE
          ===================================================================== */
-      const STORAGE_KEY = 'ruletka_nikov_studio_state_v1';
-      const WEIGHTS_CYCLE = [1, 2, 3, 5];
+      const STORAGE_KEY = 'amazing_roulette_studio_v1';
       const PALETTE = [
         '#7c3aed', '#06b6d4', '#ec4899', '#10b981',
         '#f59e0b', '#3b82f6', '#a855f7', '#ef4444'
       ];
 
       const DEMO_PARTICIPANTS = [
-        { name: 'enotixxx', weight: 1, active: true, color: '#7c3aed' },
-        { name: 'nova_wave', weight: 2, active: true, color: '#06b6d4' },
-        { name: 'pixel_fox', weight: 1, active: true, color: '#ec4899' },
-        { name: 'kuro_dev', weight: 3, active: true, color: '#10b981' },
-        { name: 'solaris', weight: 1, active: true, color: '#f59e0b' },
-        { name: 'mira_v', weight: 1, active: true, color: '#3b82f6' },
+        { name: 'enotixxx', active: true, color: '#7c3aed' },
+        { name: 'nova_wave', active: true, color: '#06b6d4' },
+        { name: 'pixel_fox', active: true, color: '#ec4899' },
+        { name: 'kuro_dev', active: true, color: '#10b981' },
+        { name: 'solaris', active: true, color: '#f59e0b' },
+        { name: 'mira_v', active: true, color: '#3b82f6' },
       ];
 
-      const POINTER_ANGLE = -Math.PI / 2; // Верхняя точка (12 часов)
+      const POINTER_ANGLE = -Math.PI / 2;
       const TWO_PI = Math.PI * 2;
 
       function createId() {
@@ -1707,10 +1596,15 @@
         return DEMO_PARTICIPANTS.map((item) => ({
           id: createId(),
           name: item.name,
-          weight: item.weight,
           active: item.active,
           color: item.color,
         }));
+      }
+
+      function clampDuration(val) {
+        const num = Number(val);
+        if (!Number.isFinite(num) || num <= 0) return 5;
+        return Math.max(1, Math.min(60, Math.round(num * 10) / 10));
       }
 
       function defaultState() {
@@ -1738,7 +1632,6 @@
                 .map((p, idx) => ({
                   id: typeof p.id === 'string' && p.id ? p.id : createId(),
                   name: p.name.trim().slice(0, 40) || `Участник ${idx + 1}`,
-                  weight: WEIGHTS_CYCLE.includes(Number(p.weight)) ? Number(p.weight) : 1,
                   active: typeof p.active === 'boolean' ? p.active : true,
                   color: typeof p.color === 'string' && /^#[0-9a-fA-F]{6}$/.test(p.color)
                     ? p.color
@@ -1746,10 +1639,7 @@
                 }))
             : fallback.participants;
 
-          const durationSec = [3, 5, 8, 12].includes(Number(parsed.durationSec))
-            ? Number(parsed.durationSec)
-            : 5;
-
+          const durationSec = clampDuration(parsed.durationSec);
           const eliminationAuto = Boolean(parsed.eliminationAuto);
 
           const history = Array.isArray(parsed.history)
@@ -1781,7 +1671,7 @@
         try {
           window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         } catch (_err) {
-          // Игнорируем ограничения хранилища
+          // Игнорируем ошибки доступа к localStorage
         }
       }
 
@@ -1885,7 +1775,7 @@
       const audio = new StudioAudio();
 
       /* =====================================================================
-         3. ЭЛЕМЕНТЫ ИНТЕРФЕЙСА И СОСТОЯНИЕ ВРАЩЕНИЯ / МОДАЛКИ
+         3. ЭЛЕМЕНТЫ ИНТЕРФЕЙСА И СОСТОЯНИЕ ВРАЩЕНИЯ
          ===================================================================== */
       const soundToggleBtn = document.getElementById('soundToggleBtn');
       const soundOnIcon = document.getElementById('soundOnIcon');
@@ -1903,8 +1793,11 @@
       const topPointer = document.getElementById('topPointer');
       const centerSpinBtn = document.getElementById('centerSpinBtn');
 
+      const underWheelResult = document.getElementById('underWheelResult');
+      const underWheelHeadline = document.getElementById('underWheelHeadline');
+
       const metricActiveCount = document.getElementById('metricActiveCount');
-      const metricTotalShares = document.getElementById('metricTotalShares');
+      const metricSectorCount = document.getElementById('metricSectorCount');
       const metricModeLabel = document.getElementById('metricModeLabel');
 
       const tabButtons = Array.from(document.querySelectorAll('.tab-btn'));
@@ -1928,6 +1821,7 @@
       const participantsList = document.getElementById('participantsList');
 
       const durationButtons = Array.from(document.querySelectorAll('.duration-btn'));
+      const customDurationInput = document.getElementById('customDurationInput');
       const eliminationSwitch = document.getElementById('eliminationSwitch');
       const restoreDemoBtn = document.getElementById('restoreDemoBtn');
       const resetAllListBtn = document.getElementById('resetAllListBtn');
@@ -1937,14 +1831,6 @@
 
       const confettiCanvas = document.getElementById('confettiCanvas');
       const cctx = confettiCanvas.getContext('2d');
-      const underWheelBanner = document.getElementById('underWheelBanner');
-      const bannerTag = document.getElementById('bannerTag');
-      const bannerMeta = document.getElementById('bannerMeta');
-      const bannerSwatch = document.getElementById('bannerSwatch');
-      const bannerHeadline = document.getElementById('bannerHeadline');
-      const bannerKeepBtn = document.getElementById('bannerKeepBtn');
-      const bannerExcludeBtn = document.getElementById('bannerExcludeBtn');
-      const bannerResetRoundBtn = document.getElementById('bannerResetRoundBtn');
 
       let currentAngle = 0;
       let startAngle = 0;
@@ -1953,40 +1839,25 @@
       let isSpinning = false;
       let spinRafId = null;
       let lastTickSegmentIdx = -1;
-
-      let activeResultParticipantId = null;
-      let activeResultAutoExcluded = false;
       let highlightedId = null;
 
       /* =====================================================================
-         4. ВЫЧИСЛЕНИЕ ДОЛЕЙ, ПРОЦЕНТОВ И СЕКТОРОВ КОЛЕСА
+         4. РАВНОМЕРНЫЕ СЕКТОРЫ И ВЫБОР ПОБЕДИТЕЛЯ / ВЫБЫВШЕГО
          ===================================================================== */
       function getActiveParticipants() {
         return state.participants.filter((p) => p.active);
       }
 
-      function getTotalShares() {
-        return getActiveParticipants().reduce((acc, p) => acc + p.weight, 0);
-      }
-
-      function getChancePercent(participant, totalShares) {
-        if (!participant.active || totalShares <= 0) return 0;
-        return Math.round((participant.weight / totalShares) * 100);
-      }
-
       function computeWheelSegments() {
         const active = getActiveParticipants();
-        const total = active.reduce((sum, p) => sum + p.weight, 0);
-        if (active.length === 0 || total <= 0) {
-          return { segments: [], totalShares: 0 };
+        if (active.length === 0) {
+          return { segments: [] };
         }
 
-        let cursor = 0;
+        const span = TWO_PI / active.length;
         const segments = active.map((p, idx) => {
-          const span = (p.weight / total) * TWO_PI;
-          const start = cursor;
-          const end = idx === active.length - 1 ? TWO_PI : cursor + span;
-          cursor = end;
+          const start = idx * span;
+          const end = idx === active.length - 1 ? TWO_PI : (idx + 1) * span;
           return {
             ...p,
             segIndex: idx,
@@ -1996,7 +1867,7 @@
           };
         });
 
-        return { segments, totalShares: total };
+        return { segments };
       }
 
       function getSegmentIndexAtPointer(segments, angle) {
@@ -2009,14 +1880,8 @@
         return segments.length - 1;
       }
 
-      function pickWeightedSegmentIndex(segments, totalShares) {
-        const r = Math.random() * totalShares;
-        let acc = 0;
-        for (let i = 0; i < segments.length; i++) {
-          acc += segments[i].weight;
-          if (r < acc) return i;
-        }
-        return segments.length - 1;
+      function pickUniformSegmentIndex(segments) {
+        return Math.floor(Math.random() * segments.length);
       }
 
       function computeTargetAngle(segment, fromAngle, turns) {
@@ -2112,7 +1977,6 @@
             ctx.stroke();
           }
 
-          // Читаемая подпись ника на секторе
           const mid = start + seg.angleSpan / 2;
           ctx.save();
           ctx.translate(cx, cy);
@@ -2166,13 +2030,25 @@
         return 1 - Math.pow(1 - t, 4);
       }
 
+      function hideUnderWheelResult() {
+        underWheelResult.classList.remove('is-visible', 'is-winner', 'is-eliminated');
+        underWheelHeadline.textContent = '';
+      }
+
+      function showUnderWheelResult(text, type) {
+        underWheelResult.classList.remove('is-winner', 'is-eliminated');
+        underWheelResult.classList.add('is-visible', type === 'eliminated' ? 'is-eliminated' : 'is-winner');
+        underWheelHeadline.textContent = String(text || '').toUpperCase();
+      }
+
       function startSpin() {
         if (isSpinning) return;
-        const { segments, totalShares } = computeWheelSegments();
-        if (segments.length === 0 || totalShares <= 0) return;
+        const { segments } = computeWheelSegments();
+        if (segments.length === 0) return;
 
         audio.ensure();
-        hideUnderWheelBanner(false);
+        hideUnderWheelResult();
+        stopConfetti();
 
         highlightedId = null;
         isSpinning = true;
@@ -2182,7 +2058,7 @@
         statusPill.classList.add('is-spinning');
         statusText.textContent = 'Вращается...';
 
-        const chosenIdx = pickWeightedSegmentIndex(segments, totalShares);
+        const chosenIdx = pickUniformSegmentIndex(segments);
         const chosenSegment = segments[chosenIdx];
         const turns = Math.max(5, Math.round(state.durationSec * 1.45)) + Math.floor(Math.random() * 3);
 
@@ -2201,7 +2077,7 @@
       function stepSpin(now) {
         if (!isSpinning) return;
 
-        const durationMs = state.durationSec * 1000;
+        const durationMs = clampDuration(state.durationSec) * 1000;
         const elapsed = Math.max(0, now - spinStartTime);
         const progress = Math.min(1, elapsed / durationMs);
         const eased = easeOutQuart(progress);
@@ -2256,14 +2132,11 @@
         const target = state.participants.find((p) => p.id === landed.id) || landed;
 
         highlightedId = target.id;
-        activeResultParticipantId = target.id;
+        const remainingActive = getActiveParticipants().length;
+        const shouldEliminate = state.eliminationAuto && remainingActive > 1;
 
-        const remainingBeforeAction = getActiveParticipants().length;
-        const isFinalEliminationWinner = state.eliminationAuto && remainingBeforeAction <= 1;
-
-        if (state.eliminationAuto && !isFinalEliminationWinner) {
+        if (shouldEliminate) {
           target.active = false;
-          activeResultAutoExcluded = true;
           state.history.unshift({
             id: createId(),
             name: target.name,
@@ -2279,8 +2152,8 @@
           statusPill.classList.remove('is-winner');
           statusPill.classList.add('is-eliminated');
           statusText.textContent = `Выбыл: ${target.name}`;
+          showUnderWheelResult(`ВЫБЫЛ: ${target.name}`, 'eliminated');
         } else {
-          activeResultAutoExcluded = false;
           state.history.unshift({
             id: createId(),
             name: target.name,
@@ -2296,14 +2169,15 @@
           statusPill.classList.remove('is-eliminated');
           statusPill.classList.add('is-winner');
           statusText.textContent = `Победитель: ${target.name}`;
+          showUnderWheelResult(`ПОБЕДИТЕЛЬ: ${target.name}`, 'winner');
+          launchConfetti();
         }
 
         renderAll();
-        showUnderWheelBanner(target, activeResultAutoExcluded);
       }
 
       /* =====================================================================
-         7. КОНФЕТТИ И БАННЕР РЕЗУЛЬТАТА ПОД КОЛЕСОМ
+         7. КОНФЕТТИ ПОВЕРХ СЦЕНЫ
          ===================================================================== */
       let confettiParticles = [];
       let confettiRafId = null;
@@ -2379,96 +2253,6 @@
         cctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
       }
 
-      function showUnderWheelBanner(participant, wasAutoExcluded) {
-        const activeCount = getActiveParticipants().length;
-        bannerSwatch.style.background = participant.color;
-        bannerSwatch.style.color = participant.color;
-
-        underWheelBanner.classList.remove('is-winner', 'is-eliminated');
-
-        if (wasAutoExcluded) {
-          underWheelBanner.classList.add('is-eliminated');
-          bannerTag.textContent = 'ВЫБЫВАНИЕ';
-          bannerHeadline.textContent = `ВЫБЫЛ: ${participant.name}`;
-          bannerMeta.textContent = `Осталось активных: ${activeCount}`;
-          bannerKeepBtn.style.display = 'inline-flex';
-          bannerKeepBtn.textContent = 'Вернуть в колесо';
-          bannerExcludeBtn.style.display = 'inline-flex';
-          bannerExcludeBtn.textContent = 'Удалить совсем';
-        } else {
-          underWheelBanner.classList.add('is-winner');
-          bannerTag.textContent = state.eliminationAuto ? 'ПОСЛЕДНИЙ В ИГРЕ' : 'ПОБЕДИТЕЛЬ';
-          bannerHeadline.textContent = `ПОБЕДИТЕЛЬ: ${participant.name}`;
-          bannerMeta.textContent = `Множитель ×${participant.weight}`;
-          bannerKeepBtn.style.display = 'none';
-          bannerExcludeBtn.style.display = 'inline-flex';
-          bannerExcludeBtn.textContent = 'Убрать из колеса';
-        }
-
-        underWheelBanner.classList.add('is-visible');
-        if (!wasAutoExcluded) {
-          launchConfetti();
-        }
-      }
-
-      function hideUnderWheelBanner(clearHighlight = false) {
-        underWheelBanner.classList.remove('is-visible', 'is-winner', 'is-eliminated');
-        stopConfetti();
-        activeResultParticipantId = null;
-        activeResultAutoExcluded = false;
-        if (clearHighlight) {
-          highlightedId = null;
-          drawWheel();
-        }
-      }
-
-      bannerKeepBtn.addEventListener('click', () => {
-        if (isSpinning || !activeResultParticipantId) return;
-        const target = state.participants.find((p) => p.id === activeResultParticipantId);
-        if (target) {
-          target.active = true;
-          saveState();
-        }
-        hideUnderWheelBanner(false);
-        renderAll();
-      });
-
-      bannerExcludeBtn.addEventListener('click', () => {
-        if (isSpinning || !activeResultParticipantId) return;
-        const id = activeResultParticipantId;
-        if (activeResultAutoExcluded) {
-          state.participants = state.participants.filter((p) => p.id !== id);
-        } else {
-          const target = state.participants.find((p) => p.id === id);
-          if (target) {
-            target.active = false;
-            state.history.unshift({
-              id: createId(),
-              name: target.name,
-              color: target.color,
-              action: 'excluded',
-              modeLabel: state.eliminationAuto ? 'На выбывание' : 'Обычный',
-              time: formatNowTime(),
-            });
-            if (state.history.length > 100) state.history.length = 100;
-          }
-        }
-        saveState();
-        hideUnderWheelBanner(true);
-        renderAll();
-      });
-
-      bannerResetRoundBtn.addEventListener('click', () => {
-        if (isSpinning) return;
-        state.participants.forEach((p) => { p.active = true; });
-        highlightedId = null;
-        statusPill.classList.remove('is-winner', 'is-eliminated');
-        statusText.textContent = 'Готово к запуску';
-        saveState();
-        hideUnderWheelBanner(true);
-        renderAll();
-      });
-
       /* =====================================================================
          8. ВКЛАДКИ, УЧАСТНИКИ, НАСТРОЙКИ, ИСТОРИЯ И ТЕМА
          ===================================================================== */
@@ -2516,7 +2300,6 @@
         state.participants.push({
           id: createId(),
           name: clean,
-          weight: 1,
           active: true,
           color: PALETTE[state.participants.length % PALETTE.length],
         });
@@ -2537,7 +2320,6 @@
           state.participants.push({
             id: createId(),
             name,
-            weight: 1,
             active: true,
             color: PALETTE[state.participants.length % PALETTE.length],
           });
@@ -2551,8 +2333,8 @@
       }
 
       function updateActionAvailability() {
-        const { segments, totalShares } = computeWheelSegments();
-        const canSpin = !isSpinning && segments.length > 0 && totalShares > 0;
+        const { segments } = computeWheelSegments();
+        const canSpin = !isSpinning && segments.length > 0;
         centerSpinBtn.disabled = !canSpin;
         wheelShuffleBtn.disabled = isSpinning || state.participants.length < 2;
         listShuffleBtn.disabled = isSpinning || state.participants.length < 2;
@@ -2563,18 +2345,14 @@
         eliminationSwitch.disabled = isSpinning;
         restoreDemoBtn.disabled = isSpinning;
         resetAllListBtn.disabled = isSpinning;
+        customDurationInput.disabled = isSpinning;
         durationButtons.forEach((b) => { b.disabled = isSpinning; });
-        bannerKeepBtn.disabled = isSpinning;
-        bannerExcludeBtn.disabled = isSpinning;
-        bannerResetRoundBtn.disabled = isSpinning;
       }
 
       function renderMetrics() {
         const active = getActiveParticipants();
-        const totalShares = active.reduce((sum, p) => sum + p.weight, 0);
-
         metricActiveCount.textContent = String(active.length);
-        metricTotalShares.textContent = String(totalShares);
+        metricSectorCount.textContent = String(active.length);
         metricModeLabel.textContent = state.eliminationAuto ? 'На выбывание' : 'Обычный';
 
         tabParticipantsCount.textContent = String(state.participants.length);
@@ -2582,7 +2360,8 @@
       }
 
       function renderParticipantsList() {
-        const totalShares = getTotalShares();
+        const activeCount = getActiveParticipants().length;
+        const equalPct = activeCount > 0 ? Math.round(100 / activeCount) : 0;
         participantsList.innerHTML = '';
 
         if (state.participants.length === 0) {
@@ -2599,7 +2378,6 @@
           if (!p.active) item.classList.add('is-disabled');
           if (!isSpinning && highlightedId === p.id) item.classList.add('is-winner');
 
-          // Цветной индикатор: клик включает/выключает участника из колеса
           const dotBtn = document.createElement('button');
           dotBtn.type = 'button';
           dotBtn.className = 'dot-toggle-btn';
@@ -2615,7 +2393,6 @@
             renderAll();
           });
 
-          // Никнейм + процент шанса
           const nameWrap = document.createElement('div');
           nameWrap.className = 'participant-name-wrap';
 
@@ -2625,28 +2402,11 @@
 
           const chanceSpan = document.createElement('span');
           chanceSpan.className = 'participant-chance';
-          const pct = getChancePercent(p, totalShares);
-          chanceSpan.textContent = `${pct}%`;
+          chanceSpan.textContent = p.active ? `${equalPct}%` : '0%';
 
           nameWrap.appendChild(nameSpan);
           nameWrap.appendChild(chanceSpan);
 
-          // Кнопка-множитель веса (×1 -> ×2 -> ×3 -> ×5)
-          const weightBtn = document.createElement('button');
-          weightBtn.type = 'button';
-          weightBtn.className = 'weight-cycle-btn';
-          if (p.weight > 1) weightBtn.classList.add('is-boosted');
-          weightBtn.textContent = `×${p.weight}`;
-          weightBtn.title = 'Изменить множитель веса (×1 / ×2 / ×3 / ×5)';
-          weightBtn.addEventListener('click', () => {
-            if (isSpinning) return;
-            const curIdx = WEIGHTS_CYCLE.indexOf(p.weight);
-            p.weight = WEIGHTS_CYCLE[(curIdx + 1) % WEIGHTS_CYCLE.length];
-            saveState();
-            renderAll();
-          });
-
-          // Крестик удаления
           const delBtn = document.createElement('button');
           delBtn.type = 'button';
           delBtn.className = 'remove-item-btn';
@@ -2663,17 +2423,26 @@
 
           item.appendChild(dotBtn);
           item.appendChild(nameWrap);
-          item.appendChild(weightBtn);
           item.appendChild(delBtn);
           participantsList.appendChild(item);
         });
       }
 
+      function setDurationValue(val) {
+        const nextDur = clampDuration(val);
+        state.durationSec = nextDur;
+        saveState();
+        renderSettings();
+      }
+
       function renderSettings() {
         durationButtons.forEach((btn) => {
           const sec = Number(btn.dataset.duration);
-          btn.classList.toggle('is-active', sec === state.durationSec);
+          btn.classList.toggle('is-active', Math.abs(sec - state.durationSec) < 0.001);
         });
+        if (document.activeElement !== customDurationInput) {
+          customDurationInput.value = String(state.durationSec);
+        }
         eliminationSwitch.setAttribute('aria-checked', String(state.eliminationAuto));
       }
 
@@ -2783,6 +2552,7 @@
         if (isSpinning) return;
         state.participants = [];
         highlightedId = null;
+        hideUnderWheelResult();
         saveState();
         renderAll();
       });
@@ -2790,13 +2560,13 @@
       durationButtons.forEach((btn) => {
         btn.addEventListener('click', () => {
           if (isSpinning) return;
-          const sec = Number(btn.dataset.duration);
-          if ([3, 5, 8, 12].includes(sec)) {
-            state.durationSec = sec;
-            saveState();
-            renderSettings();
-          }
+          setDurationValue(btn.dataset.duration);
         });
+      });
+
+      customDurationInput.addEventListener('change', () => {
+        if (isSpinning) return;
+        setDurationValue(customDurationInput.value);
       });
 
       eliminationSwitch.addEventListener('click', () => {
@@ -2812,7 +2582,7 @@
         highlightedId = null;
         statusPill.classList.remove('is-winner', 'is-eliminated');
         statusText.textContent = 'Готово к запуску';
-        hideUnderWheelBanner(true);
+        hideUnderWheelResult();
         saveState();
         renderAll();
       });
@@ -2823,17 +2593,7 @@
         highlightedId = null;
         statusPill.classList.remove('is-winner', 'is-eliminated');
         statusText.textContent = 'Готово к запуску';
-        hideUnderWheelBanner(true);
-        saveState();
-        renderAll();
-      });
-
-      resetAllListBtn.addEventListener('click', () => {
-        if (isSpinning) return;
-        state.participants = [];
-        highlightedId = null;
-        statusPill.classList.remove('is-winner', 'is-eliminated');
-        statusText.textContent = 'Готово к запуску';
+        hideUnderWheelResult();
         saveState();
         renderAll();
       });
@@ -2861,8 +2621,8 @@
       centerSpinBtn.addEventListener('click', startSpin);
 
       document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && underWheelBanner.classList.contains('is-visible')) {
-          hideUnderWheelBanner(false);
+        if (e.key === 'Escape') {
+          hideUnderWheelResult();
           return;
         }
 
