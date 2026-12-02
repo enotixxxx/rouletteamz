@@ -1840,6 +1840,8 @@
       let spinRafId = null;
       let lastTickSegmentIdx = -1;
       let highlightedId = null;
+      let activeSpinDurationMs = 5000;
+      let isQuickStopping = false;
 
       /* =====================================================================
          4. РАВНОМЕРНЫЕ СЕКТОРЫ И ВЫБОР ПОБЕДИТЕЛЯ / ВЫБЫВШЕГО
@@ -2065,6 +2067,8 @@
         startAngle = currentAngle;
         targetAngle = computeTargetAngle(chosenSegment, startAngle, turns);
         spinStartTime = performance.now();
+        activeSpinDurationMs = clampDuration(state.durationSec) * 1000;
+        isQuickStopping = false;
         lastTickSegmentIdx = getSegmentIndexAtPointer(segments, currentAngle);
 
         if (spinRafId !== null) {
@@ -2074,10 +2078,53 @@
         spinRafId = requestAnimationFrame(stepSpin);
       }
 
+      function triggerNaturalQuickStop() {
+        if (!isSpinning || isQuickStopping) return;
+        const { segments } = computeWheelSegments();
+        if (segments.length === 0) return;
+
+        const now = performance.now();
+        const elapsed = Math.max(0, now - spinStartTime);
+        const progress = Math.min(1, elapsed / activeSpinDurationMs);
+        const remainingMs = activeSpinDurationMs - elapsed;
+
+        if (remainingMs <= 900) return;
+
+        // Текущая угловая скорость (рад/мс) от производной easeOutQuart: 4 * (1 - t)^3
+        const currentVel =
+          ((targetAngle - startAngle) / activeSpinDurationMs) *
+          4 *
+          Math.pow(1 - progress, 3);
+
+        const quickDurationMs = 850;
+        // Для плавного перехода скорости без скачка при easeOutQuart: v0 = 4 * delta / T => delta = v0 * T / 4
+        const rawDelta = Math.max(0.18, (currentVel * quickDurationMs) / 4);
+        const rawEndAngle = currentAngle + rawDelta;
+
+        // Аккуратно корректируем угол остановки, чтобы стрелка не попала ровно на стык двух секторов
+        const landingIdx = getSegmentIndexAtPointer(segments, rawEndAngle);
+        const seg = segments[landingIdx >= 0 ? landingIdx : 0];
+        const pad = Math.min(seg.angleSpan * 0.14, 0.06);
+        const localAtEnd = (((POINTER_ANGLE - rawEndAngle) % TWO_PI) + TWO_PI) % TWO_PI;
+
+        let adjustedEndAngle = rawEndAngle;
+        if (localAtEnd < seg.startAngle + pad) {
+          adjustedEndAngle -= seg.startAngle + pad - localAtEnd;
+        } else if (localAtEnd > seg.endAngle - pad) {
+          adjustedEndAngle += localAtEnd - (seg.endAngle - pad);
+        }
+
+        isQuickStopping = true;
+        startAngle = currentAngle;
+        targetAngle = adjustedEndAngle;
+        spinStartTime = now;
+        activeSpinDurationMs = quickDurationMs;
+      }
+
       function stepSpin(now) {
         if (!isSpinning) return;
 
-        const durationMs = clampDuration(state.durationSec) * 1000;
+        const durationMs = activeSpinDurationMs;
         const elapsed = Math.max(0, now - spinStartTime);
         const progress = Math.min(1, elapsed / durationMs);
         const eased = easeOutQuart(progress);
@@ -2117,6 +2164,7 @@
       function finishSpin() {
         spinRafId = null;
         isSpinning = false;
+        isQuickStopping = false;
         statusPill.classList.remove('is-spinning');
 
         const { segments } = computeWheelSegments();
@@ -2621,6 +2669,14 @@
       centerSpinBtn.addEventListener('click', startSpin);
 
       document.addEventListener('keydown', (e) => {
+        if (e.altKey && !e.ctrlKey && !e.metaKey && e.code === 'KeyQ') {
+          if (isSpinning) {
+            e.preventDefault();
+            triggerNaturalQuickStop();
+          }
+          return;
+        }
+
         if (e.key === 'Escape') {
           hideUnderWheelResult();
           return;
