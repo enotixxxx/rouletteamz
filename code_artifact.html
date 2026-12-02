@@ -1,0 +1,1728 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Рулетка ников — Ультрасовременный выбор победителя</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#06070A',
+            ceramic: '#F5F7FA',
+          },
+          boxShadow: {
+            'bento-dark': '0 20px 50px -12px rgba(0, 0, 0, 0.65), inset 0 1px 0 0 rgba(255, 255, 255, 0.06)',
+            'bento-light': '0 20px 45px -15px rgba(15, 23, 42, 0.07), inset 0 1px 0 0 rgba(255, 255, 255, 0.9)',
+            'glow-accent': '0 0 32px -4px rgba(139, 92, 246, 0.45)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      transition: background-color 0.3s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s ease;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
+    /* Тонкий современный скроллбар */
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.25);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(148, 163, 184, 0.45);
+    }
+
+    /* Анимация модального окна */
+    @keyframes modalPop {
+      0% {
+        opacity: 0;
+        transform: scale(0.92) translateY(14px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .modal-enter {
+      animation: modalPop 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Физический отскок верхнего язычка при пересечении границы сектора */
+    @keyframes topTickerKick {
+      0% { transform: translateX(-50%) rotate(0deg); }
+      30% { transform: translateX(-50%) rotate(-22deg); }
+      65% { transform: translateX(-50%) rotate(6deg); }
+      100% { transform: translateX(-50%) rotate(0deg); }
+    }
+
+    .ticker-kick {
+      animation: topTickerKick 0.14s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Тактильный отклик для всех кнопок */
+    .btn-tactile {
+      transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+    .btn-tactile:active:not(:disabled) {
+      transform: scale(0.96);
+    }
+
+    /* Центральная кнопка запуска с пульсирующим свечением */
+    @keyframes ringPulse {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(139, 92, 246, 0.45), 0 10px 28px rgba(0, 0, 0, 0.5);
+      }
+      50% {
+        box-shadow: 0 0 0 10px rgba(139, 92, 246, 0), 0 10px 28px rgba(0, 0, 0, 0.5);
+      }
+    }
+
+    .spin-hub-btn {
+      animation: ringPulse 2.8s infinite;
+    }
+    .spin-hub-btn:hover:not(:disabled) {
+      transform: translate(-50%, -50%) scale(1.06);
+      animation: none;
+      box-shadow: 0 0 36px rgba(139, 92, 246, 0.65), 0 12px 30px rgba(0, 0, 0, 0.55);
+    }
+    .spin-hub-btn:active:not(:disabled) {
+      transform: translate(-50%, -50%) scale(0.95);
+    }
+    .spin-hub-btn:disabled {
+      animation: none;
+    }
+
+    /* Фоновая сетка */
+    .bg-grid-pattern {
+      background-size: 36px 36px;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    }
+    html:not(.dark) .bg-grid-pattern {
+      background-image: 
+        linear-gradient(to right, rgba(15, 23, 42, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
+    }
+  </style>
+</head>
+<body class="bg-ceramic text-slate-900 dark:bg-obsidian dark:text-slate-100 min-h-screen flex flex-col relative overflow-x-hidden selection:bg-violet-500/30 selection:text-violet-200">
+
+  <!-- Декоративные фоновые градиентные свечения (Ambient Glows) -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0 bg-grid-pattern">
+    <div class="absolute -top-32 left-1/4 w-[520px] h-[520px] rounded-full bg-violet-600/15 dark:bg-violet-600/20 blur-[130px]"></div>
+    <div class="absolute top-1/2 -right-24 w-[440px] h-[440px] rounded-full bg-cyan-500/10 dark:bg-cyan-500/15 blur-[120px]"></div>
+    <div class="absolute -bottom-32 left-10 w-[400px] h-[400px] rounded-full bg-fuchsia-500/10 dark:bg-fuchsia-600/10 blur-[120px]"></div>
+  </div>
+
+  <!-- Холст для конфетти поверх всего экрана -->
+  <canvas id="confettiCanvas" class="fixed inset-0 pointer-events-none z-50 w-full h-full"></canvas>
+
+  <!-- Всплывающее уведомление (Toast) -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-200">
+    <div id="toastMessage" class="px-4 py-2.5 rounded-2xl text-xs font-medium bg-slate-900/90 text-white dark:bg-white/95 dark:text-slate-950 backdrop-blur-xl shadow-2xl border border-white/10 dark:border-black/10 flex items-center gap-2">
+      <span class="w-1.5 h-1.5 rounded-full bg-violet-500"></span>
+      <span id="toastText">Уведомление</span>
+    </div>
+  </div>
+
+  <!-- Верхняя стеклянная навигационная панель -->
+  <header class="w-full sticky top-0 z-30 border-b border-slate-200/70 dark:border-white/[0.08] bg-white/70 dark:bg-obsidian/70 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <!-- Логотип -->
+      <div class="flex items-center gap-3.5">
+        <div class="relative w-10 h-10 rounded-2xl bg-gradient-to-br from-violet-600 via-indigo-600 to-cyan-500 p-[1px] shadow-glow-accent">
+          <div class="w-full h-full rounded-[15px] bg-white dark:bg-[#0D0F15] flex items-center justify-center">
+            <svg class="w-5 h-5 text-violet-600 dark:text-violet-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"></circle>
+              <circle cx="12" cy="12" r="2.5"></circle>
+              <path d="M12 3v6.5"></path>
+              <path d="M12 14.5V21"></path>
+              <path d="M3 12h6.5"></path>
+              <path d="M14.5 12H21"></path>
+            </svg>
+          </div>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-lg font-bold tracking-tight leading-none bg-gradient-to-r from-slate-900 via-slate-700 to-slate-900 dark:from-white dark:via-slate-200 dark:to-slate-400 bg-clip-text text-transparent">
+              Рулетка ников
+            </h1>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-violet-500/10 text-violet-600 dark:text-violet-300 border border-violet-500/20">
+              Studio
+            </span>
+          </div>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 hidden sm:block">
+            Честный рандомайзер с весами и режимом на выбывание
+          </p>
+        </div>
+      </div>
+
+      <!-- Правые контролы -->
+      <div class="flex items-center gap-2.5">
+        <div class="hidden md:flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 mr-2 px-3 py-1.5 rounded-xl bg-slate-100/80 dark:bg-white/[0.04] border border-slate-200/70 dark:border-white/[0.06]">
+          <span>Запуск:</span>
+          <kbd class="px-1.5 py-0.5 text-[11px] font-semibold bg-white dark:bg-white/10 text-slate-700 dark:text-slate-200 rounded-md shadow-xs">Space</kbd>
+        </div>
+
+        <!-- Переключатель звука -->
+        <button id="soundToggleBtn" type="button" title="Звуковые эффекты"
+          class="btn-tactile p-2.5 rounded-2xl border border-slate-200/80 dark:border-white/[0.08] bg-white/80 dark:bg-white/[0.04] hover:bg-slate-100 dark:hover:bg-white/[0.08] text-slate-700 dark:text-slate-200 backdrop-blur-md cursor-pointer">
+          <svg id="soundOnIcon" class="w-4 h-4 text-violet-600 dark:text-violet-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg id="soundOffIcon" class="w-4 h-4 hidden text-slate-400 dark:text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+
+        <!-- Переключатель темы -->
+        <button id="themeToggleBtn" type="button" title="Сменить тему оформления"
+          class="btn-tactile p-2.5 rounded-2xl border border-slate-200/80 dark:border-white/[0.08] bg-white/80 dark:bg-white/[0.04] hover:bg-slate-100 dark:hover:bg-white/[0.08] text-slate-700 dark:text-slate-200 backdrop-blur-md cursor-pointer">
+          <svg id="sunIcon" class="w-4 h-4 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg id="moonIcon" class="w-4 h-4 hidden text-slate-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Основная Bento Grid сетка -->
+  <main class="relative z-10 flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
+
+      <!-- ЛЕВАЯ КОЛОНКА BENTO (7 cols): Колесо + Мини-карточки телеметрии -->
+      <div class="lg:col-span-7 flex flex-col gap-5">
+        
+        <!-- Главная карточка колеса (Hero Bento Card) -->
+        <section class="rounded-[28px] border border-slate-200/80 dark:border-white/[0.08] bg-white/80 dark:bg-white/[0.03] backdrop-blur-2xl p-5 sm:p-8 shadow-bento-light dark:shadow-bento-dark flex flex-col items-center relative overflow-hidden">
+          
+          <!-- Верхняя капсула текущего сектора под указателем -->
+          <div class="w-full flex items-center justify-between gap-3 mb-5">
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-2xl bg-slate-100/90 dark:bg-white/[0.05] border border-slate-200/70 dark:border-white/[0.08] max-w-[70%]">
+              <span id="pointerColorDot" class="w-2.5 h-2.5 rounded-full bg-violet-500 shrink-0 shadow-sm transition-colors duration-150"></span>
+              <span id="currentPointerLabel" class="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100 truncate">
+                Готово к запуску
+              </span>
+            </div>
+
+            <button id="quickShuffleWheelBtn" type="button"
+              class="btn-tactile inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl text-xs font-medium bg-slate-100/90 dark:bg-white/[0.05] hover:bg-slate-200/70 dark:hover:bg-white/[0.1] text-slate-700 dark:text-slate-300 border border-slate-200/70 dark:border-white/[0.08] cursor-pointer">
+              <svg class="w-3.5 h-3.5 text-violet-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 3 21 3 21 8"></polyline>
+                <line x1="4" y1="20" x2="21" y2="3"></line>
+                <polyline points="21 16 21 21 16 21"></polyline>
+                <line x1="15" y1="15" x2="21" y2="21"></line>
+                <line x1="4" y1="4" x2="9" y2="9"></line>
+              </svg>
+              <span>Перемешать</span>
+            </button>
+          </div>
+
+          <!-- Контейнер колеса с верхним физическим язычком -->
+          <div id="wheelContainer" class="relative w-full max-w-[330px] sm:max-w-[440px] aspect-square flex items-center justify-center select-none my-1">
+            
+            <!-- Мягкое фоновое свечение под колесом -->
+            <div class="absolute inset-4 rounded-full bg-gradient-to-tr from-violet-600/20 via-indigo-500/10 to-cyan-500/20 blur-2xl pointer-events-none"></div>
+
+            <!-- Внешний стеклянно-металлический обод -->
+            <div class="absolute inset-0 rounded-full p-2 sm:p-2.5 bg-gradient-to-b from-white/90 to-slate-200/70 dark:from-white/[0.12] dark:to-white/[0.03] border border-slate-300/70 dark:border-white/[0.12] shadow-2xl pointer-events-none">
+              <div class="w-full h-full rounded-full border border-black/5 dark:border-black/40"></div>
+            </div>
+
+            <!-- Canvas колеса -->
+            <div class="relative w-[calc(100%-16px)] h-[calc(100%-16px)] sm:w-[calc(100%-20px)] sm:h-[calc(100%-20px)] rounded-full overflow-hidden">
+              <canvas id="wheelCanvas" class="w-full h-full block"></canvas>
+            </div>
+
+            <!-- Верхний физический язычок-указатель (12 часов, угол -PI/2) -->
+            <div id="wheelTicker" class="absolute -top-3 sm:-top-3.5 left-1/2 -translate-x-1/2 z-20 pointer-events-none origin-top drop-shadow-[0_6px_12px_rgba(0,0,0,0.45)]">
+              <svg class="w-10 h-12 sm:w-12 sm:h-14" viewBox="0 0 48 56" fill="none">
+                <defs>
+                  <linearGradient id="tickerGrad" x1="24" y1="0" x2="24" y2="54" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#FFFFFF"/>
+                    <stop offset="55%" stop-color="#E2E8F0"/>
+                    <stop offset="100%" stop-color="#94A3B8"/>
+                  </linearGradient>
+                </defs>
+                <!-- Крепление язычка -->
+                <rect x="15" y="2" width="18" height="10" rx="5" class="fill-slate-900 dark:fill-slate-800 stroke-white/30" stroke-width="1.5"/>
+                <!-- Сам клинок указателя -->
+                <path d="M14 10H34L26.2 49.5C25.7 51.8 22.3 51.8 21.8 49.5L14 10Z" fill="url(#tickerGrad)" stroke="#0F172A" stroke-width="1.5"/>
+                <!-- Ось вращения -->
+                <circle cx="24" cy="11" r="3.5" class="fill-violet-500"/>
+              </svg>
+            </div>
+
+            <!-- Центральная многослойная кнопка КРУТИТЬ -->
+            <button id="spinBtn" type="button"
+              class="spin-hub-btn absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20 w-20 h-20 sm:w-24 sm:h-24 rounded-full p-[2px] bg-gradient-to-b from-violet-400 via-indigo-500 to-cyan-400 transition-all duration-200 cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed focus:outline-none">
+              <span class="w-full h-full rounded-full bg-slate-950/95 dark:bg-[#0B0D14] flex flex-col items-center justify-center text-white shadow-inner border border-white/10">
+                <span class="font-display font-bold text-xs sm:text-sm tracking-wider uppercase bg-gradient-to-r from-white to-slate-300 bg-clip-text text-transparent">
+                  КРУТИТЬ
+                </span>
+                <span class="text-[9px] text-violet-300/80 font-medium tracking-widest uppercase mt-0.5">
+                  GO
+                </span>
+              </span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Нижний ряд Bento-карточек под колесом (3 компактных виджета) -->
+        <div class="grid grid-cols-3 gap-3 sm:gap-4">
+          <div class="rounded-2xl border border-slate-200/80 dark:border-white/[0.08] bg-white/75 dark:bg-white/[0.03] backdrop-blur-xl p-3.5 sm:p-4 shadow-bento-light dark:shadow-bento-dark">
+            <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Активных</div>
+            <div class="mt-1 flex items-baseline gap-1.5">
+              <span id="activeCountStat" class="font-display text-lg sm:text-2xl font-bold text-slate-900 dark:text-white">0</span>
+              <span class="text-[11px] text-slate-400">ник.</span>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200/80 dark:border-white/[0.08] bg-white/75 dark:bg-white/[0.03] backdrop-blur-xl p-3.5 sm:p-4 shadow-bento-light dark:shadow-bento-dark">
+            <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Всего долей</div>
+            <div class="mt-1 flex items-baseline gap-1.5">
+              <span id="totalWeightStat" class="font-display text-lg sm:text-2xl font-bold text-violet-600 dark:text-violet-400">0</span>
+              <span class="text-[11px] text-slate-400">весов</span>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200/80 dark:border-white/[0.08] bg-white/75 dark:bg-white/[0.03] backdrop-blur-xl p-3.5 sm:p-4 shadow-bento-light dark:shadow-bento-dark">
+            <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Режим</div>
+            <div class="mt-1 flex items-center gap-1.5">
+              <span id="modeBadgeStat" class="font-display text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200 truncate">
+                Обычный
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ПРАВАЯ КОЛОНКА BENTO (5 cols): Управление участниками, Настройки и История -->
+      <div class="lg:col-span-5 flex flex-col gap-5">
+        <section class="rounded-[28px] border border-slate-200/80 dark:border-white/[0.08] bg-white/80 dark:bg-white/[0.03] backdrop-blur-2xl shadow-bento-light dark:shadow-bento-dark overflow-hidden flex flex-col">
+          
+          <!-- Стеклянный переключатель вкладок (Segmented Control) -->
+          <div class="p-2 border-b border-slate-200/70 dark:border-white/[0.07] bg-slate-100/60 dark:bg-black/20">
+            <div class="grid grid-cols-3 gap-1 p-1 rounded-2xl bg-slate-200/60 dark:bg-white/[0.04]">
+              <button type="button" data-tab="participants"
+                class="tab-btn active py-2 px-2.5 rounded-xl text-xs font-semibold transition-all flex items-center justify-center gap-1.5 bg-white dark:bg-white/[0.1] text-slate-900 dark:text-white shadow-sm cursor-pointer">
+                <span>Участники</span>
+                <span id="tabParticipantsBadge" class="px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-violet-500/15 text-violet-600 dark:text-violet-300">0</span>
+              </button>
+              <button type="button" data-tab="settings"
+                class="tab-btn py-2 px-2.5 rounded-xl text-xs font-semibold transition-all flex items-center justify-center gap-1.5 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer">
+                <span>Настройки</span>
+              </button>
+              <button type="button" data-tab="history"
+                class="tab-btn py-2 px-2.5 rounded-xl text-xs font-semibold transition-all flex items-center justify-center gap-1.5 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer">
+                <span>История</span>
+                <span id="tabHistoryBadge" class="px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-slate-200/80 dark:bg-white/[0.08] text-slate-600 dark:text-slate-300">0</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- ВКЛАДКА 1: УЧАСТНИКИ -->
+          <div id="tab-participants" class="tab-panel p-5 flex flex-col gap-4">
+            
+            <!-- Форма добавления одного ника -->
+            <form id="addForm" class="flex items-center gap-2">
+              <div class="relative flex-1">
+                <input id="nicknameInput" type="text" maxlength="40" autocomplete="off"
+                  placeholder="Введите никнейм..."
+                  class="w-full h-11 pl-4 pr-3 rounded-2xl text-sm bg-slate-100/80 dark:bg-white/[0.05] border border-slate-200/90 dark:border-white/[0.08] text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:bg-white dark:focus:bg-white/[0.08] focus:border-violet-500 dark:focus:border-violet-400 transition-all" />
+              </div>
+              <button type="submit"
+                class="btn-tactile h-11 px-4 rounded-2xl bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white text-sm font-semibold shadow-md shadow-violet-600/20 flex items-center justify-center gap-1.5 shrink-0 cursor-pointer">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+                <span class="hidden sm:inline">Добавить</span>
+              </button>
+            </form>
+
+            <!-- Панель быстрых действий -->
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <button id="toggleBulkBtn" type="button"
+                class="btn-tactile inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-violet-500/10 text-violet-600 dark:text-violet-300 hover:bg-violet-500/20 border border-violet-500/20 cursor-pointer">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="8" y1="6" x2="21" y2="6"></line>
+                  <line x1="8" y1="12" x2="21" y2="12"></line>
+                  <line x1="8" y1="18" x2="21" y2="18"></line>
+                  <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                  <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                  <line x1="3" y1="18" x2="3.01" y2="18"></line>
+                </svg>
+                Импорт списком
+              </button>
+
+              <div class="flex items-center gap-1">
+                <button id="shuffleBtn" type="button" title="Перемешать список"
+                  class="btn-tactile px-2.5 py-1.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.06] cursor-pointer">
+                  Перемешать
+                </button>
+                <button id="sortBtn" type="button" title="Сортировать по алфавиту"
+                  class="btn-tactile px-2.5 py-1.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.06] cursor-pointer">
+                  А–Я
+                </button>
+                <button id="clearAllBtn" type="button" title="Очистить весь список"
+                  class="btn-tactile px-2.5 py-1.5 rounded-xl text-xs font-medium text-rose-600 dark:text-rose-400 hover:bg-rose-500/10 cursor-pointer">
+                  Очистить
+                </button>
+              </div>
+            </div>
+
+            <!-- Блок массового импорта списком -->
+            <div id="bulkAddContainer" class="hidden flex-col gap-2.5 p-3.5 rounded-2xl bg-slate-100/80 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/[0.08]">
+              <div class="flex items-center justify-between">
+                <label for="bulkTextarea" class="text-xs font-medium text-slate-700 dark:text-slate-300">
+                  Ники через Enter или запятую
+                </label>
+                <button id="closeBulkBtn" type="button" class="text-xs text-slate-400 hover:text-slate-600 dark:hover:text-white cursor-pointer">
+                  Закрыть
+                </button>
+              </div>
+              <textarea id="bulkTextarea" rows="4"
+                placeholder="CyberWolf&#10;NeonKira&#10;Vortex_99, ShadowFox"
+                class="w-full p-3 rounded-xl text-xs bg-white dark:bg-obsidian/80 border border-slate-200 dark:border-white/[0.08] text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-violet-500 resize-none"></textarea>
+              <div class="flex items-center justify-end gap-2">
+                <button id="bulkReplaceBtn" type="button"
+                  class="btn-tactile px-3 py-2 rounded-xl text-xs font-medium border border-slate-200 dark:border-white/[0.1] text-slate-700 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-white/[0.08] cursor-pointer">
+                  Заменить список
+                </button>
+                <button id="bulkAppendBtn" type="button"
+                  class="btn-tactile px-3.5 py-2 rounded-xl text-xs font-semibold bg-violet-600 hover:bg-violet-500 text-white cursor-pointer">
+                  Добавить в конец
+                </button>
+              </div>
+            </div>
+
+            <!-- Подсказка по весам -->
+            <div class="flex items-center justify-between text-[11px] text-slate-400 dark:text-slate-500 px-1">
+              <span>Клик по точке — скрыть/показать</span>
+              <span>Множитель — вес шанса</span>
+            </div>
+
+            <!-- Список участников -->
+            <div id="participantsList" class="flex flex-col gap-1.5 max-h-[360px] overflow-y-auto pr-1">
+              <!-- Генерируется через JS -->
+            </div>
+
+            <!-- Пустое состояние -->
+            <div id="emptyParticipantsState" class="hidden py-10 px-4 text-center border border-dashed border-slate-300 dark:border-white/[0.1] rounded-2xl">
+              <p class="text-sm font-semibold text-slate-700 dark:text-slate-200">Список пуст</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Добавьте участников вручную или загрузите стартовый набор</p>
+              <button id="resetDemoBtn" type="button"
+                class="btn-tactile mt-4 px-4 py-2 rounded-xl text-xs font-semibold bg-violet-600/15 text-violet-600 dark:text-violet-300 hover:bg-violet-600/25 border border-violet-500/20 cursor-pointer">
+                Загрузить демо-список
+              </button>
+            </div>
+          </div>
+
+          <!-- ВКЛАДКА 2: НАСТРОЙКИ -->
+          <div id="tab-settings" class="tab-panel hidden p-5 flex flex-col gap-5">
+            <div>
+              <h2 class="text-sm font-bold text-slate-900 dark:text-white">Параметры рулетки</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Настройте время вращения и логику раундов</p>
+            </div>
+
+            <!-- Длительность вращения: 3с, 5с, 8с, 12с -->
+            <div class="flex flex-col gap-2.5">
+              <label class="text-xs font-semibold text-slate-700 dark:text-slate-300">Длительность вращения</label>
+              <div class="grid grid-cols-4 gap-2">
+                <button type="button" data-duration="3" class="duration-btn btn-tactile py-2.5 px-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-white/[0.08] cursor-pointer">
+                  3 сек
+                </button>
+                <button type="button" data-duration="5" class="duration-btn btn-tactile py-2.5 px-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-white/[0.08] cursor-pointer">
+                  5 сек
+                </button>
+                <button type="button" data-duration="8" class="duration-btn btn-tactile py-2.5 px-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-white/[0.08] cursor-pointer">
+                  8 сек
+                </button>
+                <button type="button" data-duration="12" class="duration-btn btn-tactile py-2.5 px-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-white/[0.08] cursor-pointer">
+                  12 сек
+                </button>
+              </div>
+            </div>
+
+            <!-- Режим «На выбывание» -->
+            <div class="flex items-center justify-between p-4 rounded-2xl bg-slate-100/80 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/[0.08]">
+              <div class="pr-3">
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-semibold text-slate-900 dark:text-white">Режим «На выбывание»</span>
+                  <span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-fuchsia-500/15 text-fuchsia-600 dark:text-fuchsia-300">Auto</span>
+                </div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
+                  Автоматически исключать победителя из колеса сразу после завершения раунда
+                </div>
+              </div>
+              <button id="autoRemoveToggle" type="button" role="switch" aria-checked="false"
+                class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-slate-300 dark:bg-white/15 transition-colors duration-200 ease-in-out focus:outline-none">
+                <span id="autoRemoveKnob" class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-md ring-0 transition duration-200 ease-in-out translate-x-0"></span>
+              </button>
+            </div>
+
+            <!-- Сброс к исходным примерам -->
+            <div class="pt-3 border-t border-slate-200/70 dark:border-white/[0.07] flex items-center justify-between">
+              <span class="text-xs text-slate-500 dark:text-slate-400">Восстановить тестовые ники</span>
+              <button id="settingsResetDemoBtn" type="button"
+                class="btn-tactile px-3.5 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-white/[0.1] hover:bg-slate-100 dark:hover:bg-white/[0.08] text-slate-700 dark:text-slate-200 cursor-pointer">
+                Сбросить список
+              </button>
+            </div>
+          </div>
+
+          <!-- ВКЛАДКА 3: ИСТОРИЯ ПОБЕДИТЕЛЕЙ -->
+          <div id="tab-history" class="tab-panel hidden p-5 flex flex-col gap-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <h2 class="text-sm font-bold text-slate-900 dark:text-white">История победителей</h2>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Хронология всех розыгрышей</p>
+              </div>
+              <button id="clearHistoryBtn" type="button"
+                class="btn-tactile px-2.5 py-1.5 rounded-xl text-xs font-medium text-rose-600 dark:text-rose-400 hover:bg-rose-500/10 disabled:opacity-40 cursor-pointer">
+                Очистить
+              </button>
+            </div>
+
+            <div id="historyList" class="flex flex-col gap-2 max-h-[390px] overflow-y-auto pr-1">
+              <!-- Генерируется через JS -->
+            </div>
+
+            <div id="emptyHistoryState" class="py-12 px-4 text-center border border-dashed border-slate-300 dark:border-white/[0.1] rounded-2xl">
+              <p class="text-sm font-semibold text-slate-700 dark:text-slate-200">История пока пуста</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Запустите рулетку, чтобы записать первого победителя</p>
+            </div>
+          </div>
+
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Модальное окно победителя (Glassmorphism Modal) -->
+  <div id="winnerModal" class="fixed inset-0 z-40 hidden items-center justify-center p-4 bg-slate-950/60 dark:bg-black/75 backdrop-blur-md">
+    <div class="modal-enter w-full max-w-md rounded-[30px] border border-slate-200 dark:border-white/[0.12] bg-white/95 dark:bg-[#11131C]/95 backdrop-blur-2xl p-6 sm:p-8 shadow-2xl text-center relative overflow-hidden">
+      
+      <!-- Верхнее декоративное свечение в модалке -->
+      <div class="absolute -top-20 left-1/2 -translate-x-1/2 w-64 h-40 bg-violet-500/25 blur-3xl pointer-events-none"></div>
+
+      <!-- Кубок / Иконка -->
+      <div class="relative mx-auto w-14 h-14 rounded-2xl bg-gradient-to-br from-violet-500/20 to-cyan-500/20 border border-violet-500/30 text-violet-600 dark:text-violet-300 flex items-center justify-center mb-4 shadow-glow-accent">
+        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+          <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+          <path d="M4 22h16"></path>
+          <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+          <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+          <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+        </svg>
+      </div>
+
+      <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-violet-600 dark:text-violet-400">
+        Победитель раунда
+      </p>
+      
+      <!-- Карточка имени победителя -->
+      <div class="my-4 px-5 py-4 rounded-2xl bg-slate-100/90 dark:bg-white/[0.05] border border-slate-200/80 dark:border-white/[0.08] flex flex-col items-center justify-center gap-2">
+        <div class="flex items-center justify-center gap-2.5 max-w-full">
+          <span id="winnerColorBadge" class="w-3.5 h-3.5 rounded-full shrink-0 shadow-sm"></span>
+          <h3 id="winnerNameDisplay" class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white break-all">
+            Никнейм
+          </h3>
+        </div>
+        <!-- Статистика шанса победы -->
+        <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-white/80 dark:bg-white/[0.06] text-slate-600 dark:text-slate-300 border border-slate-200/60 dark:border-white/[0.06]">
+          <span>Шанс победы:</span>
+          <strong id="winnerChanceDisplay" class="text-violet-600 dark:text-violet-300 font-bold">0%</strong>
+          <span id="winnerWeightDisplay" class="text-slate-400">(вес ×1)</span>
+        </div>
+      </div>
+
+      <p id="autoRemovedHint" class="hidden text-xs text-emerald-600 dark:text-emerald-400 mb-4 font-medium">
+        Режим «На выбывание»: участник автоматически исключён из колеса.
+      </p>
+
+      <!-- Кнопки действий -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-6">
+        <button id="keepWinnerBtn" type="button"
+          class="btn-tactile w-full py-3 px-4 rounded-2xl text-xs sm:text-sm font-semibold border border-slate-200 dark:border-white/[0.1] bg-white dark:bg-white/[0.05] hover:bg-slate-100 dark:hover:bg-white/[0.1] text-slate-800 dark:text-slate-200 cursor-pointer">
+          Оставить
+        </button>
+        <button id="removeWinnerBtn" type="button"
+          class="btn-tactile w-full py-3 px-4 rounded-2xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-rose-600 to-pink-600 hover:from-rose-500 hover:to-pink-500 text-white shadow-lg shadow-rose-600/20 cursor-pointer">
+          Исключить из списка
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      // ==========================================
+      // 1. КОНСТАНТЫ И НЕОНОВО-ПАСТЕЛЬНАЯ ПАЛИТРА
+      // ==========================================
+      const STORAGE_KEY = 'modern_bento_wheel_ru_v2';
+      const WEIGHT_STEPS = [1, 2, 3, 5];
+
+      // Современная палитра с градиентными оттенками для секторов
+      const PALETTE = [
+        { bg: '#7C3AED', light: '#8B5CF6', text: '#FFFFFF' }, // Electric Violet
+        { bg: '#0891B2', light: '#06B6D4', text: '#FFFFFF' }, // Cyber Cyan
+        { bg: '#DB2777', light: '#EC4899', text: '#FFFFFF' }, // Neon Rose
+        { bg: '#059669', light: '#10B981', text: '#FFFFFF' }, // Mint Emerald
+        { bg: '#D97706', light: '#F59E0B', text: '#FFFFFF' }, // Warm Amber
+        { bg: '#2563EB', light: '#3B82F6', text: '#FFFFFF' }, // Cobalt Blue
+        { bg: '#9333EA', light: '#A855F7', text: '#FFFFFF' }, // Purple
+        { bg: '#0D9488', light: '#14B8A6', text: '#FFFFFF' }, // Teal
+        { bg: '#E11D48', light: '#F43F5E', text: '#FFFFFF' }, // Crimson
+        { bg: '#4F46E5', light: '#6366F1', text: '#FFFFFF' }, // Indigo
+      ];
+
+      const DEFAULT_NAMES = [
+        'CyberWolf',
+        'Kira_Neon',
+        'Vortex_99',
+        'LinaStar',
+        'ShadowFox',
+        'Aether_X',
+        'Misha_GG',
+        'NovaLight'
+      ];
+
+      // Указатель расположен строго сверху (12 часов = -PI / 2 в системе Canvas)
+      const POINTER_ANGLE = -Math.PI / 2;
+
+      // ==========================================
+      // 2. СОСТОЯНИЕ ПРИЛОЖЕНИЯ
+      // ==========================================
+      let state = {
+        participants: [], // { id, name, weight, active }
+        history: [],      // { id, name, color, chance, timestamp }
+        settings: {
+          duration: 5,      // 3, 5, 8, 12 секунд
+          autoRemove: false,
+          soundEnabled: true,
+          theme: 'dark'     // По умолчанию глубокая тёмная тема ('dark' | 'light')
+        }
+      };
+
+      let wheelState = {
+        currentAngle: 0,
+        isSpinning: false,
+        startAngle: 0,
+        targetAngle: 0,
+        spinStartTime: 0,
+        spinDurationMs: 5000,
+        lastSegmentIndex: -1,
+        selectedWinnerId: null
+      };
+
+      // ==========================================
+      // 3. ЗВУКОВОЙ СИНТЕЗАТОР (Web Audio API)
+      // ==========================================
+      class SoundEngine {
+        constructor() {
+          this.ctx = null;
+        }
+
+        init() {
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) this.ctx = new AudioCtx();
+          }
+          if (this.ctx && this.ctx.state === 'suspended') {
+            this.ctx.resume().catch(() => {});
+          }
+        }
+
+        // Современный тактильный щелчок при прохождении язычка через разделитель
+        playTick(speedRatio = 1) {
+          if (!state.settings.soundEnabled) return;
+          this.init();
+          if (!this.ctx) return;
+
+          try {
+            const now = this.ctx.currentTime;
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+
+            const freq = 580 + Math.min(340, speedRatio * 240);
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now);
+            osc.frequency.exponentialRampToValueAtTime(160, now + 0.032);
+
+            gain.gain.setValueAtTime(0.085, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.032);
+
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+
+            osc.start(now);
+            osc.stop(now + 0.036);
+          } catch (e) {}
+        }
+
+        // Мягкий футуристичный аккорд победы
+        playWin() {
+          if (!state.settings.soundEnabled) return;
+          this.init();
+          if (!this.ctx) return;
+
+          try {
+            const now = this.ctx.currentTime;
+            // Fmaj9 арпеджио (F5, A5, C6, E6, G6)
+            const notes = [698.46, 880.00, 1046.50, 1318.51, 1567.98];
+            notes.forEach((freq, idx) => {
+              const osc = this.ctx.createOscillator();
+              const gain = this.ctx.createGain();
+              const startTime = now + idx * 0.065;
+
+              osc.type = 'triangle';
+              osc.frequency.setValueAtTime(freq, startTime);
+
+              gain.gain.setValueAtTime(0.001, startTime);
+              gain.gain.linearRampToValueAtTime(0.09, startTime + 0.025);
+              gain.gain.exponentialRampToValueAtTime(0.0008, startTime + 0.85);
+
+              osc.connect(gain);
+              gain.connect(this.ctx.destination);
+
+              osc.start(startTime);
+              osc.stop(startTime + 0.9);
+            });
+          } catch (e) {}
+        }
+      }
+
+      const sound = new SoundEngine();
+
+      // ==========================================
+      // 4. DOM ЭЛЕМЕНТЫ
+      // ==========================================
+      const wheelCanvas = document.getElementById('wheelCanvas');
+      const wheelCtx = wheelCanvas.getContext('2d');
+      const wheelContainer = document.getElementById('wheelContainer');
+      const wheelTicker = document.getElementById('wheelTicker');
+      const spinBtn = document.getElementById('spinBtn');
+
+      const pointerColorDot = document.getElementById('pointerColorDot');
+      const currentPointerLabel = document.getElementById('currentPointerLabel');
+      const activeCountStat = document.getElementById('activeCountStat');
+      const totalWeightStat = document.getElementById('totalWeightStat');
+      const modeBadgeStat = document.getElementById('modeBadgeStat');
+
+      const addForm = document.getElementById('addForm');
+      const nicknameInput = document.getElementById('nicknameInput');
+      const participantsListEl = document.getElementById('participantsList');
+      const emptyParticipantsState = document.getElementById('emptyParticipantsState');
+
+      const toggleBulkBtn = document.getElementById('toggleBulkBtn');
+      const bulkAddContainer = document.getElementById('bulkAddContainer');
+      const closeBulkBtn = document.getElementById('closeBulkBtn');
+      const bulkTextarea = document.getElementById('bulkTextarea');
+      const bulkAppendBtn = document.getElementById('bulkAppendBtn');
+      const bulkReplaceBtn = document.getElementById('bulkReplaceBtn');
+
+      const shuffleBtn = document.getElementById('shuffleBtn');
+      const quickShuffleWheelBtn = document.getElementById('quickShuffleWheelBtn');
+      const sortBtn = document.getElementById('sortBtn');
+      const clearAllBtn = document.getElementById('clearAllBtn');
+      const resetDemoBtn = document.getElementById('resetDemoBtn');
+      const settingsResetDemoBtn = document.getElementById('settingsResetDemoBtn');
+
+      const historyListEl = document.getElementById('historyList');
+      const emptyHistoryState = document.getElementById('emptyHistoryState');
+      const clearHistoryBtn = document.getElementById('clearHistoryBtn');
+
+      const tabParticipantsBadge = document.getElementById('tabParticipantsBadge');
+      const tabHistoryBadge = document.getElementById('tabHistoryBadge');
+
+      const soundToggleBtn = document.getElementById('soundToggleBtn');
+      const soundOnIcon = document.getElementById('soundOnIcon');
+      const soundOffIcon = document.getElementById('soundOffIcon');
+
+      const themeToggleBtn = document.getElementById('themeToggleBtn');
+      const sunIcon = document.getElementById('sunIcon');
+      const moonIcon = document.getElementById('moonIcon');
+
+      const autoRemoveToggle = document.getElementById('autoRemoveToggle');
+      const autoRemoveKnob = document.getElementById('autoRemoveKnob');
+
+      const winnerModal = document.getElementById('winnerModal');
+      const winnerNameDisplay = document.getElementById('winnerNameDisplay');
+      const winnerColorBadge = document.getElementById('winnerColorBadge');
+      const winnerChanceDisplay = document.getElementById('winnerChanceDisplay');
+      const winnerWeightDisplay = document.getElementById('winnerWeightDisplay');
+      const autoRemovedHint = document.getElementById('autoRemovedHint');
+      const keepWinnerBtn = document.getElementById('keepWinnerBtn');
+      const removeWinnerBtn = document.getElementById('removeWinnerBtn');
+
+      const confettiCanvas = document.getElementById('confettiCanvas');
+      const confettiCtx = confettiCanvas.getContext('2d');
+
+      // ==========================================
+      // 5. УТИЛИТЫ И LOCALSTORAGE
+      // ==========================================
+      function uid() {
+        return Date.now().toString(36) + Math.random().toString(36).substring(2, 7);
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.participants)) {
+              state.participants = parsed.participants;
+              state.history = Array.isArray(parsed.history) ? parsed.history : [];
+              state.settings = {
+                ...state.settings,
+                ...(parsed.settings || {})
+              };
+              return;
+            }
+          }
+        } catch (e) {}
+
+        state.participants = DEFAULT_NAMES.map(name => ({
+          id: uid(),
+          name,
+          weight: 1,
+          active: true
+        }));
+      }
+
+      let toastTimer = null;
+      function showToast(text) {
+        const toast = document.getElementById('toast');
+        const toastText = document.getElementById('toastText');
+        toastText.textContent = text;
+        toast.classList.remove('opacity-0', 'translate-y-3');
+        toast.classList.add('opacity-100', 'translate-y-0');
+
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.remove('opacity-100', 'translate-y-0');
+          toast.classList.add('opacity-0', 'translate-y-3');
+        }, 2300);
+      }
+
+      function getPaletteItem(index) {
+        return PALETTE[index % PALETTE.length];
+      }
+
+      function getActiveSegments() {
+        const active = state.participants.filter(p => p.active && p.weight > 0);
+        const totalWeight = active.reduce((sum, p) => sum + p.weight, 0);
+        let currentStart = 0;
+
+        return active.map((p, idx) => {
+          const sliceAngle = (p.weight / totalWeight) * (Math.PI * 2);
+          const pal = getPaletteItem(idx);
+          const chancePercent = totalWeight > 0 ? ((p.weight / totalWeight) * 100) : 0;
+          const seg = {
+            ...p,
+            colorIndex: idx,
+            color: pal.bg,
+            lightColor: pal.light,
+            textColor: pal.text,
+            chancePercent,
+            totalWeight,
+            startAngle: currentStart,
+            endAngle: currentStart + sliceAngle,
+            sliceAngle
+          };
+          currentStart += sliceAngle;
+          return seg;
+        });
+      }
+
+      // ==========================================
+      // 6. УЛЬТРАСОВРЕМЕННАЯ ОТРИСОВКА КОЛЕСА
+      // ==========================================
+      function resizeWheelCanvas() {
+        const rect = wheelContainer.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const size = Math.max(220, Math.floor(rect.width - 20));
+
+        wheelCanvas.width = size * dpr;
+        wheelCanvas.height = size * dpr;
+        wheelCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        drawWheel();
+      }
+
+      function drawWheel() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const size = wheelCanvas.width / dpr;
+        const cx = size / 2;
+        const cy = size / 2;
+        const radius = size / 2;
+        const isDark = state.settings.theme === 'dark';
+
+        wheelCtx.clearRect(0, 0, size, size);
+
+        const segments = getActiveSegments();
+
+        // Пустое состояние
+        if (segments.length === 0) {
+          wheelCtx.beginPath();
+          wheelCtx.arc(cx, cy, radius, 0, Math.PI * 2);
+          wheelCtx.fillStyle = isDark ? '#131620' : '#E2E8F0';
+          wheelCtx.fill();
+
+          wheelCtx.fillStyle = isDark ? '#64748B' : '#475569';
+          wheelCtx.font = '600 14px "Plus Jakarta Sans", Inter, sans-serif';
+          wheelCtx.textAlign = 'center';
+          wheelCtx.textBaseline = 'middle';
+          wheelCtx.fillText('Добавьте участников', cx, cy - 64);
+          updatePointerReadout(null);
+          return;
+        }
+
+        // Отрисовка каждого сектора с радиальным градиентом
+        segments.forEach((seg) => {
+          const start = seg.startAngle + wheelState.currentAngle;
+          const end = seg.endAngle + wheelState.currentAngle;
+
+          const grad = wheelCtx.createRadialGradient(cx, cy, radius * 0.14, cx, cy, radius);
+          grad.addColorStop(0, seg.bg);
+          grad.addColorStop(1, seg.lightColor);
+
+          wheelCtx.beginPath();
+          wheelCtx.moveTo(cx, cy);
+          wheelCtx.arc(cx, cy, radius, start, end);
+          wheelCtx.closePath();
+
+          wheelCtx.fillStyle = grad;
+          wheelCtx.fill();
+
+          // Светящиеся тонкие разделители между секторами
+          if (segments.length > 1) {
+            wheelCtx.lineWidth = 1.75;
+            wheelCtx.strokeStyle = isDark ? 'rgba(255, 255, 255, 0.22)' : 'rgba(255, 255, 255, 0.85)';
+            wheelCtx.stroke();
+          }
+
+          // Текст участника внутри сектора
+          const midAngle = start + seg.sliceAngle / 2;
+          wheelCtx.save();
+          wheelCtx.translate(cx, cy);
+          wheelCtx.rotate(midAngle);
+
+          const arcLengthAtText = radius * 0.62 * seg.sliceAngle;
+          let fontSize = Math.min(16, Math.max(10, Math.floor(arcLengthAtText * 0.48)));
+          if (segments.length <= 4) fontSize = 16;
+          if (segments.length > 24) fontSize = 10;
+
+          wheelCtx.font = `700 ${fontSize}px "Plus Jakarta Sans", Inter, sans-serif`;
+          wheelCtx.fillStyle = seg.textColor;
+          wheelCtx.shadowColor = 'rgba(0, 0, 0, 0.28)';
+          wheelCtx.shadowBlur = 4;
+          wheelCtx.textAlign = 'right';
+          wheelCtx.textBaseline = 'middle';
+
+          const innerMargin = size * 0.19;
+          const outerMargin = radius - 18;
+          const maxTextWidth = Math.max(38, outerMargin - innerMargin);
+
+          let label = seg.weight > 1 ? `${seg.name} ×${seg.weight}` : seg.name;
+          if (wheelCtx.measureText(label).width > maxTextWidth) {
+            while (label.length > 1 && wheelCtx.measureText(label + '…').width > maxTextWidth) {
+              label = label.slice(0, -1);
+            }
+            label += '…';
+          }
+
+          if (seg.sliceAngle > 0.06) {
+            wheelCtx.fillText(label, outerMargin, 0);
+          }
+
+          wheelCtx.restore();
+        });
+
+        // Стеклянный блик (Glass Sheen) поверх колеса для глубины
+        const glassOverlay = wheelCtx.createLinearGradient(0, 0, size, size);
+        glassOverlay.addColorStop(0, 'rgba(255, 255, 255, 0.14)');
+        glassOverlay.addColorStop(0.45, 'rgba(255, 255, 255, 0.0)');
+        glassOverlay.addColorStop(1, 'rgba(0, 0, 0, 0.16)');
+
+        wheelCtx.beginPath();
+        wheelCtx.arc(cx, cy, radius, 0, Math.PI * 2);
+        wheelCtx.fillStyle = glassOverlay;
+        wheelCtx.fill();
+
+        // Внутренний светящийся ободок
+        wheelCtx.beginPath();
+        wheelCtx.arc(cx, cy, radius - 1, 0, Math.PI * 2);
+        wheelCtx.lineWidth = 2;
+        wheelCtx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
+        wheelCtx.stroke();
+
+        // Определяем текущий сектор под верхним указателем (-PI / 2)
+        const currentSeg = getSegmentAtTopPointer(segments, wheelState.currentAngle);
+        updatePointerReadout(currentSeg);
+      }
+
+      // Расчёт сектора под верхним указателем (-PI / 2)
+      function getSegmentAtTopPointer(segments, wheelAngle) {
+        if (!segments.length) return null;
+        const twoPi = Math.PI * 2;
+        // Переводим мировой угол верхнего указателя (-PI/2) в локальные координаты колеса
+        const localAngle = (((POINTER_ANGLE - wheelAngle) % twoPi) + twoPi) % twoPi;
+
+        for (let i = 0; i < segments.length; i++) {
+          if (localAngle >= segments[i].startAngle && localAngle < segments[i].endAngle) {
+            return { segment: segments[i], index: i };
+          }
+        }
+        return { segment: segments[0], index: 0 };
+      }
+
+      function updatePointerReadout(pointerData) {
+        if (!pointerData) {
+          pointerColorDot.style.backgroundColor = '#64748B';
+          currentPointerLabel.textContent = 'Нет активных участников';
+          return;
+        }
+        pointerColorDot.style.backgroundColor = pointerData.segment.lightColor;
+        currentPointerLabel.textContent = pointerData.segment.name;
+      }
+
+      function triggerTickerAnimation() {
+        wheelTicker.classList.remove('ticker-kick');
+        void wheelTicker.offsetWidth;
+        wheelTicker.classList.add('ticker-kick');
+      }
+
+      // ==========================================
+      // 7. ФИЗИКА ВРАЩЕНИЯ КОЛЕСА
+      // ==========================================
+      function easeOutQuint(t) {
+        return 1 - Math.pow(1 - t, 5);
+      }
+
+      function startSpin() {
+        if (wheelState.isSpinning) return;
+        const segments = getActiveSegments();
+        if (segments.length === 0) {
+          showToast('Добавьте хотя бы одного участника');
+          nicknameInput.focus();
+          return;
+        }
+
+        sound.init();
+        wheelState.isSpinning = true;
+        spinBtn.disabled = true;
+
+        // Количество полных оборотов пропорционально выбранной длительности
+        const baseSpins = Math.max(5, Math.round(state.settings.duration * 1.4));
+        const extraSpins = baseSpins + Math.floor(Math.random() * 4);
+        const randomOffset = Math.random() * Math.PI * 2;
+
+        wheelState.startAngle = wheelState.currentAngle;
+        wheelState.targetAngle = wheelState.startAngle + extraSpins * Math.PI * 2 + randomOffset;
+        wheelState.spinDurationMs = state.settings.duration * 1000;
+        wheelState.spinStartTime = performance.now();
+
+        const initialPointer = getSegmentAtTopPointer(segments, wheelState.currentAngle);
+        wheelState.lastSegmentIndex = initialPointer ? initialPointer.index : -1;
+
+        requestAnimationFrame(animateSpin);
+      }
+
+      function animateSpin(now) {
+        if (!wheelState.isSpinning) return;
+
+        const elapsed = now - wheelState.spinStartTime;
+        const progress = Math.min(1, elapsed / wheelState.spinDurationMs);
+        const eased = easeOutQuint(progress);
+
+        const prevAngle = wheelState.currentAngle;
+        wheelState.currentAngle = wheelState.startAngle + (wheelState.targetAngle - wheelState.startAngle) * eased;
+
+        drawWheel();
+
+        const segments = getActiveSegments();
+        const currentPointer = getSegmentAtTopPointer(segments, wheelState.currentAngle);
+        if (currentPointer && currentPointer.index !== wheelState.lastSegmentIndex) {
+          wheelState.lastSegmentIndex = currentPointer.index;
+          const angularSpeed = Math.abs(wheelState.currentAngle - prevAngle);
+          sound.playTick(angularSpeed * 12);
+          triggerTickerAnimation();
+        }
+
+        if (progress < 1) {
+          requestAnimationFrame(animateSpin);
+        } else {
+          finishSpin();
+        }
+      }
+
+      function finishSpin() {
+        wheelState.isSpinning = false;
+        wheelState.currentAngle = wheelState.currentAngle % (Math.PI * 2);
+        spinBtn.disabled = false;
+        drawWheel();
+
+        const segments = getActiveSegments();
+        const winnerInfo = getSegmentAtTopPointer(segments, wheelState.currentAngle);
+        if (!winnerInfo) return;
+
+        const winner = winnerInfo.segment;
+        wheelState.selectedWinnerId = winner.id;
+
+        const chanceFormatted = winner.chancePercent < 10
+          ? `${winner.chancePercent.toFixed(1)}%`
+          : `${Math.round(winner.chancePercent)}%`;
+
+        // Запись в историю
+        const now = new Date();
+        const timeStr = now.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        state.history.unshift({
+          id: uid(),
+          name: winner.name,
+          color: winner.lightColor,
+          chance: chanceFormatted,
+          timestamp: timeStr
+        });
+        if (state.history.length > 60) state.history.pop();
+
+        // Режим «На выбывание»
+        if (state.settings.autoRemove) {
+          state.participants = state.participants.filter(p => p.id !== winner.id);
+        }
+
+        saveState();
+        renderAll();
+
+        sound.playWin();
+        launchConfetti();
+        openWinnerModal(winner, chanceFormatted);
+      }
+
+      // ==========================================
+      // 8. МОДАЛЬНОЕ ОКНО ПОБЕДИТЕЛЯ И КОНФЕТТИ
+      // ==========================================
+      function openWinnerModal(winner, chanceFormatted) {
+        winnerNameDisplay.textContent = winner.name;
+        winnerColorBadge.style.backgroundColor = winner.lightColor;
+        winnerChanceDisplay.textContent = chanceFormatted;
+        winnerWeightDisplay.textContent = `(вес ×${winner.weight})`;
+
+        if (state.settings.autoRemove) {
+          autoRemovedHint.classList.remove('hidden');
+          removeWinnerBtn.classList.add('hidden');
+          keepWinnerBtn.textContent = 'Продолжить';
+          keepWinnerBtn.classList.add('sm:col-span-2');
+        } else {
+          autoRemovedHint.classList.add('hidden');
+          removeWinnerBtn.classList.remove('hidden');
+          keepWinnerBtn.textContent = 'Оставить';
+          keepWinnerBtn.classList.remove('sm:col-span-2');
+        }
+
+        winnerModal.classList.remove('hidden');
+        winnerModal.classList.add('flex');
+      }
+
+      function closeWinnerModal() {
+        winnerModal.classList.add('hidden');
+        winnerModal.classList.remove('flex');
+        wheelState.selectedWinnerId = null;
+      }
+
+      keepWinnerBtn.addEventListener('click', closeWinnerModal);
+
+      removeWinnerBtn.addEventListener('click', () => {
+        if (wheelState.selectedWinnerId) {
+          const target = state.participants.find(p => p.id === wheelState.selectedWinnerId);
+          state.participants = state.participants.filter(p => p.id !== wheelState.selectedWinnerId);
+          saveState();
+          renderAll();
+          if (target) {
+            showToast(`«${target.name}» исключён из списка`);
+          }
+        }
+        closeWinnerModal();
+      });
+
+      winnerModal.addEventListener('click', (e) => {
+        if (e.target === winnerModal) closeWinnerModal();
+      });
+
+      // Конфетти
+      let confettiParticles = [];
+      let confettiAnimId = null;
+
+      function launchConfetti() {
+        confettiCanvas.width = window.innerWidth;
+        confettiCanvas.height = window.innerHeight;
+        confettiParticles = [];
+
+        const count = 90;
+        for (let i = 0; i < count; i++) {
+          const pal = PALETTE[i % PALETTE.length];
+          confettiParticles.push({
+            x: confettiCanvas.width * (0.2 + Math.random() * 0.6),
+            y: confettiCanvas.height * 0.42,
+            vx: (Math.random() - 0.5) * 16,
+            vy: -Math.random() * 14 - 4,
+            size: Math.random() * 7 + 4,
+            color: pal.light,
+            rotation: Math.random() * 360,
+            vRot: (Math.random() - 0.5) * 14,
+            alpha: 1
+          });
+        }
+
+        if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+        animateConfetti();
+      }
+
+      function animateConfetti() {
+        confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        let alive = false;
+
+        confettiParticles.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.38;
+          p.vx *= 0.985;
+          p.rotation += p.vRot;
+          p.alpha -= 0.011;
+
+          if (p.alpha > 0 && p.y < confettiCanvas.height + 24) {
+            alive = true;
+            confettiCtx.save();
+            confettiCtx.globalAlpha = Math.max(0, p.alpha);
+            confettiCtx.translate(p.x, p.y);
+            confettiCtx.rotate((p.rotation * Math.PI) / 180);
+            confettiCtx.fillStyle = p.color;
+            confettiCtx.beginPath();
+            confettiCtx.roundRect(-p.size / 2, -p.size / 4, p.size, p.size / 2, 2);
+            confettiCtx.fill();
+            confettiCtx.restore();
+          }
+        });
+
+        if (alive) {
+          confettiAnimId = requestAnimationFrame(animateConfetti);
+        } else {
+          confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        }
+      }
+
+      // ==========================================
+      // 9. УПРАВЛЕНИЕ СПИСКОМ УЧАСТНИКОВ
+      // ==========================================
+      function addParticipant(rawName) {
+        const name = rawName.trim();
+        if (!name) return false;
+        state.participants.push({
+          id: uid(),
+          name,
+          weight: 1,
+          active: true
+        });
+        return true;
+      }
+
+      addForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (wheelState.isSpinning) return;
+        if (addParticipant(nicknameInput.value)) {
+          nicknameInput.value = '';
+          saveState();
+          renderAll();
+        }
+      });
+
+      toggleBulkBtn.addEventListener('click', () => {
+        bulkAddContainer.classList.toggle('hidden');
+        bulkAddContainer.classList.toggle('flex');
+        if (!bulkAddContainer.classList.contains('hidden')) {
+          bulkTextarea.focus();
+        }
+      });
+
+      closeBulkBtn.addEventListener('click', () => {
+        bulkAddContainer.classList.add('hidden');
+        bulkAddContainer.classList.remove('flex');
+      });
+
+      function parseBulkNames(text) {
+        return text
+          .split(/[\n,;]+/)
+          .map(s => s.trim())
+          .filter(s => s.length > 0)
+          .slice(0, 250);
+      }
+
+      bulkAppendBtn.addEventListener('click', () => {
+        if (wheelState.isSpinning) return;
+        const names = parseBulkNames(bulkTextarea.value);
+        if (!names.length) {
+          showToast('Введите хотя бы один ник');
+          return;
+        }
+        names.forEach(n => addParticipant(n));
+        bulkTextarea.value = '';
+        bulkAddContainer.classList.add('hidden');
+        bulkAddContainer.classList.remove('flex');
+        saveState();
+        renderAll();
+        showToast(`Добавлено ников: ${names.length}`);
+      });
+
+      bulkReplaceBtn.addEventListener('click', () => {
+        if (wheelState.isSpinning) return;
+        const names = parseBulkNames(bulkTextarea.value);
+        if (!names.length) {
+          showToast('Введите хотя бы один ник');
+          return;
+        }
+        state.participants = names.map(name => ({
+          id: uid(),
+          name,
+          weight: 1,
+          active: true
+        }));
+        bulkTextarea.value = '';
+        bulkAddContainer.classList.add('hidden');
+        bulkAddContainer.classList.remove('flex');
+        saveState();
+        renderAll();
+        showToast(`Список обновлён (${names.length})`);
+      });
+
+      function shuffleParticipants() {
+        if (wheelState.isSpinning || state.participants.length < 2) return;
+        for (let i = state.participants.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [state.participants[i], state.participants[j]] = [state.participants[j], state.participants[i]];
+        }
+        saveState();
+        renderAll();
+        showToast('Сектора перемешаны');
+      }
+
+      shuffleBtn.addEventListener('click', shuffleParticipants);
+      quickShuffleWheelBtn.addEventListener('click', shuffleParticipants);
+
+      sortBtn.addEventListener('click', () => {
+        if (wheelState.isSpinning || state.participants.length < 2) return;
+        state.participants.sort((a, b) => a.name.localeCompare(b.name, 'ru', { sensitivity: 'base' }));
+        saveState();
+        renderAll();
+        showToast('Отсортировано по алфавиту');
+      });
+
+      clearAllBtn.addEventListener('click', () => {
+        if (wheelState.isSpinning || state.participants.length === 0) return;
+        state.participants = [];
+        saveState();
+        renderAll();
+        showToast('Список очищен');
+      });
+
+      function restoreDefaultNames() {
+        if (wheelState.isSpinning) return;
+        state.participants = DEFAULT_NAMES.map(name => ({
+          id: uid(),
+          name,
+          weight: 1,
+          active: true
+        }));
+        saveState();
+        renderAll();
+        showToast('Загружены тестовые ники');
+      }
+
+      resetDemoBtn.addEventListener('click', restoreDefaultNames);
+      settingsResetDemoBtn.addEventListener('click', restoreDefaultNames);
+
+      // ==========================================
+      // 10. РЕНДЕР УЧАСТНИКОВ И ИСТОРИИ
+      // ==========================================
+      function renderParticipantsList() {
+        participantsListEl.innerHTML = '';
+
+        const total = state.participants.length;
+        const activeList = state.participants.filter(p => p.active);
+        const totalWeight = activeList.reduce((acc, p) => acc + p.weight, 0);
+
+        tabParticipantsBadge.textContent = total;
+        activeCountStat.textContent = activeList.length;
+        totalWeightStat.textContent = totalWeight;
+
+        if (total === 0) {
+          emptyParticipantsState.classList.remove('hidden');
+          spinBtn.disabled = true;
+          return;
+        }
+
+        emptyParticipantsState.classList.add('hidden');
+        spinBtn.disabled = activeList.length === 0 || wheelState.isSpinning;
+
+        let activeColorCursor = 0;
+
+        state.participants.forEach((p) => {
+          const pal = p.active ? getPaletteItem(activeColorCursor++) : null;
+          const color = pal ? pal.light : '#64748B';
+          const chancePct = (p.active && totalWeight > 0)
+            ? Math.round((p.weight / totalWeight) * 100)
+            : 0;
+
+          const row = document.createElement('div');
+          row.className = `group flex items-center justify-between gap-2 px-3 py-2.5 rounded-2xl border transition-all ${
+            p.active
+              ? 'bg-slate-100/70 dark:bg-white/[0.04] border-slate-200/70 dark:border-white/[0.07] hover:border-violet-500/30'
+              : 'bg-slate-100/30 dark:bg-white/[0.015] border-transparent opacity-50'
+          }`;
+
+          // Левая часть
+          const left = document.createElement('div');
+          left.className = 'flex items-center gap-2.5 min-w-0 flex-1';
+
+          const toggleActiveBtn = document.createElement('button');
+          toggleActiveBtn.type = 'button';
+          toggleActiveBtn.title = p.active ? 'Временно скрыть из колеса' : 'Вернуть в колесо';
+          toggleActiveBtn.className = 'w-4 h-4 rounded-full shrink-0 transition-transform hover:scale-125 cursor-pointer ring-2 ring-white/20';
+          toggleActiveBtn.style.backgroundColor = color;
+          toggleActiveBtn.addEventListener('click', () => {
+            if (wheelState.isSpinning) return;
+            p.active = !p.active;
+            saveState();
+            renderAll();
+          });
+
+          const nameWrap = document.createElement('div');
+          nameWrap.className = 'flex items-center gap-2 min-w-0 flex-1';
+
+          const nameSpan = document.createElement('span');
+          nameSpan.className = `text-xs sm:text-sm font-medium truncate ${
+            p.active ? 'text-slate-800 dark:text-slate-100' : 'line-through text-slate-400 dark:text-slate-500'
+          }`;
+          nameSpan.textContent = p.name;
+          nameSpan.title = p.name;
+
+          nameWrap.appendChild(nameSpan);
+
+          if (p.active && totalWeight > 0) {
+            const pctBadge = document.createElement('span');
+            pctBadge.className = 'text-[10px] font-medium text-slate-400 dark:text-slate-500 shrink-0';
+            pctBadge.textContent = `${chancePct}%`;
+            nameWrap.appendChild(pctBadge);
+          }
+
+          left.appendChild(toggleActiveBtn);
+          left.appendChild(nameWrap);
+
+          // Правая часть: Вес (×1, ×2, ×3, ×5) и Удаление
+          const right = document.createElement('div');
+          right.className = 'flex items-center gap-1 shrink-0';
+
+          const weightBtn = document.createElement('button');
+          weightBtn.type = 'button';
+          weightBtn.title = 'Изменить вес шанса (×1 → ×2 → ×3 → ×5)';
+          weightBtn.className = `btn-tactile px-2 py-1 rounded-lg text-[11px] font-bold transition-colors cursor-pointer ${
+            p.weight > 1
+              ? 'bg-violet-500/20 text-violet-600 dark:text-violet-300 border border-violet-500/30'
+              : 'text-slate-400 dark:text-slate-500 hover:text-slate-800 dark:hover:text-white hover:bg-slate-200/70 dark:hover:bg-white/[0.08]'
+          }`;
+          weightBtn.textContent = `×${p.weight}`;
+          weightBtn.addEventListener('click', () => {
+            if (wheelState.isSpinning) return;
+            const currentIdx = WEIGHT_STEPS.indexOf(p.weight);
+            const nextIdx = currentIdx === -1 ? 0 : (currentIdx + 1) % WEIGHT_STEPS.length;
+            p.weight = WEIGHT_STEPS[nextIdx];
+            saveState();
+            renderAll();
+          });
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.title = 'Удалить участника';
+          delBtn.className = 'btn-tactile p-1.5 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-500/10 transition-colors cursor-pointer';
+          delBtn.innerHTML = `
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          `;
+          delBtn.addEventListener('click', () => {
+            if (wheelState.isSpinning) return;
+            state.participants = state.participants.filter(item => item.id !== p.id);
+            saveState();
+            renderAll();
+          });
+
+          right.appendChild(weightBtn);
+          right.appendChild(delBtn);
+
+          row.appendChild(left);
+          row.appendChild(right);
+          participantsListEl.appendChild(row);
+        });
+      }
+
+      function renderHistoryList() {
+        historyListEl.innerHTML = '';
+        tabHistoryBadge.textContent = state.history.length;
+        clearHistoryBtn.disabled = state.history.length === 0;
+
+        if (state.history.length === 0) {
+          emptyHistoryState.classList.remove('hidden');
+          return;
+        }
+
+        emptyHistoryState.classList.add('hidden');
+
+        state.history.forEach((item, index) => {
+          const row = document.createElement('div');
+          row.className = 'flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-2xl bg-slate-100/75 dark:bg-white/[0.04] border border-slate-200/70 dark:border-white/[0.07]';
+
+          const left = document.createElement('div');
+          left.className = 'flex items-center gap-2.5 min-w-0';
+
+          const num = document.createElement('span');
+          num.className = 'text-[11px] font-mono font-semibold text-slate-400 dark:text-slate-500 w-6 shrink-0';
+          num.textContent = `#${state.history.length - index}`;
+
+          const dot = document.createElement('span');
+          dot.className = 'w-2.5 h-2.5 rounded-full shrink-0';
+          dot.style.backgroundColor = item.color || '#8B5CF6';
+
+          const name = document.createElement('span');
+          name.className = 'text-xs sm:text-sm font-semibold text-slate-900 dark:text-white truncate';
+          name.textContent = item.name;
+
+          left.appendChild(num);
+          left.appendChild(dot);
+          left.appendChild(name);
+
+          const right = document.createElement('div');
+          right.className = 'flex items-center gap-2 shrink-0';
+
+          if (item.chance) {
+            const chanceTag = document.createElement('span');
+            chanceTag.className = 'px-1.5 py-0.5 rounded text-[10px] font-semibold bg-violet-500/10 text-violet-600 dark:text-violet-300';
+            chanceTag.textContent = item.chance;
+            right.appendChild(chanceTag);
+          }
+
+          const time = document.createElement('span');
+          time.className = 'text-[11px] font-mono text-slate-400 dark:text-slate-500';
+          time.textContent = item.timestamp;
+
+          right.appendChild(time);
+
+          row.appendChild(left);
+          row.appendChild(right);
+          historyListEl.appendChild(row);
+        });
+      }
+
+      clearHistoryBtn.addEventListener('click', () => {
+        state.history = [];
+        saveState();
+        renderHistoryList();
+        showToast('История очищена');
+      });
+
+      // ==========================================
+      // 11. ВКЛАДКИ, ТЕМА, ЗВУК И НАСТРОЙКИ
+      // ==========================================
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const tabPanels = document.querySelectorAll('.tab-panel');
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const targetTab = btn.dataset.tab;
+          tabBtns.forEach(b => {
+            b.classList.remove('bg-white', 'dark:bg-white/[0.1]', 'text-slate-900', 'dark:text-white', 'shadow-sm');
+            b.classList.add('text-slate-500', 'dark:text-slate-400');
+          });
+          btn.classList.add('bg-white', 'dark:bg-white/[0.1]', 'text-slate-900', 'dark:text-white', 'shadow-sm');
+          btn.classList.remove('text-slate-500', 'dark:text-slate-400');
+
+          tabPanels.forEach(panel => {
+            panel.classList.toggle('hidden', panel.id !== `tab-${targetTab}`);
+          });
+        });
+      });
+
+      function applyTheme() {
+        const isDark = state.settings.theme === 'dark';
+        document.documentElement.classList.toggle('dark', isDark);
+        sunIcon.classList.toggle('hidden', !isDark);
+        moonIcon.classList.toggle('hidden', isDark);
+        drawWheel();
+      }
+
+      themeToggleBtn.addEventListener('click', () => {
+        state.settings.theme = state.settings.theme === 'dark' ? 'light' : 'dark';
+        saveState();
+        applyTheme();
+      });
+
+      function applySoundUI() {
+        const enabled = state.settings.soundEnabled;
+        soundOnIcon.classList.toggle('hidden', !enabled);
+        soundOffIcon.classList.toggle('hidden', enabled);
+      }
+
+      soundToggleBtn.addEventListener('click', () => {
+        state.settings.soundEnabled = !state.settings.soundEnabled;
+        if (state.settings.soundEnabled) sound.init();
+        saveState();
+        applySoundUI();
+        showToast(state.settings.soundEnabled ? 'Звук включён' : 'Звук выключен');
+      });
+
+      const durationBtns = document.querySelectorAll('.duration-btn');
+      function applySettingsUI() {
+        durationBtns.forEach(btn => {
+          const val = Number(btn.dataset.duration);
+          const isSelected = val === state.settings.duration;
+          if (isSelected) {
+            btn.classList.add('bg-violet-600', 'text-white', 'border-violet-500', 'shadow-md', 'shadow-violet-600/20');
+            btn.classList.remove('text-slate-700', 'dark:text-slate-300', 'bg-slate-100/70', 'dark:bg-white/[0.04]');
+          } else {
+            btn.classList.remove('bg-violet-600', 'text-white', 'border-violet-500', 'shadow-md', 'shadow-violet-600/20');
+            btn.classList.add('text-slate-700', 'dark:text-slate-300', 'bg-slate-100/70', 'dark:bg-white/[0.04]');
+          }
+        });
+
+        const auto = state.settings.autoRemove;
+        autoRemoveToggle.setAttribute('aria-checked', String(auto));
+        modeBadgeStat.textContent = auto ? 'На выбывание' : 'Обычный';
+
+        if (auto) {
+          autoRemoveToggle.classList.remove('bg-slate-300', 'dark:bg-white/15');
+          autoRemoveToggle.classList.add('bg-violet-600');
+          autoRemoveKnob.classList.remove('translate-x-0');
+          autoRemoveKnob.classList.add('translate-x-5');
+        } else {
+          autoRemoveToggle.classList.add('bg-slate-300', 'dark:bg-white/15');
+          autoRemoveToggle.classList.remove('bg-violet-600');
+          autoRemoveKnob.classList.add('translate-x-0');
+          autoRemoveKnob.classList.remove('translate-x-5');
+        }
+      }
+
+      durationBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.settings.duration = Number(btn.dataset.duration);
+          saveState();
+          applySettingsUI();
+        });
+      });
+
+      autoRemoveToggle.addEventListener('click', () => {
+        state.settings.autoRemove = !state.settings.autoRemove;
+        saveState();
+        applySettingsUI();
+        showToast(state.settings.autoRemove ? 'Включён режим «На выбывание»' : 'Обычный режим');
+      });
+
+      // ==========================================
+      // 12. СОБЫТИЯ ЗАПУСКА И КЛАВИАТУРЫ
+      // ==========================================
+      spinBtn.addEventListener('click', startSpin);
+
+      document.addEventListener('keydown', (e) => {
+        const tag = document.activeElement?.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+
+        if (e.key === 'Escape' && !winnerModal.classList.contains('hidden')) {
+          closeWinnerModal();
+          return;
+        }
+
+        if (e.code === 'Space' && winnerModal.classList.contains('hidden')) {
+          e.preventDefault();
+          startSpin();
+        }
+      });
+
+      window.addEventListener('resize', () => {
+        resizeWheelCanvas();
+      });
+
+      function renderAll() {
+        renderParticipantsList();
+        renderHistoryList();
+        drawWheel();
+      }
+
+      // ==========================================
+      // 13. ИНИЦИАЛИЗАЦИЯ
+      // ==========================================
+      window.addEventListener('DOMContentLoaded', () => {
+        loadState();
+        applyTheme();
+        applySoundUI();
+        applySettingsUI();
+        renderAll();
+        resizeWheelCanvas();
+      });
+    })();
+  </script>
+</body>
+</html>
